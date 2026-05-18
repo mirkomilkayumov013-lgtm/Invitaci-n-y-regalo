@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CDI Spanish Writing Exam - A2 Level</title>
+<title>CDI/DELE A2 Spanish Writing Exam - Restaurant Review</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -18,7 +18,7 @@
 --shadow-lg:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -4px rgba(0,0,0,.04);
 --radius:12px;--radius-lg:16px;
 --transition:all .3s cubic-bezier(.4,0,.2,1);
---font:Georgia,serif;--font-sans:system-ui,-apple-system,'Segoe UI',sans-serif;
+--font:Georgia,serif;--font-sans:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 [data-theme="dark"]{
 --bg:#1a1a1a;--surface:#262626;--surface-alt:#333333;--border:#404040;
@@ -96,8 +96,9 @@ textarea::placeholder{color:var(--text-light)}
 .feedback-item.success{background:var(--success-light);border:1px solid var(--success-border);color:#166534}
 .feedback-item.warning{background:var(--warning-light);border:1px solid var(--warning-border);color:#92400e}
 .feedback-item.info{background:var(--accent-subtle);border:1px solid var(--border);color:var(--text-muted)}
-.highlight-error{background:#fecaca;padding:1px 4px;border-radius:4px;text-decoration:underline wavy #dc2626}
-.highlight-warning{background:#fde68a;padding:1px 4px;border-radius:4px}
+.highlight-error{background:#fecaca;padding:1px 4px;border-radius:4px;text-decoration:underline wavy #dc2626;cursor:help;position:relative}
+.highlight-warning{background:#fde68a;padding:1px 4px;border-radius:4px;cursor:help}
+.highlight-error:hover::after,.highlight-warning:hover::after{content:attr(title);position:absolute;bottom:100%;left:0;background:var(--text);color:var(--bg);padding:.4rem .8rem;border-radius:6px;font-size:.75rem;white-space:nowrap;z-index:10;max-width:300px;white-space:normal;box-shadow:var(--shadow-lg)}
 .essay-review{padding:1.5rem;background:var(--surface-alt);border-radius:var(--radius);line-height:2;font-size:1rem;margin:1rem 0}
 .model-answer{display:none;padding:1.5rem;background:var(--success-light);border:1px solid var(--success-border);border-radius:var(--radius);margin:1rem 0;line-height:1.8;font-style:italic;color:#166534;animation:fadeIn .3s ease}
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
@@ -106,10 +107,17 @@ textarea::placeholder{color:var(--text-light)}
 .tab:hover{color:var(--text)}
 .tab-content{display:none}
 .tab-content.active{display:block;animation:fadeIn .3s ease}
+.api-section{margin-top:1rem;padding:1.5rem;background:var(--surface-alt);border-radius:var(--radius);border:1px solid var(--border)}
 .api-key-input{display:flex;gap:.5rem;align-items:center;margin:.75rem 0}
 .api-key-input input{flex:1;padding:.6rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;background:var(--surface);color:var(--text);outline:none;font-family:var(--font-sans)}
 .api-key-input input:focus{border-color:var(--accent)}
 .api-key-input .btn{padding:.6rem .8rem;font-size:.8rem}
+.ai-status{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;padding:.3rem .8rem;border-radius:20px;margin:.5rem 0}
+.ai-status.connected{background:var(--success-light);color:var(--success);border:1px solid var(--success-border)}
+.ai-status.disconnected{background:var(--error-light);color:var(--error);border:1px solid var(--error-border)}
+.ai-status.idle{background:var(--surface-alt);color:var(--text-muted);border:1px solid var(--border)}
+.ai-status-dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .loading{display:none;text-align:center;padding:2rem}
 .loading .spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem}
 .collapsible-header{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
@@ -117,9 +125,14 @@ textarea::placeholder{color:var(--text-light)}
 .collapsible-header.open::after{content:"-"}
 .collapsible-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
 .collapsible-body.open{max-height:2000px}
+.correction-card{padding:1rem;margin:.5rem 0;border-radius:var(--radius);border:1px solid var(--error-border);background:var(--error-light)}
+.correction-card .original{text-decoration:line-through;color:#991b1b;font-size:.9rem}
+.correction-card .corrected{color:var(--success);font-weight:500;font-size:.9rem}
+.correction-card .explanation{font-size:.8rem;color:var(--text-muted);margin-top:.3rem}
+.correction-card .category{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:.3rem;font-weight:600}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media print{.top-bar,.controls,.sidebar,.btn,.timer,.toggle,.tabs,.api-key-input,.warning-msg{display:none !important}.layout{grid-template-columns:1fr}.card{box-shadow:none;border:1px solid #ddd}.results-section{display:block !important}}
+@media print{.top-bar,.controls,.sidebar,.btn,.timer,.toggle,.tabs,.api-key-input,.warning-msg,.api-section{display:none!important}.layout{grid-template-columns:1fr}.card{box-shadow:none;border:1px solid #ddd}.results-section{display:block!important}}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.score-breakdown{grid-template-columns:1fr}}
 @media(max-width:600px){.container{padding:1rem}.card{padding:1.5rem}.header h1{font-size:1.6rem}.controls{flex-direction:column;align-items:stretch}.top-bar{flex-wrap:wrap;gap:.5rem}}
 </style>
@@ -132,6 +145,7 @@ textarea::placeholder{color:var(--text-light)}
 <span id="timerIcon">&#9201;</span>
 <span id="timerDisplay">45:00</span>
 <button class="btn btn-secondary" id="timerBtn" onclick="toggleTimer()" style="padding:.4rem .8rem;font-size:.8rem">Start</button>
+<button class="btn btn-secondary" onclick="resetTimer()" style="padding:.4rem .8rem;font-size:.8rem">Reset</button>
 </div>
 <div style="display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--text-muted)">
 <span>&#9790;</span>
@@ -142,8 +156,8 @@ textarea::placeholder{color:var(--text-light)}
 
 <div class="container">
 <div class="header">
-<h1>Invitacion y Regalo</h1>
-<p>CDI Spanish Writing Exam &middot; CEFR A2 Level</p>
+<h1>Restaurant Review</h1>
+<p>CDI/DELE Spanish Writing Exam &middot; CEFR A2 Level</p>
 </div>
 
 <div class="layout">
@@ -151,24 +165,23 @@ textarea::placeholder{color:var(--text-light)}
 <!-- Task Card -->
 <div class="card">
 <div class="card-title"><span class="icon">&#9993;</span> Task / Tarea</div>
-<p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem">Un amigo le ha escrito un mensaje de movil para quedar para comprar algo.</p>
 <div class="task-message">
-&#161;Hola! Como sabes, la proxima semana es el cumpleanos de Marina y nos ha invitado a celebrarlo en su casa. Carlos y yo pensamos ir manana al centro a comprar un regalo. &#191;Te vienes?<br><br>Un beso &#128522;
+Usted tiene que escribir un texto sobre un restaurante en el que estuvo. Hable de:
 </div>
-<p style="margin-top:1.5rem;font-size:.9rem;color:var(--text)"><strong>Escriba un mensaje a su amigo. En el tiene que:</strong></p>
 <ul class="task-list">
-<li>Saludar.</li>
-<li>Explicar que no puede ir y disculparse.</li>
-<li>Preguntar si ya tienen una idea para el regalo y sugerir posibles regalos.</li>
-<li>Sugerir algun lugar para comprar el regalo.</li>
-<li>Preguntar si quiere quedar para ir juntos a la fiesta y despedirse.</li>
+<li>C&oacute;mo era, d&oacute;nde estaba, qu&eacute; tipo de comida serv&iacute;an.</li>
+<li>Qui&eacute;n se lo recomend&oacute;.</li>
+<li>Con qui&eacute;n fue.</li>
+<li>Qu&eacute; comi&oacute;.</li>
+<li>Le gust&oacute; o no le gust&oacute;. Por qu&eacute;.</li>
 </ul>
+<p style="margin-top:1rem;font-size:.85rem;color:var(--text-light)">Minimum 80 words. Maximum score: 10 points.</p>
 </div>
 
 <!-- Writing Area -->
 <div class="card">
 <div class="card-title"><span class="icon">&#9998;</span> Your Response</div>
-<textarea id="essayInput" placeholder="Write your message here... (minimum 80 words)" oninput="onEssayInput()"></textarea>
+<textarea id="essayInput" placeholder="Escriba su texto aqui... (minimum 80 words)" oninput="onEssayInput()"></textarea>
 <div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
 <div class="controls">
 <div class="word-counter" id="wordCounter">0 / 80 words minimum</div>
@@ -184,15 +197,13 @@ textarea::placeholder{color:var(--text-light)}
 <!-- Model Answer -->
 <div class="model-answer" id="modelAnswer">
 <strong>Model A2 Answer:</strong><br><br>
-&#161;Hola! &#191;Que tal?<br><br>
-Muchas gracias por el mensaje. Me encantaria ir con vosotros, pero manana no puedo porque tengo clase de ingles por la tarde. Lo siento mucho.<br><br>
-&#191;Ya teneis alguna idea para el regalo? Yo creo que podemos comprarle un libro porque a Marina le gusta mucho leer. Tambien podemos regalarle una bufanda bonita o unos pendientes.<br><br>
-Podemos ir a comprar el regalo al centro comercial El Corte Ingles, que tiene muchas tiendas y seguro que encontramos algo bonito.<br><br>
-&#191;Quieres que quedemos el sabado para ir juntos a la fiesta? Podemos quedar en mi casa a las siete.<br><br>
-&#161;Un abrazo! Nos vemos pronto.
+El mes pasado fui a un restaurante que se llama "La Casa de Maria". Es un restaurante peque&ntilde;o y muy bonito que est&aacute; en el centro de la ciudad, cerca de la plaza mayor. Sirven comida espa&ntilde;ola tradicional.<br><br>
+Mi amiga Laura me lo recomend&oacute; porque ella va muchas veces con su familia. Dijo que la comida es muy buena y no es cara.<br><br>
+Fui con mi novio un s&aacute;bado por la noche. Yo com&iacute; una ensalada mixta y despu&eacute;s un filete de pollo con patatas fritas. Mi novio comi&oacute; paella, que es el plato especial del restaurante. De postre, compartimos un flan casero.<br><br>
+Me gust&oacute; mucho el restaurante porque la comida estaba muy rica y el camarero fue muy amable. El ambiente era tranquilo y acogedor. Tambi&eacute;n me gust&oacute; porque los precios eran buenos. Quiero volver pronto con mis amigos.
 </div>
 
-<!-- Gemini AI Section -->
+<!-- AI Settings Card -->
 <div class="card">
 <div class="card-title"><span class="icon">&#9883;</span> Analysis Mode</div>
 <div class="tabs">
@@ -201,25 +212,34 @@ Podemos ir a comprar el regalo al centro comercial El Corte Ingles, que tiene mu
 </div>
 <div class="tab-content active" id="tab-heuristic">
 <p style="font-size:.85rem;color:var(--text-muted)">Uses built-in JavaScript analysis with regex patterns and keyword detection. Works completely offline.</p>
+<div class="ai-status idle"><span class="ai-status-dot"></span> Offline mode - no internet required</div>
 </div>
 <div class="tab-content" id="tab-ai">
-<p style="font-size:.85rem;color:var(--text-muted);margin-bottom:.75rem">Uses Google Gemini AI for more detailed analysis. Requires an API key and internet connection.</p>
+<p style="font-size:.85rem;color:var(--text-muted);margin-bottom:.75rem">Uses Google Gemini AI (gemini-1.5-flash) for detailed essay analysis. Requires API key and internet.</p>
+<div class="api-section">
+<p style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem"><strong>How to get your API key:</strong> Visit <em>Google AI Studio</em>, create a project, and generate an API key. Paste it below.</p>
 <div class="api-key-input">
-<input type="password" id="apiKeyInput" placeholder="Enter Gemini API key...">
+<input type="password" id="apiKeyInput" placeholder="Paste your Gemini API key here...">
 <button class="btn btn-secondary" onclick="toggleApiKeyVisibility()" id="toggleKeyBtn" style="padding:.6rem;font-size:.8rem">&#128065;</button>
 </div>
-<div style="display:flex;gap:.5rem;margin-top:.5rem">
-<button class="btn btn-success" onclick="saveApiKey()" style="font-size:.8rem">Save Key</button>
+<div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
+<button class="btn btn-success" onclick="saveApiKey()" style="font-size:.8rem">Save API Key</button>
+<button class="btn btn-secondary" onclick="testApiConnection()" style="font-size:.8rem">Test Connection</button>
 <button class="btn btn-danger" onclick="clearApiKey()" style="font-size:.8rem">Clear Key</button>
 </div>
+<div style="margin-top:.75rem">
+<div class="ai-status idle" id="aiStatusIndicator"><span class="ai-status-dot"></span> <span id="aiStatusText">No API key configured</span></div>
+</div>
 <p style="font-size:.75rem;color:var(--text-light);margin-top:.5rem" id="apiKeyStatus"></p>
+</div>
 </div>
 </div>
 
 <!-- Loading -->
 <div class="loading" id="loadingState">
 <div class="spinner"></div>
-<p style="color:var(--text-muted);font-size:.9rem">Analyzing your essay...</p>
+<p style="color:var(--text-muted);font-size:.9rem">Analyzing your essay with AI...</p>
+<p style="color:var(--text-light);font-size:.8rem;margin-top:.5rem">This may take a few seconds</p>
 </div>
 
 <!-- Results -->
@@ -237,6 +257,7 @@ Podemos ir a comprar el regalo al centro comercial El Corte Ingles, que tiene mu
 <div class="score-item"><div class="score-val" id="scoreOrg">0</div><div class="score-cat">Organization /1</div></div>
 <div class="score-item" style="grid-column:1/-1"><div class="score-val" id="scoreOrtho">0</div><div class="score-cat">Orthography /1</div></div>
 </div>
+<div id="cefrFeedback" style="text-align:center;margin-top:1rem;font-size:.9rem;color:var(--text-muted)"></div>
 </div>
 
 <!-- Essay Review -->
@@ -245,9 +266,15 @@ Podemos ir a comprar el regalo al centro comercial El Corte Ingles, que tiene mu
 <div class="essay-review" id="essayReview"></div>
 </div>
 
+<!-- Corrections -->
+<div class="card" id="correctionsCard" style="display:none">
+<div class="card-title"><span class="icon">&#128221;</span> Inline Corrections</div>
+<div id="correctionsContainer"></div>
+</div>
+
 <!-- Detailed Feedback -->
 <div class="card">
-<div class="card-title"><span class="icon">&#128221;</span> Detailed Feedback</div>
+<div class="card-title"><span class="icon">&#128172;</span> Detailed Feedback</div>
 <div id="feedbackContainer"></div>
 </div>
 
@@ -257,86 +284,86 @@ Podemos ir a comprar el regalo al centro comercial El Corte Ingles, que tiene mu
 </div>
 </div>
 </main>
-
 <!-- Sidebar -->
 <aside class="sidebar">
+<div class="card">
+<div class="collapsible-header open" onclick="toggleCollapsible(this)">
+<div class="card-title" style="margin:0"><span class="icon">&#127860;</span> Restaurant Vocabulary</div>
+</div>
+<div class="collapsible-body open">
+<ul class="vocab-list">
+<li><span>el restaurante</span> - restaurant</li>
+<li><span>el camarero/a</span> - waiter/waitress</li>
+<li><span>la carta/el menu</span> - menu</li>
+<li><span>el plato</span> - dish/plate</li>
+<li><span>la cuenta</span> - the bill</li>
+<li><span>reservar</span> - to book/reserve</li>
+<li><span>pedir</span> - to order</li>
+<li><span>recomendar</span> - to recommend</li>
+<li><span>el ambiente</span> - atmosphere</li>
+<li><span>acogedor</span> - cozy/welcoming</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<div class="collapsible-header open" onclick="toggleCollapsible(this)">
+<div class="card-title" style="margin:0"><span class="icon">&#127828;</span> Food Vocabulary</div>
+</div>
+<div class="collapsible-body open">
+<ul class="vocab-list">
+<li><span>la carne</span> - meat</li>
+<li><span>el pescado</span> - fish</li>
+<li><span>la ensalada</span> - salad</li>
+<li><span>la sopa</span> - soup</li>
+<li><span>el postre</span> - dessert</li>
+<li><span>la paella</span> - paella</li>
+<li><span>las patatas fritas</span> - fries</li>
+<li><span>el arroz</span> - rice</li>
+<li><span>las verduras</span> - vegetables</li>
+<li><span>la tortilla</span> - omelette</li>
+<li><span>el pollo</span> - chicken</li>
+<li><span>el helado</span> - ice cream</li>
+</ul>
+</div>
+</div>
+
 <div class="card">
 <div class="collapsible-header" onclick="toggleCollapsible(this)">
 <div class="card-title" style="margin:0"><span class="icon">&#128218;</span> Useful Connectors</div>
 </div>
-<div class="collapsible-body open">
+<div class="collapsible-body">
 <ul class="vocab-list">
 <li><span>Primero</span> - First</li>
+<li><span>Despues</span> - After/Then</li>
 <li><span>Tambien</span> - Also</li>
 <li><span>Ademas</span> - Moreover</li>
 <li><span>Porque</span> - Because</li>
 <li><span>Pero</span> - But</li>
-<li><span>Por eso</span> - That's why</li>
-<li><span>Entonces</span> - Then/So</li>
+<li><span>Por eso</span> - That is why</li>
 <li><span>Al final</span> - In the end</li>
-<li><span>Por ejemplo</span> - For example</li>
 <li><span>Sin embargo</span> - However</li>
+<li><span>Por ejemplo</span> - For example</li>
 </ul>
 </div>
 </div>
 
 <div class="card">
 <div class="collapsible-header" onclick="toggleCollapsible(this)">
-<div class="card-title" style="margin:0"><span class="icon">&#128172;</span> Informal Expressions</div>
-</div>
-<div class="collapsible-body open">
-<ul class="vocab-list">
-<li><span>&#161;Hola! &#191;Que tal?</span> - Hi! How are you?</li>
-<li><span>&#161;Genial!</span> - Great!</li>
-<li><span>Lo siento mucho</span> - I'm very sorry</li>
-<li><span>No puedo ir</span> - I can't go</li>
-<li><span>&#191;Te apetece...?</span> - Do you feel like...?</li>
-<li><span>&#191;Quedamos...?</span> - Shall we meet...?</li>
-<li><span>Un abrazo</span> - A hug (bye)</li>
-<li><span>Un beso</span> - A kiss (bye)</li>
-<li><span>&#161;Nos vemos!</span> - See you!</li>
-<li><span>&#161;Hasta luego!</span> - See you later!</li>
-</ul>
-</div>
-</div>
-
-<div class="card">
-<div class="collapsible-header" onclick="toggleCollapsible(this)">
-<div class="card-title" style="margin:0"><span class="icon">&#127873;</span> Birthday/Gift Vocab</div>
-</div>
-<div class="collapsible-body open">
-<ul class="vocab-list">
-<li><span>el cumpleanos</span> - birthday</li>
-<li><span>el regalo</span> - present/gift</li>
-<li><span>la fiesta</span> - party</li>
-<li><span>regalar</span> - to give (a gift)</li>
-<li><span>celebrar</span> - to celebrate</li>
-<li><span>comprar</span> - to buy</li>
-<li><span>un libro</span> - a book</li>
-<li><span>una bufanda</span> - a scarf</li>
-<li><span>unos pendientes</span> - earrings</li>
-<li><span>un perfume</span> - a perfume</li>
-<li><span>flores</span> - flowers</li>
-</ul>
-</div>
-</div>
-
-<div class="card">
-<div class="collapsible-header" onclick="toggleCollapsible(this)">
-<div class="card-title" style="margin:0"><span class="icon">&#128717;</span> Shopping Vocab</div>
+<div class="card-title" style="margin:0"><span class="icon">&#11088;</span> Review Expressions</div>
 </div>
 <div class="collapsible-body">
 <ul class="vocab-list">
-<li><span>la tienda</span> - shop</li>
-<li><span>el centro comercial</span> - shopping center</li>
-<li><span>la libreria</span> - bookshop</li>
-<li><span>la joyeria</span> - jewelry shop</li>
-<li><span>la perfumeria</span> - perfume shop</li>
-<li><span>el mercado</span> - market</li>
-<li><span>ir de compras</span> - go shopping</li>
-<li><span>buscar</span> - to look for</li>
-<li><span>encontrar</span> - to find</li>
-<li><span>el precio</span> - price</li>
+<li><span>Me gusto mucho</span> - I liked it a lot</li>
+<li><span>No me gusto</span> - I did not like it</li>
+<li><span>La comida estaba rica</span> - The food was tasty</li>
+<li><span>El servicio fue bueno</span> - The service was good</li>
+<li><span>Los precios eran buenos</span> - Prices were good</li>
+<li><span>Quiero volver</span> - I want to go back</li>
+<li><span>Lo recomiendo</span> - I recommend it</li>
+<li><span>Fue una experiencia...</span> - It was an experience...</li>
+<li><span>El lugar era bonito</span> - The place was pretty</li>
+<li><span>La atencion fue...</span> - The service was...</li>
 </ul>
 </div>
 </div>
@@ -347,16 +374,16 @@ Podemos ir a comprar el regalo al centro comercial El Corte Ingles, que tiene mu
 </div>
 <div class="collapsible-body">
 <ul class="vocab-list">
-<li>Start with a greeting</li>
-<li>Use short, clear sentences</li>
+<li>Use past tenses (preterito/imperfecto)</li>
+<li>Keep sentences short and clear</li>
 <li>Connect ideas with connectors</li>
 <li>Answer ALL parts of the task</li>
-<li>End with a goodbye</li>
-<li>Use informal "tu" form</li>
-<li>Keep it simple and natural</li>
-<li>Check your accents</li>
-<li>Use question marks: &#191;...?</li>
-<li>Use exclamation marks: &#161;...!</li>
+<li>Describe using adjectives</li>
+<li>Give your opinion at the end</li>
+<li>Use "me gusto" / "no me gusto"</li>
+<li>Check accent marks</li>
+<li>Write at least 80 words</li>
+<li>Organize in paragraphs</li>
 </ul>
 </div>
 </div>
@@ -365,24 +392,32 @@ Podemos ir a comprar el regalo al centro comercial El Corte Ingles, que tiene mu
 </div>
 
 <script>
+// ===== GEMINI API CONFIGURATION =====
+// Paste your Gemini API key below or use the UI to save it to localStorage
+const GEMINI_API_KEY = localStorage.getItem("gemini_api_key") || "";
+const GEMINI_MODEL = "gemini-1.5-flash";
+const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent";
+// ===== END GEMINI API CONFIGURATION =====
 
-// State
+// ===== APPLICATION STATE =====
 let timerInterval = null;
 let timerSeconds = 45 * 60;
 let timerRunning = false;
 let currentMode = 'heuristic';
 let autosaveInterval = null;
+let aiEnabled = false;
 
-// Initialize
+// ===== INITIALIZATION =====
 document.addEventListener('DOMContentLoaded', function() {
     loadAutosave();
     loadApiKey();
     loadTheme();
     startAutosave();
     updateWordCounter();
+    updateAiStatus();
 });
 
-// Dark Mode
+// ===== DARK MODE =====
 function toggleDarkMode() {
     const toggle = document.getElementById('darkToggle');
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -404,7 +439,7 @@ function loadTheme() {
     }
 }
 
-// Timer
+// ===== TIMER =====
 function toggleTimer() {
     if (timerRunning) {
         clearInterval(timerInterval);
@@ -427,6 +462,14 @@ function toggleTimer() {
     }
 }
 
+function resetTimer() {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSeconds = 45 * 60;
+    updateTimerDisplay();
+    document.getElementById('timerBtn').textContent = 'Start';
+}
+
 function updateTimerDisplay() {
     const m = Math.floor(timerSeconds / 60);
     const s = timerSeconds % 60;
@@ -438,9 +481,9 @@ function updateTimerDisplay() {
     else if (timerSeconds < 600) timer.classList.add('warning');
 }
 
-// Word Counter
+// ===== WORD COUNTER =====
 function getWords(text) {
-    return text.trim().split(/\s+/).filter(w => w.length > 0);
+    return text.trim().split(/\s+/).filter(function(w) { return w.length > 0; });
 }
 
 function updateWordCounter() {
@@ -451,13 +494,13 @@ function updateWordCounter() {
     const progress = document.getElementById('progressFill');
     const btn = document.getElementById('checkBtn');
     const pct = Math.min((count / 80) * 100, 100);
-    
+
     counter.textContent = count + ' / 80 words minimum';
     counter.className = 'word-counter ' + (count >= 80 ? 'sufficient' : 'insufficient');
     progress.style.width = pct + '%';
     progress.className = 'progress-bar-fill' + (count >= 80 ? ' complete' : '');
     btn.disabled = count < 80;
-    
+
     if (count < 80) {
         document.getElementById('warningMsg').style.display = 'none';
     }
@@ -467,45 +510,45 @@ function onEssayInput() {
     updateWordCounter();
 }
 
-// Autosave
+// ===== AUTOSAVE =====
 function startAutosave() {
     autosaveInterval = setInterval(function() {
         const text = document.getElementById('essayInput').value;
         if (text.trim()) {
-            localStorage.setItem('cdi_essay_autosave', text);
+            localStorage.setItem('cdi_restaurant_essay_autosave', text);
         }
     }, 5000);
 }
 
 function loadAutosave() {
-    const saved = localStorage.getItem('cdi_essay_autosave');
+    const saved = localStorage.getItem('cdi_restaurant_essay_autosave');
     if (saved) {
         document.getElementById('essayInput').value = saved;
     }
 }
 
-// Clear
+// ===== CLEAR ESSAY =====
 function clearEssay() {
     if (confirm('Are you sure you want to clear your essay?')) {
         document.getElementById('essayInput').value = '';
-        localStorage.removeItem('cdi_essay_autosave');
+        localStorage.removeItem('cdi_restaurant_essay_autosave');
         updateWordCounter();
         document.getElementById('resultsSection').style.display = 'none';
         document.getElementById('modelAnswer').style.display = 'none';
     }
 }
 
-// Model Answer
+// ===== MODEL ANSWER =====
 function showModelAnswer() {
     const el = document.getElementById('modelAnswer');
     el.style.display = el.style.display === 'none' || !el.style.display ? 'block' : 'none';
 }
 
-// Tabs
+// ===== TABS =====
 function switchTab(mode) {
     currentMode = mode;
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
     if (mode === 'heuristic') {
         document.querySelectorAll('.tab')[0].classList.add('active');
         document.getElementById('tab-heuristic').classList.add('active');
@@ -515,19 +558,24 @@ function switchTab(mode) {
     }
 }
 
-// Collapsible
+// ===== COLLAPSIBLE =====
 function toggleCollapsible(header) {
     header.classList.toggle('open');
     header.nextElementSibling.classList.toggle('open');
 }
 
-// API Key
+// ===== API KEY MANAGEMENT =====
 function saveApiKey() {
     const key = document.getElementById('apiKeyInput').value.trim();
     if (key) {
         localStorage.setItem('gemini_api_key', key);
         document.getElementById('apiKeyStatus').textContent = 'API key saved successfully.';
         document.getElementById('apiKeyStatus').style.color = 'var(--success)';
+        aiEnabled = true;
+        updateAiStatus();
+    } else {
+        document.getElementById('apiKeyStatus').textContent = 'Please enter a valid API key.';
+        document.getElementById('apiKeyStatus').style.color = 'var(--error)';
     }
 }
 
@@ -536,14 +584,17 @@ function clearApiKey() {
     document.getElementById('apiKeyInput').value = '';
     document.getElementById('apiKeyStatus').textContent = 'API key cleared.';
     document.getElementById('apiKeyStatus').style.color = 'var(--text-muted)';
+    aiEnabled = false;
+    updateAiStatus();
 }
 
 function loadApiKey() {
     const key = localStorage.getItem('gemini_api_key');
     if (key) {
         document.getElementById('apiKeyInput').value = key;
-        document.getElementById('apiKeyStatus').textContent = 'API key loaded from storage.';
+        document.getElementById('apiKeyStatus').textContent = 'API key loaded from local storage.';
         document.getElementById('apiKeyStatus').style.color = 'var(--success)';
+        aiEnabled = true;
     }
 }
 
@@ -552,7 +603,64 @@ function toggleApiKeyVisibility() {
     input.type = input.type === 'password' ? 'text' : 'password';
 }
 
-// Main Check
+function updateAiStatus() {
+    const indicator = document.getElementById('aiStatusIndicator');
+    const statusText = document.getElementById('aiStatusText');
+    const key = localStorage.getItem('gemini_api_key');
+
+    indicator.classList.remove('connected', 'disconnected', 'idle');
+    if (key && aiEnabled) {
+        indicator.classList.add('connected');
+        statusText.textContent = 'AI Ready - Key configured';
+    } else {
+        indicator.classList.add('idle');
+        statusText.textContent = 'No API key configured';
+    }
+}
+
+async function testApiConnection() {
+    const key = localStorage.getItem('gemini_api_key');
+    if (!key) {
+        alert('Please save an API key first.');
+        return;
+    }
+
+    const indicator = document.getElementById('aiStatusIndicator');
+    const statusText = document.getElementById('aiStatusText');
+    indicator.classList.remove('connected', 'disconnected', 'idle');
+    indicator.classList.add('idle');
+    statusText.textContent = 'Testing connection...';
+
+    try {
+        const response = await fetch(GEMINI_API_URL + '?key=' + key, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: 'Say hello in one word.' }] }],
+                generationConfig: { temperature: 0, maxOutputTokens: 10 }
+            })
+        });
+
+        if (response.ok) {
+            indicator.classList.remove('idle');
+            indicator.classList.add('connected');
+            statusText.textContent = 'Connected - AI is ready';
+            aiEnabled = true;
+            document.getElementById('apiKeyStatus').textContent = 'Connection test successful!';
+            document.getElementById('apiKeyStatus').style.color = 'var(--success)';
+        } else {
+            throw new Error('Status ' + response.status);
+        }
+    } catch (error) {
+        indicator.classList.remove('idle');
+        indicator.classList.add('disconnected');
+        statusText.textContent = 'Connection failed - check key';
+        document.getElementById('apiKeyStatus').textContent = 'Connection failed: ' + error.message;
+        document.getElementById('apiKeyStatus').style.color = 'var(--error)';
+    }
+}
+
+// ===== MAIN CHECK =====
 function checkEssay() {
     const text = document.getElementById('essayInput').value;
     const words = getWords(text);
@@ -565,7 +673,7 @@ function checkEssay() {
     if (currentMode === 'ai') {
         const key = localStorage.getItem('gemini_api_key');
         if (!key) {
-            alert('Please enter and save your Gemini API key first.');
+            alert('Please enter and save your Gemini API key first, or switch to Heuristic mode.');
             return;
         }
         checkWithGemini(text, key);
@@ -575,133 +683,140 @@ function checkEssay() {
     }
 }
 
-// Heuristic Analysis
+// ===== HEURISTIC ANALYSIS =====
 function heuristicAnalysis(text) {
     const lower = text.toLowerCase();
     const words = getWords(text);
-    const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
-    
+    const sentences = text.split(/[.!?]+/).filter(function(s) { return s.trim().length > 0; });
+
     let feedback = [];
     let errors = [];
+    let corrections = [];
     let grammarScore = 3;
     let vocabScore = 2;
     let taskScore = 3;
     let orgScore = 1;
     let orthoScore = 1;
 
-    // Task completion check
+    // ===== TASK COMPLETION CHECK =====
     let taskChecks = {
-        greeting: false,
-        excuse: false,
-        giftIdea: false,
-        suggestGift: false,
-        suggestPlace: false,
-        askParty: false,
-        goodbye: false
+        description: false,
+        location: false,
+        foodType: false,
+        recommended: false,
+        withWhom: false,
+        whatAte: false,
+        opinion: false
     };
 
-    // Greeting
-    const greetings = ['hola', 'buenos dias', 'buenas tardes', 'buenas noches', 'querido', 'querida', 'hey', 'que tal', 'buenas'];
-    if (greetings.some(g => lower.includes(g))) taskChecks.greeting = true;
+    // 1. Described the restaurant
+    const descWords = ['era', 'estaba', 'bonito', 'bonita', 'grande', 'pequeno', 'moderno', 'elegante', 'acogedor', 'tradicional', 'nuevo', 'antiguo', 'famoso', 'conocido', 'precioso', 'agradable', 'tranquilo', 'decoracion', 'ambiente', 'luminoso', 'oscuro', 'amplio', 'comodo'];
+    if (descWords.some(function(w) { return lower.includes(w); })) taskChecks.description = true;
 
-    // Excuse/apology
-    const excuseWords = ['no puedo', 'lo siento', 'disculpa', 'perdon', 'perdona', 'imposible', 'no me es posible', 'no voy a poder', 'lamentablemente', 'desgraciadamente', 'me es imposible', 'no podre'];
-    if (excuseWords.some(w => lower.includes(w))) taskChecks.excuse = true;
+    // 2. Mentioned where it was
+    const locationWords = ['esta en', 'estaba en', 'se encuentra', 'centro', 'calle', 'plaza', 'barrio', 'ciudad', 'cerca de', 'lejos de', 'al lado de', 'enfrente', 'pueblo', 'zona', 'avenida', 'esquina', 'donde'];
+    if (locationWords.some(function(w) { return lower.includes(w); })) taskChecks.location = true;
 
-    // Ask about gift ideas
-    const askGift = ['idea', 'pensado', 'que regalar', 'que comprar', 'alguna idea', 'habeis pensado', 'teneis', 'tienen', 'sugerencia', 'que le', 'que regalo'];
-    if (askGift.some(w => lower.includes(w))) taskChecks.giftIdea = true;
+    // 3. Mentioned type of food
+    const foodTypeWords = ['comida', 'cocina', 'espanola', 'italiana', 'mexicana', 'china', 'japonesa', 'francesa', 'mediterranea', 'tradicional', 'casera', 'internacional', 'vegetariana', 'mariscos', 'pescado', 'carne', 'tapas', 'pizza', 'sushi', 'thai', 'india', 'americana', 'servian', 'tipo de', 'especialidad'];
+    if (foodTypeWords.some(function(w) { return lower.includes(w); })) taskChecks.foodType = true;
 
-    // Suggest gifts
-    const gifts = ['libro', 'bufanda', 'perfume', 'pendientes', 'flores', 'ropa', 'camiseta', 'collar', 'pulsera', 'bolso', 'zapatos', 'regalo', 'regalar', 'chocolates', 'peluche', 'reloj', 'disco', 'musica', 'juego', 'videojuego', 'entrada', 'maquillaje', 'crema'];
-    if (gifts.some(w => lower.includes(w))) taskChecks.suggestGift = true;
+    // 4. Who recommended
+    const recommendWords = ['recomendo', 'recomendaron', 'dijo', 'sugirio', 'amigo', 'amiga', 'hermano', 'hermana', 'padre', 'madre', 'familia', 'companero', 'vecino', 'colega', 'novio', 'novia', 'pareja', 'primo', 'prima', 'conocido', 'recomendar'];
+    if (recommendWords.some(function(w) { return lower.includes(w); })) taskChecks.recommended = true;
 
-    // Suggest place
-    const places = ['tienda', 'centro comercial', 'corte ingles', 'libreria', 'joyeria', 'mercado', 'centro', 'amazon', 'internet', 'online', 'zara', 'perfumeria', 'shopping', 'compras', 'mall'];
-    if (places.some(w => lower.includes(w))) taskChecks.suggestPlace = true;
+    // 5. Who they went with
+    const withWhomWords = ['fui con', 'fuimos', 'con mi', 'con mis', 'con un', 'con una', 'acompanado', 'juntos', 'con ella', 'con el', 'solo', 'sola', 'con nosotros'];
+    if (withWhomWords.some(function(w) { return lower.includes(w); })) taskChecks.withWhom = true;
 
-    // Ask about party
-    const party = ['fiesta', 'quedar', 'quedamos', 'vamos juntos', 'ir juntos', 'juntos a la', 'cumpleanos', 'celebracion', 'nos vemos', 'te apetece', 'quieres ir', 'quieres venir', 'vamos a la fiesta', 'ir a la fiesta'];
-    if (party.some(w => lower.includes(w))) taskChecks.askParty = true;
+    // 6. What they ate
+    const ateWords = ['comi', 'comimos', 'pedi', 'pedimos', 'tome', 'tomamos', 'probe', 'probamos', 'cene', 'cenamos', 'desayune', 'almorce', 'plato', 'entrante', 'postre', 'bebida', 'ensalada', 'sopa', 'carne', 'pollo', 'pescado', 'arroz', 'paella', 'tortilla', 'patatas', 'pasta', 'pizza', 'hamburguesa', 'flan', 'helado', 'tarta', 'vino', 'cerveza', 'agua'];
+    if (ateWords.some(function(w) { return lower.includes(w); })) taskChecks.whatAte = true;
 
-    // Goodbye
-    const goodbyes = ['adios', 'hasta luego', 'hasta pronto', 'nos vemos', 'un abrazo', 'un beso', 'besos', 'hasta manana', 'cuidate', 'chao', 'bye', 'saludos'];
-    if (goodbyes.some(w => lower.includes(w))) taskChecks.goodbye = true;
+    // 7. Opinion (liked or not)
+    const opinionWords = ['gusto', 'encanto', 'me parecio', 'fue genial', 'fue horrible', 'estuvo bien', 'estuvo mal', 'me encanta', 'no me gusto', 'delicioso', 'horrible', 'terrible', 'fantastico', 'increible', 'perfecto', 'malo', 'bueno', 'mejor', 'peor', 'rico', 'rica', 'asqueroso', 'maravilloso', 'excelente', 'recomiendo', 'volver'];
+    if (opinionWords.some(function(w) { return lower.includes(w); })) taskChecks.opinion = true;
 
     // Calculate task score
-    let completedTasks = Object.values(taskChecks).filter(v => v).length;
+    let completedTasks = Object.values(taskChecks).filter(function(v) { return v; }).length;
     taskScore = Math.round((completedTasks / 7) * 3 * 10) / 10;
     taskScore = Math.min(3, taskScore);
 
     // Task feedback
-    if (!taskChecks.greeting) feedback.push({type:'warning', text:'Missing: You should start with a greeting (e.g., Hola, Que tal).'});
-    if (!taskChecks.excuse) feedback.push({type:'warning', text:'Missing: You need to explain why you cannot go and apologize (e.g., No puedo ir porque... Lo siento).'});
-    if (!taskChecks.giftIdea) feedback.push({type:'warning', text:'Missing: You should ask if they have any gift ideas already.'});
-    if (!taskChecks.suggestGift) feedback.push({type:'warning', text:'Missing: You need to suggest possible presents (e.g., un libro, una bufanda, perfume).'});
-    if (!taskChecks.suggestPlace) feedback.push({type:'warning', text:'Missing: You should suggest a place to buy the present (e.g., una tienda, el centro comercial).'});
-    if (!taskChecks.askParty) feedback.push({type:'warning', text:'Missing: You should ask about going together to the party.'});
-    if (!taskChecks.goodbye) feedback.push({type:'warning', text:'Missing: You need to say goodbye (e.g., Un abrazo, Hasta luego, Nos vemos).'});
+    if (!taskChecks.description) feedback.push({type:'warning', text:'Missing: Describe what the restaurant was like (big, small, modern, cozy, etc.).'});
+    if (!taskChecks.location) feedback.push({type:'warning', text:'Missing: Mention where the restaurant was located (city, street, area).'});
+    if (!taskChecks.foodType) feedback.push({type:'warning', text:'Missing: Say what type of food they served (Spanish, Italian, traditional, etc.).'});
+    if (!taskChecks.recommended) feedback.push({type:'warning', text:'Missing: Explain who recommended the restaurant to you.'});
+    if (!taskChecks.withWhom) feedback.push({type:'warning', text:'Missing: Say who you went with (friend, family, partner, alone).'});
+    if (!taskChecks.whatAte) feedback.push({type:'warning', text:'Missing: Describe what you ate at the restaurant.'});
+    if (!taskChecks.opinion) feedback.push({type:'warning', text:'Missing: Give your opinion - did you like it or not? Why?'});
 
-    // Grammar checks
+    // ===== GRAMMAR CHECKS =====
     let grammarErrors = 0;
-    
-    // Common A2 errors
+
     const grammarPatterns = [
         {pattern: /\byo soy tengo\b/gi, msg: 'Use "tengo" alone, not "soy tengo".'},
         {pattern: /\bestoy\s+\w+ar\b/gi, msg: 'After "estoy" use gerund (-ando/-iendo), not infinitive.'},
-        {pattern: /\bme gusto\b/gi, msg: 'It should be "me gusta" (not "me gusto").'},
+        {pattern: /\bme gusto\s+mucho\s+el\b/gi, msg: 'Careful: "me gusto" = I liked it. Check subject agreement.'},
         {pattern: /\bmucho bueno\b/gi, msg: 'Use "muy bueno" instead of "mucho bueno".'},
         {pattern: /\bmucho bien\b/gi, msg: 'Use "muy bien" instead of "mucho bien".'},
         {pattern: /\bmucho grande\b/gi, msg: 'Use "muy grande" instead of "mucho grande".'},
-        {pattern: /\bun problema grande\b/gi, msg: 'In Spanish, "un gran problema" sounds more natural.'},
+        {pattern: /\bmucho bonito\b/gi, msg: 'Use "muy bonito" instead of "mucho bonito".'},
         {pattern: /\byo puede\b/gi, msg: 'Use "yo puedo" (not "yo puede").'},
-        {pattern: /\btu puede\b/gi, msg: 'Use "tu puedes" (not "tu puede").'},
-        {pattern: /\bnosotros puede\b/gi, msg: 'Use "nosotros podemos" (not "nosotros puede").'},
-        {pattern: /\bpienso que es un buen idea\b/gi, msg: 'It is "una buena idea" (feminine noun).'},
-        {pattern: /\bel problema es que yo no saber\b/gi, msg: 'Use conjugated verb: "yo no se" instead of "yo no saber".'},
-        {pattern: /\bquiero que tu vas\b/gi, msg: 'After "quiero que" use subjunctive: "quiero que vayas".'},
+        {pattern: /\byo fue\b/gi, msg: 'Use "yo fui" (not "yo fue"). "Fue" is for el/ella/usted.'},
+        {pattern: /\byo comio\b/gi, msg: 'Use "yo comi" (not "yo comio"). "-io" is for el/ella/usted.'},
+        {pattern: /\bnosotros fue\b/gi, msg: 'Use "nosotros fuimos" (not "nosotros fue").'},
+        {pattern: /\bel comida\b/gi, msg: '"Comida" is feminine. Use "la comida" (not "el comida").'},
+        {pattern: /\bel restaurante era bonita\b/gi, msg: '"Restaurante" is masculine. Use "bonito" (not "bonita").'},
+        {pattern: /\bla restaurante\b/gi, msg: '"Restaurante" is masculine. Use "el restaurante" (not "la restaurante").'},
+        {pattern: /\bfui a comi\b/gi, msg: 'Use "fui a comer" (infinitive after "ir a").'},
+        {pattern: /\bes muy rica\b.*\brestaurante\b/gi, msg: 'Check agreement: "restaurante" is masculine.'},
     ];
 
-    grammarPatterns.forEach(p => {
+    grammarPatterns.forEach(function(p) {
         if (p.pattern.test(text)) {
             grammarErrors++;
             errors.push({pattern: p.pattern, msg: p.msg});
+            corrections.push({category: 'Grammar', original: text.match(p.pattern)?.[0] || '', corrected: '', explanation: p.msg});
             feedback.push({type:'error', text:'Grammar: ' + p.msg});
         }
     });
 
-    // Check subject-verb basic agreement
-    if (/\byo\s+(quiere|puede|tiene|va|hace|sabe|viene|sale|dice)\b/gi.test(lower)) {
+    // Subject-verb agreement
+    if (/\byo\s+(quiere|puede|tiene|va|hace|sabe|viene|sale|dice|fue|comio|pidio)\b/gi.test(lower)) {
         grammarErrors++;
-        feedback.push({type:'error', text:'Grammar: Check verb conjugation with "yo" - remember first person endings (-o, -oy, -e).'});
+        feedback.push({type:'error', text:'Grammar: Check verb conjugation with "yo". First person past endings are -i (comi, fui, pedi).'});
     }
-    if (/\btu\s+(quiero|puedo|tengo|voy|hago|se|vengo|salgo|digo)\b/gi.test(lower)) {
+    if (/\bel restaurante\s+(eran|estaban|tenian|servian)\b/gi.test(lower)) {
         grammarErrors++;
-        feedback.push({type:'error', text:'Grammar: Check verb conjugation with "tu" - remember second person endings (-es, -as).'});
+        feedback.push({type:'error', text:'Grammar: "El restaurante" is singular, so use singular verbs (era, estaba, tenia, servia).'});
     }
 
     // Deduct grammar points
-    if (grammarErrors >= 4) grammarScore = 1;
+    if (grammarErrors >= 5) grammarScore = 1;
+    else if (grammarErrors >= 3) grammarScore = 1.5;
     else if (grammarErrors >= 2) grammarScore = 2;
     else if (grammarErrors >= 1) grammarScore = 2.5;
 
-    // Vocabulary checks
-    let uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z\u00e0-\u00ff]/g, '')));
+    // ===== VOCABULARY CHECKS =====
+    let uniqueWords = new Set(words.map(function(w) { return w.toLowerCase().replace(/[^a-z\u00e0-\u00ff]/g, ''); }));
     let vocabRichness = uniqueWords.size / words.length;
-    
+
     // Check repeated words
     let wordFreq = {};
-    words.forEach(w => {
+    words.forEach(function(w) {
         let clean = w.toLowerCase().replace(/[^a-z\u00e0-\u00ff]/g, '');
         if (clean.length > 3) {
             wordFreq[clean] = (wordFreq[clean] || 0) + 1;
         }
     });
-    
-    let repeatedWords = Object.entries(wordFreq).filter(([w, c]) => c > 3 && !['para', 'como', 'pero', 'porque', 'que', 'una', 'uno', 'este', 'esta', 'esos', 'esas', 'tambien', 'puede', 'puedo'].includes(w));
+
+    const commonWords = ['para', 'como', 'pero', 'porque', 'esta', 'este', 'esos', 'esas', 'tambien', 'puede', 'puedo', 'mucho', 'muy', 'bien', 'todo', 'todos', 'tiene', 'donde', 'cuando', 'habia', 'eran', 'fueron'];
+    let repeatedWords = Object.entries(wordFreq).filter(function(entry) { return entry[1] > 3 && !commonWords.includes(entry[0]); });
+
     if (repeatedWords.length > 2) {
         vocabScore -= 0.5;
-        feedback.push({type:'warning', text:'Vocabulary: You repeat some words often. Try to use synonyms: ' + repeatedWords.map(([w]) => '"' + w + '"').join(', ')});
+        feedback.push({type:'warning', text:'Vocabulary: You repeat some words too often. Try synonyms for: ' + repeatedWords.map(function(e) { return "\"" + e[0] + "\""; }).join(', ')});
     }
 
     if (vocabRichness < 0.4) {
@@ -709,10 +824,16 @@ function heuristicAnalysis(text) {
         feedback.push({type:'warning', text:'Vocabulary: Try to use more varied vocabulary. You repeat many words.'});
     }
 
-    // Connectors check
-    const connectors = ['pero', 'porque', 'tambien', 'ademas', 'por eso', 'entonces', 'sin embargo', 'primero', 'luego', 'despues', 'por ejemplo', 'al final'];
-    let connectorsUsed = connectors.filter(c => lower.includes(c));
-    
+    // Check for food vocabulary usage
+    const foodVocabUsed = ['restaurante', 'comida', 'comer', 'plato', 'mesa', 'camarero', 'carta', 'menu', 'reserva', 'cuenta', 'propina', 'cocina'].filter(function(w) { return lower.includes(w); });
+    if (foodVocabUsed.length >= 4) {
+        feedback.push({type:'success', text:'Good restaurant vocabulary! You used: ' + foodVocabUsed.join(', ')});
+    }
+
+    // ===== ORGANIZATION CHECKS =====
+    const connectors = ['pero', 'porque', 'tambien', 'ademas', 'por eso', 'entonces', 'sin embargo', 'primero', 'luego', 'despues', 'por ejemplo', 'al final', 'finalmente', 'en primer lugar', 'por otra parte', 'asi que'];
+    let connectorsUsed = connectors.filter(function(c) { return lower.includes(c); });
+
     if (connectorsUsed.length === 0) {
         orgScore -= 0.5;
         feedback.push({type:'warning', text:'Organization: Use connecting words (pero, porque, tambien, ademas) to link your ideas.'});
@@ -720,56 +841,69 @@ function heuristicAnalysis(text) {
         feedback.push({type:'success', text:'Good use of connectors: ' + connectorsUsed.join(', ')});
     }
 
-    // Paragraph structure
-    let paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0);
+    let paragraphs = text.split(/\n\s*\n/).filter(function(p) { return p.trim().length > 0; });
     if (paragraphs.length < 2 && words.length > 100) {
         orgScore -= 0.25;
-        feedback.push({type:'info', text:'Tip: Try to organize your message in paragraphs for better readability.'});
+        feedback.push({type:'info', text:'Tip: Organize your text into paragraphs for better readability.'});
     }
 
-    // Orthography checks
+    // ===== ORTHOGRAPHY CHECKS =====
     let orthoErrors = 0;
-    
+
     // Missing Spanish punctuation
     let hasQuestions = /\?/.test(text);
-    let hasInvertedQuestion = /\u00bf/.test(text) || /\xbf/.test(text);
+    let hasInvertedQuestion = /\u00bf/.test(text);
     if (hasQuestions && !hasInvertedQuestion) {
         orthoErrors++;
-        feedback.push({type:'error', text:'Orthography: In Spanish, questions need an opening mark: Use ... at the start of questions.'});
+        corrections.push({category: 'Punctuation', original: '...?', corrected: '\u00bf...?', explanation: 'In Spanish, questions need an opening inverted question mark.'});
+        feedback.push({type:'error', text:'Orthography: In Spanish, questions need opening mark: \u00bf...?'});
     }
 
     let hasExclamation = /!/.test(text);
-    let hasInvertedExcl = /\u00a1/.test(text) || /\xa1/.test(text);
+    let hasInvertedExcl = /\u00a1/.test(text);
     if (hasExclamation && !hasInvertedExcl) {
         orthoErrors++;
-        feedback.push({type:'error', text:'Orthography: In Spanish, exclamations need an opening mark at the start.'});
+        corrections.push({category: 'Punctuation', original: '...!', corrected: '\u00a1...!', explanation: 'In Spanish, exclamations need an opening inverted exclamation mark.'});
+        feedback.push({type:'error', text:'Orthography: In Spanish, exclamations need opening mark: \u00a1...!'});
     }
 
-    // Common accent issues - light check for A2
-    const accentWords = [
-        {wrong: /\btambien\b/gi, right: 'tambien (accent: tambien)', note: 'Remember accent on "tambien"'},
-        {wrong: /\bmanana\b/gi, right: 'manana', note: 'Note: "manana" should have a tilde on the second n'},
+    // Check for accents
+    if (!/[\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00fc]/u.test(text) && words.length > 30) {
+        orthoErrors++;
+        feedback.push({type:'warning', text:'Orthography: Your text has no Spanish accents or special characters. Remember: tambien, gusto, comio, esta, pedi all need accents.'});
+    }
+
+    // Common spelling mistakes
+    const spellingPatterns = [
+        {pattern: /\brestaurente\b/gi, correct: 'restaurante', msg: 'Spelling: "restaurante" not "restaurente".'},
+        {pattern: /\bbuenisimo\b/gi, correct: 'buenisimo', msg: 'Note: "buenisimo" needs an accent: "buenisimo".'},
+        {pattern: /\btanbien\b/gi, correct: 'tambien', msg: 'Spelling: "tambien" (with m before b), not "tanbien".'},
+        {pattern: /\benviar\b/gi, correct: 'enviar', msg: ''},
+        {pattern: /\bhaber\b.*\bhaber\b/gi, correct: '', msg: 'Style: Avoid repeating "haber" - try different structures.'},
     ];
 
-    // Simple accent awareness
-    if (!/[aeiou]\u0301/u.test(text) && !/[\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1]/u.test(text) && words.length > 30) {
-        orthoErrors++;
-        feedback.push({type:'warning', text:'Orthography: Your text has no Spanish accents. Remember words like: tambien, manana, que, como (in questions) need accents.'});
-    }
+    spellingPatterns.forEach(function(p) {
+        if (p.pattern.test(text) && p.msg) {
+            orthoErrors++;
+            if (p.correct) {
+                corrections.push({category: 'Spelling', original: text.match(p.pattern)?.[0] || '', corrected: p.correct, explanation: p.msg});
+            }
+            feedback.push({type:'error', text: p.msg});
+        }
+    });
 
-    if (orthoErrors >= 2) orthoScore = 0.5;
-    else if (orthoErrors >= 3) orthoScore = 0;
+    if (orthoErrors >= 3) orthoScore = 0;
+    else if (orthoErrors >= 2) orthoScore = 0.5;
 
-    // Strengths
-    if (words.length >= 100) feedback.push({type:'success', text:'Good length! You wrote a detailed response.'});
-    if (completedTasks >= 6) feedback.push({type:'success', text:'Excellent! You addressed almost all parts of the task.'});
-    if (completedTasks === 7) feedback.push({type:'success', text:'Perfect task completion! You covered all required points.'});
-    if (connectorsUsed.length >= 2) feedback.push({type:'success', text:'Good organization with connecting words.'});
+    // ===== STRENGTHS =====
+    if (words.length >= 100) feedback.push({type:'success', text:'Good length! You wrote a detailed response with ' + words.length + ' words.'});
+    if (completedTasks >= 6) feedback.push({type:'success', text:'Excellent task completion! You addressed most required points.'});
+    if (completedTasks === 7) feedback.push({type:'success', text:'Perfect! You covered all 7 required points of the task.'});
 
-    // Suggestions
-    feedback.push({type:'info', text:'Tip: At A2 level, keep sentences short and clear. Simple communication is the goal!'});
-    if (sentences.length > 0 && sentences.some(s => getWords(s).length > 20)) {
-        feedback.push({type:'info', text:'Tip: Some sentences are quite long. Try breaking them into shorter ones.'});
+    // ===== SUGGESTIONS =====
+    feedback.push({type:'info', text:'Tip: At A2 level, focus on clear communication. Simple, correct sentences score well!'});
+    if (sentences.length > 0 && sentences.some(function(s) { return getWords(s).length > 25; })) {
+        feedback.push({type:'info', text:'Tip: Some sentences are very long. Try breaking them into shorter ones for clarity.'});
     }
 
     // Ensure scores are in range
@@ -782,24 +916,36 @@ function heuristicAnalysis(text) {
     let total = Math.round((grammarScore + vocabScore + taskScore + orgScore + orthoScore) * 10) / 10;
 
     // Build highlighted essay
-    let reviewHtml = text;
-    errors.forEach(e => {
-        reviewHtml = reviewHtml.replace(e.pattern, function(match) {
-            return '<span class="highlight-error" title="' + e.msg + '">' + match + '</span>';
-        });
+    let reviewHtml = escapeHtml(text);
+    errors.forEach(function(e) {
+        let matches = text.match(e.pattern);
+        if (matches) {
+            matches.forEach(function(match) {
+                let escaped = escapeHtml(match);
+                reviewHtml = reviewHtml.replace(escaped, '<span class="highlight-error" title="' + escapeHtml(e.msg) + '">' + escaped + '</span>');
+            });
+        }
     });
     if (repeatedWords.length > 0) {
-        repeatedWords.forEach(([word]) => {
-            let regex = new RegExp('\\b(' + word + ')\\b', 'gi');
+        repeatedWords.forEach(function(entry) {
+            let word = entry[0];
+            let regex = new RegExp('\\b(' + escapeRegex(word) + ')\\b', 'gi');
             let count = 0;
             reviewHtml = reviewHtml.replace(regex, function(match) {
                 count++;
-                if (count > 2) return '<span class="highlight-warning" title="Repeated word">' + match + '</span>';
+                if (count > 2) return '<span class="highlight-warning" title="Repeated word - try a synonym">' + match + '</span>';
                 return match;
             });
         });
     }
     reviewHtml = reviewHtml.replace(/\n/g, '<br>');
+
+    // CEFR feedback
+    let cefrMsg = '';
+    if (total >= 8) cefrMsg = 'Excellent A2 performance! You are close to B1 level.';
+    else if (total >= 6) cefrMsg = 'Good A2 level work. Keep practicing to improve!';
+    else if (total >= 4) cefrMsg = 'You are at A2 level but need more practice with some areas.';
+    else cefrMsg = 'Keep studying! Focus on the basics and try again.';
 
     return {
         grammar: grammarScore,
@@ -809,11 +955,21 @@ function heuristicAnalysis(text) {
         ortho: orthoScore,
         total: total,
         feedback: feedback,
-        reviewHtml: reviewHtml
+        corrections: corrections,
+        reviewHtml: reviewHtml,
+        cefrFeedback: cefrMsg
     };
 }
 
-// Display Results
+function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// ===== DISPLAY RESULTS =====
 function displayResults(result) {
     document.getElementById('totalScore').textContent = result.total;
     document.getElementById('scoreGrammar').textContent = result.grammar;
@@ -822,95 +978,181 @@ function displayResults(result) {
     document.getElementById('scoreOrg').textContent = result.org;
     document.getElementById('scoreOrtho').textContent = result.ortho;
     document.getElementById('essayReview').innerHTML = result.reviewHtml;
+    document.getElementById('cefrFeedback').textContent = result.cefrFeedback || '';
 
+    // Feedback items
     let feedbackHtml = '';
-    result.feedback.forEach(f => {
-        feedbackHtml += '<div class="feedback-item ' + f.type + '">' + f.text + '</div>';
-    });
+    if (result.feedback && result.feedback.length > 0) {
+        result.feedback.forEach(function(f) {
+            feedbackHtml += '<div class="feedback-item ' + f.type + '">' + f.text + '</div>';
+        });
+    }
     document.getElementById('feedbackContainer').innerHTML = feedbackHtml;
-    
+
+    // Corrections
+    const correctionsCard = document.getElementById('correctionsCard');
+    const correctionsContainer = document.getElementById('correctionsContainer');
+    if (result.corrections && result.corrections.length > 0) {
+        correctionsCard.style.display = 'block';
+        let correctionsHtml = '';
+        result.corrections.forEach(function(c) {
+            correctionsHtml += '<div class="correction-card">';
+            if (c.category) correctionsHtml += '<div class="category">' + c.category + '</div>';
+            if (c.original) correctionsHtml += '<div class="original">' + escapeHtml(c.original) + '</div>';
+            if (c.corrected) correctionsHtml += '<div class="corrected">&rarr; ' + escapeHtml(c.corrected) + '</div>';
+            if (c.explanation) correctionsHtml += '<div class="explanation">' + c.explanation + '</div>';
+            correctionsHtml += '</div>';
+        });
+        correctionsContainer.innerHTML = correctionsHtml;
+    } else {
+        correctionsCard.style.display = 'none';
+    }
+
     document.getElementById('resultsSection').style.display = 'block';
     document.getElementById('loadingState').style.display = 'none';
-    document.getElementById('resultsSection').scrollIntoView({behavior: 'smooth', block: 'start'});
+    document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// Gemini AI Check
+// ===== GEMINI AI CHECK =====
 async function checkWithGemini(text, apiKey) {
     document.getElementById('loadingState').style.display = 'block';
     document.getElementById('resultsSection').style.display = 'none';
 
-    const prompt = `You are a Spanish language teacher evaluating a CEFR A2 level student's writing. The student was given this task:
+    // ===== GEMINI EXAMINER PROMPT =====
+    const examinerPrompt = `You are a professional CDI/DELE A2 Spanish language examiner. You evaluate writing tasks for CEFR A2 level students.
 
-A friend sent a mobile message inviting them to go shopping for a birthday present. The student must write a reply that:
-1. Greets the friend
-2. Explains they cannot go and apologizes
-3. Asks if there are gift ideas and suggests presents
-4. Suggests a place to buy the present
-5. Asks about going together to the party and says goodbye
+IMPORTANT EVALUATION RULES:
+- You are evaluating an A2 (beginner-intermediate) student
+- Accept simple grammatical structures if communication is clear
+- Prioritize communication clarity over perfection
+- Be encouraging but honest
+- Explain all corrections in SIMPLE ENGLISH that A2 students can understand
+- Do NOT require advanced grammar (subjunctive, complex relative clauses, etc.)
+- Simple past (preterito indefinido) and imperfect (imperfecto) are expected at A2
 
-Here is the student's essay:
+THE TASK:
+The student had to write about a restaurant they visited. They needed to cover:
+1. What the restaurant was like, where it was, what type of food they served
+2. Who recommended it
+3. Who they went with
+4. What they ate
+5. Whether they liked it or not, and why
+
+SCORING SYSTEM (total 10 points):
+- Grammar (0-3): Verb conjugation, agreement, sentence structure
+- Vocabulary (0-2): Range and appropriateness of words used
+- Task completion (0-3): Did they cover all 7 required points?
+- Organization/cohesion (0-1): Logical flow, use of connectors, paragraphing
+- Orthography/accents (0-1): Spelling, accents, punctuation marks
+
+STUDENT'S ESSAY:
 """
 ${text}
 """
 
-Please analyze this essay and provide feedback in the following JSON format exactly:
+RESPOND WITH ONLY VALID JSON in this exact format:
 {
-  "grammar": <score 0-3>,
-  "vocab": <score 0-2>,
-  "task": <score 0-3>,
-  "org": <score 0-1>,
-  "ortho": <score 0-1>,
-  "total": <total out of 10>,
+  "grammar": <number 0-3>,
+  "vocab": <number 0-2>,
+  "task": <number 0-3>,
+  "org": <number 0-1>,
+  "ortho": <number 0-1>,
+  "total": <number sum of above>,
+  "cefrFeedback": "<one sentence CEFR A2 level assessment>",
   "feedback": [
-    {"type": "error|warning|success|info", "text": "feedback text in simple English for A2 learners"}
+    {"type": "error", "text": "<grammar/spelling mistake explanation in simple English>"},
+    {"type": "warning", "text": "<missing task element or style issue>"},
+    {"type": "success", "text": "<what the student did well>"},
+    {"type": "info", "text": "<helpful tip for improvement>"}
   ],
-  "reviewHtml": "<the essay text with <span class=\\"highlight-error\\" title=\\"explanation\\">errors</span> highlighted>"
+  "corrections": [
+    {"category": "Grammar|Spelling|Punctuation|Vocabulary|Style", "original": "<wrong text>", "corrected": "<correct version>", "explanation": "<simple explanation in English>"}
+  ],
+  "reviewHtml": "<the complete essay text with errors marked using <span class=\\"highlight-error\\" title=\\"explanation\\">wrong text</span> and style issues with <span class=\\"highlight-warning\\" title=\\"explanation\\">text</span>. Replace newlines with <br>. Escape HTML entities.>"
 }
 
-Important rules:
-- Give feedback in SIMPLE English suitable for beginners
-- Be encouraging but honest
-- This is A2 level - accept simple structures if communication is clear
-- Do NOT require advanced grammar
-- Check all 7 task requirements
-- Highlight grammar, spelling, accent, and punctuation errors
-- Use "highlight-error" class for errors and "highlight-warning" class for style issues
-- Replace newlines with <br> in reviewHtml
-- Keep scores fair for A2 level expectations
-
-Return ONLY valid JSON, nothing else.`;
+IMPORTANT:
+- Include at least 3 feedback items
+- Include corrections for every mistake found
+- The reviewHtml must contain the COMPLETE essay with inline error highlighting
+- Keep explanations SHORT and SIMPLE (A2 student level English)
+- Be fair - this is A2 level, not C1
+- Return ONLY valid JSON, no other text`;
 
     try {
-        const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + apiKey, {
+        const response = await fetch(GEMINI_API_URL + '?key=' + apiKey, {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                contents: [{parts: [{text: prompt}]}],
-                generationConfig: {temperature: 0.3}
+                contents: [{ parts: [{ text: examinerPrompt }] }],
+                generationConfig: {
+                    temperature: 0.3,
+                    maxOutputTokens: 4096
+                }
             })
         });
 
         if (!response.ok) {
-            throw new Error('API Error: ' + response.status + ' - ' + (response.status === 400 ? 'Invalid API key' : 'Request failed'));
+            const errorData = await response.json().catch(function() { return {}; });
+            let errorMsg = 'API Error: Status ' + response.status;
+            if (response.status === 400) errorMsg = 'Invalid API key or bad request. Please check your key.';
+            else if (response.status === 403) errorMsg = 'API key does not have permission. Check your Google AI Studio settings.';
+            else if (response.status === 429) errorMsg = 'Rate limit reached. Please wait a moment and try again.';
+            else if (response.status === 500) errorMsg = 'Gemini server error. Please try again later.';
+            throw new Error(errorMsg);
         }
 
         const data = await response.json();
+
+        if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
+            throw new Error('Unexpected API response format. The AI may have refused to answer.');
+        }
+
         let resultText = data.candidates[0].content.parts[0].text;
-        
-        // Clean up markdown code blocks if present
+
+        // Clean markdown code blocks if present
         resultText = resultText.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
-        
-        const result = JSON.parse(resultText);
+
+        let result;
+        try {
+            result = JSON.parse(resultText);
+        } catch (parseError) {
+            // Try to extract JSON from the response
+            const jsonMatch = resultText.match(/\{[\s\S]*\}/);
+            if (jsonMatch) {
+                result = JSON.parse(jsonMatch[0]);
+            } else {
+                throw new Error('Could not parse AI response as JSON. Falling back to heuristic analysis.');
+            }
+        }
+
+        // Validate and sanitize the result
+        result.grammar = Math.max(0, Math.min(3, Number(result.grammar) || 0));
+        result.vocab = Math.max(0, Math.min(2, Number(result.vocab) || 0));
+        result.task = Math.max(0, Math.min(3, Number(result.task) || 0));
+        result.org = Math.max(0, Math.min(1, Number(result.org) || 0));
+        result.ortho = Math.max(0, Math.min(1, Number(result.ortho) || 0));
+        result.total = Math.round((result.grammar + result.vocab + result.task + result.org + result.ortho) * 10) / 10;
+        result.feedback = result.feedback || [];
+        result.corrections = result.corrections || [];
+        result.reviewHtml = result.reviewHtml || escapeHtml(text).replace(/\n/g, '<br>');
+        result.cefrFeedback = result.cefrFeedback || '';
+
         displayResults(result);
+
     } catch (error) {
         document.getElementById('loadingState').style.display = 'none';
-        let msg = 'Error: ' + error.message;
-        if (error.message.includes('Failed to fetch')) {
-            msg = 'Network error: Please check your internet connection.';
-        } else if (error.message.includes('JSON')) {
-            msg = 'Error parsing AI response. Please try again.';
+
+        if (error.message.includes('Falling back') || error.message.includes('parse')) {
+            // Fallback to heuristic
+            alert('AI response was not valid. Using heuristic analysis instead.');
+            const fallback = heuristicAnalysis(text);
+            displayResults(fallback);
+        } else if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+            alert('Network error: Please check your internet connection. You can switch to Heuristic mode for offline analysis.');
+        } else {
+            alert(error.message);
         }
-        alert(msg);
     }
 }
 </script>
