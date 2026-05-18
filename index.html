@@ -3,914 +3,777 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CDI/DELE A2 Spanish Writing Exam - Health &amp; Illness</title>
+<title>CDI/DELE A2 - Writing Exam: Un Viaje Especial</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#fafaf9;--surface:#ffffff;--surface-alt:#f5f5f4;--border:#e7e5e4;
---text:#1c1917;--text-muted:#78716c;--text-light:#a8a29e;
---accent:#64748b;--accent-light:#94a3b8;--accent-subtle:#f1f5f9;
---error:#dc2626;--error-light:#fef2f2;--error-border:#fecaca;
---success:#16a34a;--success-light:#f0fdf4;--success-border:#bbf7d0;
---warning:#d97706;--warning-light:#fffbeb;--warning-border:#fde68a;
---shadow-sm:0 1px 2px rgba(0,0,0,.05);
---shadow:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);
---shadow-lg:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -4px rgba(0,0,0,.04);
---radius:12px;--radius-lg:16px;
---transition:all .3s cubic-bezier(.4,0,.2,1);
---font:Georgia,serif;--font-sans:system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-[data-theme="dark"]{
---bg:#1a1a1a;--surface:#262626;--surface-alt:#333333;--border:#404040;
---text:#f5f5f4;--text-muted:#a8a29e;--text-light:#78716c;
---accent:#94a3b8;--accent-light:#cbd5e1;--accent-subtle:#1e293b;
---shadow-sm:0 1px 2px rgba(0,0,0,.2);
---shadow:0 4px 6px -1px rgba(0,0,0,.3),0 2px 4px -2px rgba(0,0,0,.2);
---shadow-lg:0 10px 15px -3px rgba(0,0,0,.4),0 4px 6px -4px rgba(0,0,0,.2);
-}
-body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;transition:var(--transition);min-height:100vh}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fefefe;--surface:#ffffff;--surface-alt:#f8f7f5;--text:#2c2c2c;--text-muted:#6b6b6b;--accent:#5b7fa4;--accent-light:#e8f0f8;--border:#e8e6e3;--shadow:0 2px 12px rgba(0,0,0,0.06);--shadow-lg:0 8px 32px rgba(0,0,0,0.08);--radius:12px;--radius-lg:16px;--font:'Georgia','Times New Roman',serif;--font-sans:system-ui,-apple-system,'Segoe UI',sans-serif;--error:#c0392b;--success:#27ae60;--warning:#d4a017;--ivory:#faf8f5}
+[data-theme="dark"]{--bg:#1a1a1a;--surface:#242424;--surface-alt:#2a2a2a;--text:#e8e6e3;--text-muted:#a0a0a0;--accent:#7ba3c9;--accent-light:#2a3a4a;--border:#3a3a3a;--shadow:0 2px 12px rgba(0,0,0,0.3);--shadow-lg:0 8px 32px rgba(0,0,0,0.4);--ivory:#1e1e1e}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;transition:all 0.3s ease}
 .container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
-h1,h2,h3,h4{font-family:var(--font);font-weight:400;letter-spacing:-.02em}
-.header{text-align:center;padding:3rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
-.header h1{font-size:2.2rem;color:var(--text);margin-bottom:.5rem}
-.header p{color:var(--text-muted);font-size:1rem}
-.badge{display:inline-block;padding:.25rem .75rem;background:var(--accent-subtle);color:var(--accent);border-radius:20px;font-size:.8rem;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
-.top-bar{display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding:1rem 0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;box-shadow:var(--shadow-sm);transition:var(--transition)}
-.card:hover{box-shadow:var(--shadow)}
-.card-title{font-size:1.2rem;margin-bottom:1rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
-.card-title .icon{font-size:1.3rem}
-.task-message{background:var(--surface-alt);border-left:3px solid var(--accent);padding:1.5rem;border-radius:0 var(--radius) var(--radius) 0;margin:1rem 0;font-style:italic;color:var(--text-muted);line-height:1.8}
-.task-list{list-style:none;padding:0;margin:1rem 0}
-.task-list li{padding:.6rem 0;padding-left:1.5rem;position:relative;color:var(--text-muted)}
-.task-list li::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;background:var(--accent-light);border-radius:50%}
-textarea{width:100%;min-height:280px;padding:1.5rem;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font-sans);font-size:1rem;line-height:1.8;color:var(--text);background:var(--surface);resize:vertical;transition:var(--transition);outline:none}
-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(100,116,139,.1)}
-textarea::placeholder{color:var(--text-light)}
-.controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1.5rem 0}
-.btn{padding:.7rem 1.5rem;border:none;border-radius:var(--radius);font-size:.9rem;font-weight:500;cursor:pointer;transition:var(--transition);font-family:var(--font-sans);display:inline-flex;align-items:center;gap:.4rem}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:#475569;transform:translateY(-1px);box-shadow:var(--shadow)}
-.btn-primary:disabled{background:var(--text-light);cursor:not-allowed;transform:none;box-shadow:none}
-.btn-secondary{background:var(--surface-alt);color:var(--text-muted);border:1px solid var(--border)}
-.btn-secondary:hover{background:var(--border);color:var(--text)}
-.btn-danger{background:var(--error-light);color:var(--error);border:1px solid var(--error-border)}
-.btn-danger:hover{background:var(--error);color:#fff}
-.btn-success{background:var(--success-light);color:var(--success);border:1px solid var(--success-border)}
-.btn-success:hover{background:var(--success);color:#fff}
-.word-counter{font-size:.85rem;color:var(--text-muted);display:flex;align-items:center;gap:.3rem}
-.word-counter.warning{color:var(--warning)}
-.word-counter.success{color:var(--success)}
-.timer{font-size:1.1rem;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;padding:.5rem 1rem;background:var(--surface-alt);border-radius:var(--radius);border:1px solid var(--border)}
-.timer.danger{color:var(--error);border-color:var(--error-border);background:var(--error-light)}
-.progress-bar{width:100%;height:6px;background:var(--surface-alt);border-radius:3px;overflow:hidden;margin:1rem 0}
-.progress-bar .fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease}
-.progress-bar .fill.warning{background:var(--warning)}
-.progress-bar .fill.success{background:var(--success)}
-.main-grid{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;align-items:start}
-.sidebar{position:sticky;top:1.5rem}
-.sidebar .card{padding:1.5rem}
-.sidebar h4{font-size:1rem;margin-bottom:.75rem;color:var(--text)}
-.vocab-list{list-style:none;padding:0}
-.vocab-list li{padding:.4rem 0;font-size:.85rem;color:var(--text-muted);border-bottom:1px solid var(--border)}
-.vocab-list li:last-child{border-bottom:none}
-.vocab-list li span{color:var(--text);font-weight:500}
-.toggle{position:relative;width:44px;height:24px;background:var(--border);border-radius:12px;cursor:pointer;transition:var(--transition)}
-.toggle.active{background:var(--accent)}
-.toggle::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:var(--transition);box-shadow:var(--shadow-sm)}
-.toggle.active::after{left:22px}
-.settings-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;display:none}
-.settings-panel.visible{display:block}
-.settings-panel input[type="text"]{width:100%;padding:.7rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-size:.9rem;background:var(--surface-alt);color:var(--text);outline:none;transition:var(--transition)}
-.settings-panel input[type="text"]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(100,116,139,.1)}
-.ai-status{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-muted)}
-.ai-status .dot{width:8px;height:8px;border-radius:50%;background:var(--text-light)}
-.ai-status .dot.connected{background:var(--success)}
-.ai-status .dot.disconnected{background:var(--error)}
-.loading-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:1000;align-items:center;justify-content:center}
-.loading-overlay.visible{display:flex}
-.loading-box{background:var(--surface);border-radius:var(--radius-lg);padding:3rem;text-align:center;box-shadow:var(--shadow-lg)}
-.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem}
-@keyframes spin{to{transform:rotate(360deg)}}
-.results-section{display:none}
+h1,h2,h3,h4{font-family:var(--font);font-weight:400;letter-spacing:-0.02em}
+.header{text-align:center;padding:2.5rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.header h1{font-size:1.8rem;color:var(--text);margin-bottom:0.3rem}
+.header p{color:var(--text-muted);font-size:0.95rem}
+.badge{display:inline-block;background:var(--accent-light);color:var(--accent);padding:0.25rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:500;margin-top:0.5rem}
+.controls-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;padding:1rem 1.5rem;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)}
+.timer{font-family:var(--font);font-size:1.3rem;color:var(--accent);font-weight:400}
+.timer.warning{color:var(--warning)}
+.timer.danger{color:var(--error);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.controls-right{display:flex;align-items:center;gap:0.75rem}
+.btn{padding:0.5rem 1.2rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer;font-size:0.85rem;font-family:var(--font-sans);transition:all 0.2s ease}
+.btn:hover{background:var(--accent-light);border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:white;border-color:var(--accent)}
+.btn-primary:hover{background:#4a6e93;border-color:#4a6e93;color:white}
+.btn-primary:disabled{background:var(--accent);opacity:0.4}
+.btn-sm{padding:0.35rem 0.8rem;font-size:0.8rem}
+.toggle-dark{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:1.1rem;transition:all 0.2s}
+.toggle-dark:hover{background:var(--accent-light)}
+.main-grid{display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:start}
+@media(max-width:900px){.main-grid{grid-template-columns:1fr}.sidebar{order:-1}}
+.task-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.task-card h3{font-size:1.1rem;margin-bottom:1rem;color:var(--accent)}
+.task-card ul{list-style:none;padding:0}
+.task-card ul li{padding:0.4rem 0;padding-left:1.2rem;position:relative;color:var(--text);font-size:0.92rem}
+.task-card ul li::before{content:"\2022";position:absolute;left:0;color:var(--accent)}
+.writing-area{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow)}
+.writing-area textarea{width:100%;min-height:320px;border:none;outline:none;font-family:var(--font);font-size:1.05rem;line-height:1.9;resize:vertical;background:transparent;color:var(--text)}
+.writing-area textarea::placeholder{color:var(--text-muted);opacity:0.6}
+.word-counter{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border);margin-top:1rem}
+.word-count{font-size:0.85rem;color:var(--text-muted)}
+.word-count.insufficient{color:var(--error)}
+.word-count.sufficient{color:var(--success)}
+.progress-bar{width:120px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.3s ease}
+.progress-bar-fill.warn{background:var(--warning)}
+.progress-bar-fill.good{background:var(--success)}
+.action-buttons{display:flex;gap:0.75rem;margin-top:1.5rem;flex-wrap:wrap}
+.sidebar{display:flex;flex-direction:column;gap:1.5rem}
+.sidebar-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow)}
+.sidebar-card h4{font-size:0.9rem;color:var(--accent);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.05em;font-family:var(--font-sans);font-weight:600}
+.vocab-list{display:flex;flex-wrap:wrap;gap:0.4rem}
+.vocab-chip{background:var(--surface-alt);border:1px solid var(--border);padding:0.2rem 0.6rem;border-radius:6px;font-size:0.78rem;color:var(--text-muted);transition:all 0.2s}
+.vocab-chip:hover{background:var(--accent-light);color:var(--accent);border-color:var(--accent)}
+.tip-item{font-size:0.82rem;color:var(--text-muted);padding:0.3rem 0;border-bottom:1px solid var(--border)}
+.tip-item:last-child{border-bottom:none}
+.settings-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-top:2rem;box-shadow:var(--shadow)}
+.settings-panel h3{font-size:1rem;margin-bottom:1rem;color:var(--accent)}
+.setting-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.setting-row label{font-size:0.85rem;color:var(--text-muted);min-width:80px}
+.setting-row input[type="text"]{flex:1;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);color:var(--text);font-size:0.85rem;min-width:200px}
+.switch{position:relative;width:44px;height:24px;display:inline-block}
+.switch input{opacity:0;width:0;height:0}
+.switch .slider{position:absolute;inset:0;background:var(--border);border-radius:12px;cursor:pointer;transition:0.3s}
+.switch .slider::before{content:"";position:absolute;width:18px;height:18px;left:3px;bottom:3px;background:white;border-radius:50%;transition:0.3s}
+.switch input:checked+.slider{background:var(--accent)}
+.switch input:checked+.slider::before{transform:translateX(20px)}
+.ai-status{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.8rem;color:var(--text-muted)}
+.ai-status .dot{width:8px;height:8px;border-radius:50%;background:#ccc}
+.ai-status .dot.active{background:var(--success)}
+.ai-status .dot.error{background:var(--error)}
+.results-section{margin-top:2rem;display:none}
 .results-section.visible{display:block}
-.score-display{text-align:center;padding:2rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
-.score-circle{width:100px;height:100px;border-radius:50%;border:4px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:2rem;font-weight:300;font-family:var(--font)}
-.score-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0}
-.score-item{padding:1rem;background:var(--surface-alt);border-radius:var(--radius);text-align:center}
-.score-item .label{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
-.score-item .value{font-size:1.4rem;font-family:var(--font);margin-top:.3rem}
-.correction-item{padding:1rem;margin:.75rem 0;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-alt)}
-.correction-item .original{text-decoration:line-through;color:var(--error);background:var(--error-light);padding:.1rem .3rem;border-radius:4px}
-.correction-item .corrected{color:var(--success);font-weight:500;background:var(--success-light);padding:.1rem .3rem;border-radius:4px}
-.correction-item .explanation{font-size:.85rem;color:var(--text-muted);margin-top:.5rem}
-.correction-item .category{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:500;margin-bottom:.3rem}
-.highlighted-text{line-height:2;font-size:1rem}
-.highlighted-text .error-word{text-decoration:underline wavy var(--error);text-underline-offset:3px;cursor:pointer;position:relative;padding:.1rem .2rem;border-radius:3px;background:var(--error-light)}
-.highlighted-text .error-word:hover::after{content:attr(data-tooltip);position:absolute;bottom:100%;left:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.5rem .75rem;font-size:.8rem;white-space:nowrap;box-shadow:var(--shadow-lg);z-index:10;color:var(--text)}
-.feedback-section{margin:1.5rem 0;padding:1rem 1.5rem;border-radius:var(--radius);border-left:3px solid var(--accent)}
-.feedback-section.strengths{border-left-color:var(--success);background:var(--success-light)}
-.feedback-section.weaknesses{border-left-color:var(--warning);background:var(--warning-light)}
-.feedback-section h4{margin-bottom:.5rem;font-size:1rem}
-.feedback-section ul{list-style:none;padding:0}
-.feedback-section ul li{padding:.3rem 0;font-size:.9rem;color:var(--text-muted)}
-.feedback-section ul li::before{content:"\2022";margin-right:.5rem;color:var(--accent)}
-.dark-toggle{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-muted);cursor:pointer}
-.sample-answer{display:none;padding:1.5rem;background:var(--surface-alt);border-radius:var(--radius);margin:1rem 0;font-size:.9rem;line-height:1.8;color:var(--text-muted);border:1px solid var(--border)}
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow-lg);margin-bottom:1.5rem}
+.score-display{text-align:center;padding:2rem 0}
+.score-big{font-family:var(--font);font-size:3.5rem;color:var(--accent);font-weight:400}
+.score-big span{font-size:1.5rem;color:var(--text-muted)}
+.score-label{font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem}
+.score-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.5rem}
+.score-item{background:var(--surface-alt);padding:1rem;border-radius:var(--radius);border:1px solid var(--border)}
+.score-item-label{font-size:0.8rem;color:var(--text-muted);margin-bottom:0.3rem}
+.score-item-value{font-size:1.3rem;font-family:var(--font);color:var(--accent)}
+.feedback-section{margin-top:1.5rem}
+.feedback-section h4{font-size:0.9rem;color:var(--accent);margin-bottom:0.75rem;font-family:var(--font-sans);font-weight:600}
+.feedback-list{list-style:none;padding:0}
+.feedback-list li{padding:0.5rem 0;font-size:0.88rem;color:var(--text);border-bottom:1px solid var(--border)}
+.feedback-list li:last-child{border-bottom:none}
+.correction-display{margin-top:1.5rem;padding:1.5rem;background:var(--ivory);border-radius:var(--radius);border:1px solid var(--border);line-height:2;font-family:var(--font);font-size:1rem}
+.correction-display .error-word{text-decoration:underline wavy var(--error);position:relative;cursor:pointer;color:var(--error)}
+.correction-display .error-word .tooltip{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:0.6rem 0.9rem;font-size:0.78rem;white-space:nowrap;box-shadow:var(--shadow-lg);z-index:10;color:var(--text);font-family:var(--font-sans)}
+.correction-display .error-word:hover .tooltip{display:block}
+.tooltip-correction{color:var(--success);font-weight:500}
+.tooltip-category{color:var(--text-muted);font-size:0.72rem;display:block;margin-top:0.2rem}
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center}
+.loading-overlay.visible{display:flex}
+.loading-box{background:var(--surface);border-radius:var(--radius-lg);padding:2.5rem;text-align:center;box-shadow:var(--shadow-lg)}
+.loading-spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-box p{font-size:0.9rem;color:var(--text-muted)}
+.warning-msg{background:var(--accent-light);border:1px solid var(--accent);color:var(--accent);padding:0.75rem 1rem;border-radius:8px;font-size:0.83rem;margin-top:1rem;display:none}
+.warning-msg.visible{display:block}
+.warning-msg.error-msg{background:#fdf0ef;border-color:var(--error);color:var(--error)}
+[data-theme="dark"] .warning-msg.error-msg{background:#3a2020;border-color:var(--error);color:#f0a0a0}
+.sample-answer{display:none;margin-top:1.5rem;padding:1.5rem;background:var(--ivory);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:0.95rem;line-height:1.9;color:var(--text)}
 .sample-answer.visible{display:block}
-.tips-section{font-size:.85rem;color:var(--text-muted);line-height:1.8}
-.tips-section li{margin-bottom:.3rem}
-.warning-message{padding:.75rem 1rem;background:var(--warning-light);border:1px solid var(--warning-border);border-radius:var(--radius);font-size:.85rem;color:var(--warning);display:none;margin:.75rem 0}
-.warning-message.visible{display:block}
-@media(max-width:900px){
-.main-grid{grid-template-columns:1fr}
-.sidebar{position:static}
-}
-@media print{
-.top-bar,.controls,.sidebar,.settings-panel,.btn,.timer,.loading-overlay{display:none!important}
-.card{box-shadow:none;border:1px solid #ddd}
-.results-section{display:block!important}
-}
+.model-indicator{font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem}
+@media print{.controls-bar,.sidebar,.action-buttons,.settings-panel,.btn,.toggle-dark{display:none!important}.main-grid{grid-template-columns:1fr}.results-section{display:block!important}}
 </style>
 </head>
 <body>
 <div class="container">
-<div class="top-bar">
-<div class="ai-status" id="aiStatus">
-<span class="dot" id="aiDot"></span>
-<span id="aiStatusText">AI Disconnected</span>
-</div>
-<label class="dark-toggle" id="darkToggle">
-<span>Dark Mode</span>
-<div class="toggle" id="darkToggleBtn"></div>
-</label>
-<button class="btn btn-secondary" id="settingsBtn">Settings</button>
-</div>
+<header class="header">
+<h1>Un Viaje Especial</h1>
+<p>CDI / DELE A2 &mdash; Expresi&oacute;n e Interacci&oacute;n Escritas</p>
+<span class="badge">CEFR A2 &bull; Tarea de Escritura</span>
+</header>
 
-<div class="header">
-<span class="badge">CDI / DELE A2</span>
-<h1>Spanish Writing Exam</h1>
-<p>Health &amp; Illness - Expresion escrita</p>
-</div>
-<div class="settings-panel" id="settingsPanel">
-<h3 class="card-title"><span class="icon">&#9881;</span> AI Settings - Gemini API</h3>
-<p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem">
-Enter your Gemini API key to enable AI-powered essay correction. Get a free key from
-<a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--accent)">Google AI Studio</a>.
-</p>
-<div style="display:flex;gap:.75rem;margin-bottom:1rem">
-<input type="text" id="apiKeyInput" placeholder="Paste your Gemini API key here...">
-<button class="btn btn-primary" id="saveKeyBtn">Save API Key</button>
-</div>
-<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
-<button class="btn btn-success" id="testConnectionBtn">Test Connection</button>
-<label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-muted);cursor:pointer">
-<span>AI Checking</span>
-<div class="toggle" id="aiToggle"></div>
-</label>
-<span id="connectionStatus" style="font-size:.85rem;color:var(--text-muted)"></span>
+<div class="controls-bar">
+<div class="timer" id="timer">45:00</div>
+<div class="controls-right">
+<span class="ai-status" id="aiStatus"><span class="dot" id="aiDot"></span><span id="aiModelLabel">AI Off</span></span>
+<button class="toggle-dark" id="darkToggle" title="Toggle dark mode">&#9790;</button>
 </div>
 </div>
 
 <div class="main-grid">
 <div class="main-content">
-<div class="card">
-<h3 class="card-title"><span class="icon">&#128221;</span> Task Instructions</h3>
-<div class="task-message">
-Usted tiene que escribir un texto sobre una vez que estuvo enfermo. Hable de:
-</div>
-<ul class="task-list">
-<li>Que le paso, que sintomas tenia.</li>
-<li>Como se sentia.</li>
-<li>Que hizo: que medicinas tomo y a que medicos fue.</li>
-<li>Cuanto tiempo tardo en curarse.</li>
-<li>Si ha vuelto a tener el mismo problema.</li>
+<div class="task-card">
+<h3>Instrucciones de la Tarea</h3>
+<p style="font-size:0.9rem;color:var(--text);margin-bottom:0.75rem;">Usted tiene que escribir un texto sobre <strong>un viaje especial</strong>. Hable de:</p>
+<ul>
+<li>Ad&oacute;nde fue, cu&aacute;ndo y con qui&eacute;n.</li>
+<li>Por qu&eacute; decidi&oacute; ir all&iacute;.</li>
+<li>C&oacute;mo era el lugar, qu&eacute; tiempo hac&iacute;a.</li>
+<li>Qu&eacute; actividades hizo all&iacute;, qu&eacute; comi&oacute;.</li>
+<li>Su opini&oacute;n sobre el lugar y el viaje.</li>
 </ul>
-<p style="font-size:.85rem;color:var(--text-muted);margin-top:1rem">
-<strong>Minimum:</strong> 80 words | <strong>Time limit:</strong> 45 minutes | <strong>Maximum score:</strong> 10 points
-</p>
+<p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.75rem;">M&iacute;nimo: 80 palabras &bull; Puntuaci&oacute;n m&aacute;xima: 10</p>
 </div>
 
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
-<h3 class="card-title" style="margin-bottom:0"><span class="icon">&#9998;</span> Your Essay</h3>
-<div class="timer" id="timer">45:00</div>
+<div class="writing-area">
+<textarea id="essayInput" placeholder="Escriba su texto aqu&iacute;..."></textarea>
+<div class="word-counter">
+<span class="word-count" id="wordCount">0 palabras</span>
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
 </div>
-<div class="progress-bar"><div class="fill" id="progressFill" style="width:0%"></div></div>
-<textarea id="essayInput" placeholder="Write your essay here about a time you were ill..."></textarea>
-<div class="warning-message" id="wordWarning">You need at least 80 words to submit your essay for evaluation.</div>
-<div class="controls">
-<span class="word-counter" id="wordCounter">0 words</span>
-<div style="margin-left:auto;display:flex;gap:.75rem;flex-wrap:wrap">
-<button class="btn btn-secondary" id="startTimerBtn">Start Timer</button>
-<button class="btn btn-secondary" id="resetTimerBtn">Reset Timer</button>
-<button class="btn btn-danger" id="resetEssayBtn">Reset Essay</button>
-<button class="btn btn-primary" id="checkEssayBtn" disabled>Check Essay</button>
+</div>
+
+<div class="warning-msg" id="wordWarning">Please write at least 80 words to submit your essay for checking.</div>
+
+<div class="action-buttons">
+<button class="btn btn-primary" id="checkBtn" disabled>Check Essay</button>
+<button class="btn" id="sampleBtn">Show Sample Answer</button>
+<button class="btn" id="resetBtn">Reset</button>
+</div>
+
+<div class="sample-answer" id="sampleAnswer">
+<strong style="display:block;margin-bottom:0.5rem;color:var(--accent);">Sample A2 Answer:</strong>
+El verano pasado fui a Barcelona con mi familia. Decidimos ir all&iacute; porque quer&iacute;amos ver el mar y visitar la ciudad. Fuimos en agosto durante dos semanas.<br><br>
+Barcelona es una ciudad muy bonita y grande. Hab&iacute;a muchos edificios interesantes y parques. El tiempo era muy bueno, hac&iacute;a mucho sol y calor todos los d&iacute;as.<br><br>
+Visitamos la Sagrada Familia y el Parque G&uuml;ell. Tambi&eacute;n fuimos a la playa todos los d&iacute;as. Comimos paella, tapas y mucho marisco. Todo estaba muy rico.<br><br>
+Me gust&oacute; mucho el viaje porque lo pasamos muy bien juntos. Barcelona es un lugar incre&iacute;ble y quiero volver el pr&oacute;ximo a&ntilde;o.
+</div>
+
+<div class="results-section" id="resultsSection">
+<div class="result-card">
+<div class="score-display">
+<div class="score-big" id="finalScore">0<span>/10</span></div>
+<div class="score-label">Final Score</div>
+</div>
+<div class="score-breakdown" id="scoreBreakdown"></div>
+</div>
+<div class="result-card">
+<h3 style="font-family:var(--font);margin-bottom:1rem;color:var(--accent);">Corrected Essay</h3>
+<div class="correction-display" id="correctionDisplay"></div>
+</div>
+<div class="result-card" id="feedbackCard">
+<div class="feedback-section">
+<h4>Strengths</h4>
+<ul class="feedback-list" id="strengthsList"></ul>
+</div>
+<div class="feedback-section" style="margin-top:1rem">
+<h4>Areas to Improve</h4>
+<ul class="feedback-list" id="weaknessesList"></ul>
+</div>
+<div class="feedback-section" style="margin-top:1rem">
+<h4>Suggestions</h4>
+<ul class="feedback-list" id="suggestionsList"></ul>
+</div>
+</div>
+</div>
+</div>
+
+<aside class="sidebar">
+<div class="sidebar-card">
+<h4>Travel Vocabulary</h4>
+<div class="vocab-list">
+<span class="vocab-chip">el viaje</span><span class="vocab-chip">las vacaciones</span><span class="vocab-chip">el hotel</span><span class="vocab-chip">la playa</span><span class="vocab-chip">el aeropuerto</span><span class="vocab-chip">el billete</span><span class="vocab-chip">la maleta</span><span class="vocab-chip">el pasaporte</span><span class="vocab-chip">viajar</span><span class="vocab-chip">visitar</span><span class="vocab-chip">conocer</span><span class="vocab-chip">reservar</span>
+</div>
+</div>
+<div class="sidebar-card">
+<h4>Vacation &amp; Places</h4>
+<div class="vocab-list">
+<span class="vocab-chip">la monta&ntilde;a</span><span class="vocab-chip">el mar</span><span class="vocab-chip">el campo</span><span class="vocab-chip">la isla</span><span class="vocab-chip">el museo</span><span class="vocab-chip">el monumento</span><span class="vocab-chip">el restaurante</span><span class="vocab-chip">la ciudad</span><span class="vocab-chip">el pueblo</span><span class="vocab-chip">el parque</span>
+</div>
+</div>
+<div class="sidebar-card">
+<h4>Weather</h4>
+<div class="vocab-list">
+<span class="vocab-chip">hac&iacute;a sol</span><span class="vocab-chip">hac&iacute;a calor</span><span class="vocab-chip">hac&iacute;a fr&iacute;o</span><span class="vocab-chip">llov&iacute;a</span><span class="vocab-chip">hac&iacute;a viento</span><span class="vocab-chip">el tiempo</span><span class="vocab-chip">buen tiempo</span><span class="vocab-chip">nublado</span>
+</div>
+</div>
+<div class="sidebar-card">
+<h4>Activities &amp; Transport</h4>
+<div class="vocab-list">
+<span class="vocab-chip">nadar</span><span class="vocab-chip">pasear</span><span class="vocab-chip">comer</span><span class="vocab-chip">comprar</span><span class="vocab-chip">descansar</span><span class="vocab-chip">sacar fotos</span><span class="vocab-chip">en avi&oacute;n</span><span class="vocab-chip">en tren</span><span class="vocab-chip">en coche</span><span class="vocab-chip">en autob&uacute;s</span>
+</div>
+</div>
+<div class="sidebar-card">
+<h4>Useful Connectors</h4>
+<div class="vocab-list">
+<span class="vocab-chip">primero</span><span class="vocab-chip">despu&eacute;s</span><span class="vocab-chip">luego</span><span class="vocab-chip">tambi&eacute;n</span><span class="vocab-chip">porque</span><span class="vocab-chip">pero</span><span class="vocab-chip">adem&aacute;s</span><span class="vocab-chip">por eso</span><span class="vocab-chip">al final</span><span class="vocab-chip">por ejemplo</span>
+</div>
+</div>
+<div class="sidebar-card">
+<h4>A2 Writing Tips</h4>
+<div class="tip-item">Use simple past tenses (fui, com&iacute;, visit&eacute;)</div>
+<div class="tip-item">Connect ideas with porque, pero, tambi&eacute;n</div>
+<div class="tip-item">Give your opinion: me gust&oacute;, fue genial</div>
+<div class="tip-item">Use descriptive adjectives: bonito, grande, tranquilo</div>
+<div class="tip-item">Answer ALL five bullet points</div>
+<div class="tip-item">Write at least 80 words</div>
+</div>
+</aside>
+</div>
+
+<div class="settings-panel">
+<h3>AI Settings (Gemini)</h3>
+<div class="setting-row">
+<label>API Key:</label>
+<input type="text" id="apiKeyInput" placeholder="Enter your Gemini API key...">
+<button class="btn btn-sm" id="saveKeyBtn">Save</button>
+</div>
+<div class="setting-row">
+<label>AI Mode:</label>
+<label class="switch"><input type="checkbox" id="aiToggle"><span class="slider"></span></label>
+<button class="btn btn-sm" id="testAiBtn">Test Connection</button>
+<span class="model-indicator" id="modelIndicator"></span>
 </div>
 </div>
 </div>
 
 <div class="loading-overlay" id="loadingOverlay">
 <div class="loading-box">
-<div class="spinner"></div>
-<p style="color:var(--text-muted)">AI is analyzing your essay...</p>
-<p style="font-size:.8rem;color:var(--text-light);margin-top:.5rem">This may take a few seconds</p>
+<div class="loading-spinner"></div>
+<p>Analyzing your essay...</p>
+<p class="model-indicator" id="loadingModel" style="margin-top:0.5rem;"></p>
 </div>
 </div>
 
-<div class="results-section" id="resultsSection">
-<div class="card">
-<h3 class="card-title"><span class="icon">&#127942;</span> Your Results</h3>
-<div class="score-display">
-<div class="score-circle" id="scoreCircle">-</div>
-<p style="color:var(--text-muted);font-size:.9rem" id="cefrFeedback"></p>
-</div>
-<div class="score-breakdown" id="scoreBreakdown"></div>
-</div>
-
-<div class="card">
-<h3 class="card-title"><span class="icon">&#128270;</span> Highlighted Corrections</h3>
-<div class="highlighted-text" id="highlightedText"></div>
-</div>
-
-<div class="card">
-<h3 class="card-title"><span class="icon">&#128466;</span> Detailed Corrections</h3>
-<div id="correctionsContainer"></div>
-</div>
-
-<div class="card" id="feedbackCard">
-<h3 class="card-title"><span class="icon">&#128172;</span> Feedback</h3>
-<div id="feedbackContainer"></div>
-</div>
-
-<div class="controls" style="justify-content:center">
-<button class="btn btn-secondary" onclick="window.print()">Print Results</button>
-<button class="btn btn-primary" id="tryAgainBtn">Try Again</button>
-</div>
-</div>
-</div>
-
-<div class="sidebar">
-<div class="card">
-<h4>&#129658; Health Vocabulary</h4>
-<ul class="vocab-list">
-<li><span>la fiebre</span> - fever</li>
-<li><span>el dolor de cabeza</span> - headache</li>
-<li><span>el resfriado</span> - cold</li>
-<li><span>la gripe</span> - flu</li>
-<li><span>la tos</span> - cough</li>
-<li><span>el dolor de garganta</span> - sore throat</li>
-<li><span>el mareo</span> - dizziness</li>
-<li><span>las nauseas</span> - nausea</li>
-<li><span>el dolor de estomago</span> - stomach ache</li>
-<li><span>la infeccion</span> - infection</li>
-</ul>
-</div>
-
-<div class="card">
-<h4>&#128138; Medicine &amp; Treatment</h4>
-<ul class="vocab-list">
-<li><span>el medico</span> - doctor</li>
-<li><span>la pastilla</span> - pill</li>
-<li><span>el jarabe</span> - syrup</li>
-<li><span>el antibiotico</span> - antibiotic</li>
-<li><span>la receta</span> - prescription</li>
-<li><span>la farmacia</span> - pharmacy</li>
-<li><span>el hospital</span> - hospital</li>
-<li><span>la consulta</span> - appointment</li>
-<li><span>descansar</span> - to rest</li>
-<li><span>recuperarse</span> - to recover</li>
-</ul>
-</div>
-
-<div class="card">
-<h4>&#128279; Useful Connectors</h4>
-<ul class="vocab-list">
-<li><span>primero</span> - first</li>
-<li><span>despues</span> - after</li>
-<li><span>luego</span> - then</li>
-<li><span>ademas</span> - also/besides</li>
-<li><span>por eso</span> - because of that</li>
-<li><span>al final</span> - in the end</li>
-<li><span>porque</span> - because</li>
-<li><span>aunque</span> - although</li>
-<li><span>sin embargo</span> - however</li>
-<li><span>por ejemplo</span> - for example</li>
-</ul>
-</div>
-
-<div class="card">
-<h4>&#128161; Expressions</h4>
-<ul class="vocab-list">
-<li><span>me sentia mal</span> - I felt bad</li>
-<li><span>tenia fiebre</span> - I had fever</li>
-<li><span>me dolia...</span> - ...hurt me</li>
-<li><span>fui al medico</span> - I went to the doctor</li>
-<li><span>me receto</span> - prescribed me</li>
-<li><span>tarde X dias</span> - it took X days</li>
-<li><span>me recupere</span> - I recovered</li>
-<li><span>no he vuelto a...</span> - I haven't... again</li>
-</ul>
-</div>
-
-<div class="card">
-<h4>&#128218; Writing Tips</h4>
-<div class="tips-section">
-<ul style="list-style:none;padding:0">
-<li>&#8226; Use past tenses: preterite and imperfect</li>
-<li>&#8226; Start with what happened</li>
-<li>&#8226; Describe symptoms clearly</li>
-<li>&#8226; Explain your feelings</li>
-<li>&#8226; Mention specific medicine/doctor</li>
-<li>&#8226; State recovery time</li>
-<li>&#8226; End with current status</li>
-<li>&#8226; Use connectors between ideas</li>
-<li>&#8226; Keep sentences short and clear</li>
-</ul>
-</div>
-</div>
-
-<div class="card">
-<button class="btn btn-secondary" id="sampleBtn" style="width:100%">Show Sample A2 Answer</button>
-<div class="sample-answer" id="sampleAnswer">
-El mes pasado estuve muy enfermo. Tenia mucha fiebre y dolor de cabeza. Tambien me dolia la garganta y tenia tos. Me sentia muy cansado y no podia dormir bien. Primero, fui a la farmacia y compre un jarabe para la tos. Pero despues de dos dias, no me sentia mejor. Entonces fui al medico. El medico me examino y me dijo que tenia una infeccion. Me receto un antibiotico y me dijo que tenia que descansar mucho. Tarde una semana en recuperarme completamente. Ahora me siento bien y no he vuelto a tener el mismo problema. Creo que me enferme porque no dormia suficiente.
-</div>
-</div>
-</div>
-</div>
-</div>
 <script>
-// ===== GEMINI API CONFIGURATION =====
-const GEMINI_API_KEY = localStorage.getItem("gemini_api_key") || "";
-const GEMINI_MODEL = "gemini-1.5-flash";
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+(function() {
+"use strict";
 
-// ===== STATE =====
-let timerInterval = null;
-let timeLeft = 45 * 60;
+// --- Configuration ---
+const MODELS = ["gemini-2.0-flash-lite","gemini-2.0-flash","gemini-1.5-pro"];
+let GEMINI_API_KEY = localStorage.getItem("gemini_api_key") || "";
 let aiEnabled = localStorage.getItem("ai_enabled") === "true";
-let darkMode = localStorage.getItem("dark_mode") === "true";
+let currentModelIndex = 0;
+let timerInterval = null;
+let timeRemaining = 45 * 60;
+let timerRunning = false;
 
-// ===== DOM ELEMENTS =====
+// --- DOM Elements ---
 const essayInput = document.getElementById("essayInput");
-const wordCounter = document.getElementById("wordCounter");
-const checkEssayBtn = document.getElementById("checkEssayBtn");
-const wordWarning = document.getElementById("wordWarning");
+const wordCountEl = document.getElementById("wordCount");
 const progressFill = document.getElementById("progressFill");
-const timerDisplay = document.getElementById("timer");
-const startTimerBtn = document.getElementById("startTimerBtn");
-const resetTimerBtn = document.getElementById("resetTimerBtn");
-const resetEssayBtn = document.getElementById("resetEssayBtn");
-const settingsBtn = document.getElementById("settingsBtn");
-const settingsPanel = document.getElementById("settingsPanel");
+const checkBtn = document.getElementById("checkBtn");
+const sampleBtn = document.getElementById("sampleBtn");
+const resetBtn = document.getElementById("resetBtn");
+const timerEl = document.getElementById("timer");
+const darkToggle = document.getElementById("darkToggle");
 const apiKeyInput = document.getElementById("apiKeyInput");
 const saveKeyBtn = document.getElementById("saveKeyBtn");
-const testConnectionBtn = document.getElementById("testConnectionBtn");
 const aiToggle = document.getElementById("aiToggle");
+const testAiBtn = document.getElementById("testAiBtn");
 const aiDot = document.getElementById("aiDot");
-const aiStatusText = document.getElementById("aiStatusText");
-const connectionStatus = document.getElementById("connectionStatus");
+const aiModelLabel = document.getElementById("aiModelLabel");
+const modelIndicator = document.getElementById("modelIndicator");
 const loadingOverlay = document.getElementById("loadingOverlay");
+const loadingModel = document.getElementById("loadingModel");
 const resultsSection = document.getElementById("resultsSection");
-const scoreCircle = document.getElementById("scoreCircle");
-const cefrFeedback = document.getElementById("cefrFeedback");
-const scoreBreakdown = document.getElementById("scoreBreakdown");
-const highlightedText = document.getElementById("highlightedText");
-const correctionsContainer = document.getElementById("correctionsContainer");
-const feedbackContainer = document.getElementById("feedbackContainer");
-const sampleBtn = document.getElementById("sampleBtn");
+const wordWarning = document.getElementById("wordWarning");
 const sampleAnswer = document.getElementById("sampleAnswer");
-const darkToggle = document.getElementById("darkToggle");
-const darkToggleBtn = document.getElementById("darkToggleBtn");
-const tryAgainBtn = document.getElementById("tryAgainBtn");
+const finalScoreEl = document.getElementById("finalScore");
+const scoreBreakdown = document.getElementById("scoreBreakdown");
+const correctionDisplay = document.getElementById("correctionDisplay");
+const strengthsList = document.getElementById("strengthsList");
+const weaknessesList = document.getElementById("weaknessesList");
+const suggestionsList = document.getElementById("suggestionsList");
 
-// ===== INITIALIZATION =====
+// --- Initialize ---
 function init() {
-    const savedEssay = localStorage.getItem("essay_draft_health");
-    if (savedEssay) essayInput.value = savedEssay;
-    updateWordCount();
-    if (GEMINI_API_KEY) apiKeyInput.value = GEMINI_API_KEY;
-    if (aiEnabled) {
-        aiToggle.classList.add("active");
-        updateAIStatus(!!GEMINI_API_KEY);
-    }
-    if (darkMode) {
-        document.documentElement.setAttribute("data-theme", "dark");
-        darkToggleBtn.classList.add("active");
-    }
+  const saved = localStorage.getItem("essay_draft");
+  if (saved) essayInput.value = saved;
+  updateWordCount();
+  apiKeyInput.value = GEMINI_API_KEY ? "********" : "";
+  aiToggle.checked = aiEnabled;
+  updateAiStatus();
+  if (localStorage.getItem("dark_mode") === "true") {
+    document.documentElement.setAttribute("data-theme","dark");
+  }
+  startTimer();
 }
 
-// ===== DARK MODE =====
+// --- Dark Mode ---
 darkToggle.addEventListener("click", function() {
-    darkMode = !darkMode;
-    localStorage.setItem("dark_mode", darkMode);
-    darkToggleBtn.classList.toggle("active");
-    document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "");
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("dark_mode","false");
+  } else {
+    document.documentElement.setAttribute("data-theme","dark");
+    localStorage.setItem("dark_mode","true");
+  }
 });
 
-// ===== SETTINGS =====
-settingsBtn.addEventListener("click", function() {
-    settingsPanel.classList.toggle("visible");
-});
-
-saveKeyBtn.addEventListener("click", function() {
-    const key = apiKeyInput.value.trim();
-    if (key) {
-        localStorage.setItem("gemini_api_key", key);
-        connectionStatus.textContent = "Key saved successfully!";
-        connectionStatus.style.color = "var(--success)";
-        updateAIStatus(true);
-    } else {
-        connectionStatus.textContent = "Please enter a valid API key.";
-        connectionStatus.style.color = "var(--error)";
+// --- Timer ---
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  timerInterval = setInterval(function() {
+    timeRemaining--;
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      timeRemaining = 0;
+      timerEl.textContent = "00:00";
+      timerEl.className = "timer danger";
+      return;
     }
-});
-
-testConnectionBtn.addEventListener("click", async function() {
-    const key = apiKeyInput.value.trim() || localStorage.getItem("gemini_api_key");
-    if (!key) {
-        connectionStatus.textContent = "No API key found.";
-        connectionStatus.style.color = "var(--error)";
-        return;
-    }
-    connectionStatus.textContent = "Testing connection...";
-    connectionStatus.style.color = "var(--text-muted)";
-    try {
-        const resp = await fetch(GEMINI_URL + "?key=" + key, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: "Say hello in one word." }] }]
-            })
-        });
-        if (resp.ok) {
-            connectionStatus.textContent = "Connection successful!";
-            connectionStatus.style.color = "var(--success)";
-            updateAIStatus(true);
-        } else {
-            const err = await resp.json();
-            connectionStatus.textContent = "Error: " + (err.error?.message || "Connection failed.");
-            connectionStatus.style.color = "var(--error)";
-            updateAIStatus(false);
-        }
-    } catch (e) {
-        connectionStatus.textContent = "Network error. Check your connection.";
-        connectionStatus.style.color = "var(--error)";
-        updateAIStatus(false);
-    }
-});
-
-aiToggle.addEventListener("click", function() {
-    aiEnabled = !aiEnabled;
-    localStorage.setItem("ai_enabled", aiEnabled);
-    aiToggle.classList.toggle("active");
-    updateAIStatus(aiEnabled && !!localStorage.getItem("gemini_api_key"));
-});
-
-function updateAIStatus(connected) {
-    if (connected && aiEnabled) {
-        aiDot.className = "dot connected";
-        aiStatusText.textContent = "AI Connected";
-    } else {
-        aiDot.className = "dot disconnected";
-        aiStatusText.textContent = aiEnabled ? "AI Key Missing" : "AI Disabled";
-    }
+    const m = Math.floor(timeRemaining / 60);
+    const s = timeRemaining % 60;
+    timerEl.textContent = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+    if (timeRemaining <= 300) timerEl.className = "timer danger";
+    else if (timeRemaining <= 600) timerEl.className = "timer warning";
+    else timerEl.className = "timer";
+  }, 1000);
 }
 
-// ===== WORD COUNT & AUTOSAVE =====
-essayInput.addEventListener("input", function() {
-    updateWordCount();
-    localStorage.setItem("essay_draft_health", essayInput.value);
-});
-
+// --- Word Count ---
 function getWordCount() {
-    const text = essayInput.value.trim();
-    if (!text) return 0;
-    return text.split(/\s+/).filter(w => w.length > 0).length;
+  const text = essayInput.value.trim();
+  if (!text) return 0;
+  return text.split(/\s+/).filter(function(w){return w.length > 0;}).length;
 }
 
 function updateWordCount() {
-    const count = getWordCount();
-    wordCounter.textContent = count + " words";
-    const pct = Math.min((count / 80) * 100, 100);
-    progressFill.style.width = pct + "%";
-    if (count < 80) {
-        wordCounter.className = "word-counter warning";
-        progressFill.className = "fill warning";
-        checkEssayBtn.disabled = true;
-        wordWarning.classList.add("visible");
-    } else {
-        wordCounter.className = "word-counter success";
-        progressFill.className = "fill success";
-        checkEssayBtn.disabled = false;
-        wordWarning.classList.remove("visible");
-    }
+  const count = getWordCount();
+  wordCountEl.textContent = count + " palabras";
+  const pct = Math.min((count / 80) * 100, 100);
+  progressFill.style.width = pct + "%";
+  if (count >= 80) {
+    wordCountEl.className = "word-count sufficient";
+    progressFill.className = "progress-bar-fill good";
+    checkBtn.disabled = false;
+    wordWarning.classList.remove("visible");
+  } else {
+    wordCountEl.className = "word-count insufficient";
+    progressFill.className = count >= 50 ? "progress-bar-fill warn" : "progress-bar-fill";
+    checkBtn.disabled = true;
+  }
 }
 
-// ===== TIMER =====
-function updateTimerDisplay() {
-    const m = Math.floor(timeLeft / 60);
-    const s = timeLeft % 60;
-    timerDisplay.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-    if (timeLeft <= 300) timerDisplay.classList.add("danger");
-    else timerDisplay.classList.remove("danger");
+essayInput.addEventListener("input", function() {
+  updateWordCount();
+  localStorage.setItem("essay_draft", essayInput.value);
+});
+
+// --- AI Status ---
+function updateAiStatus() {
+  if (aiEnabled && GEMINI_API_KEY) {
+    aiDot.className = "dot active";
+    aiModelLabel.textContent = "AI: " + MODELS[currentModelIndex];
+    modelIndicator.textContent = "Active model: " + MODELS[currentModelIndex];
+  } else {
+    aiDot.className = "dot";
+    aiModelLabel.textContent = "AI Off";
+    modelIndicator.textContent = aiEnabled ? "No API key set" : "AI disabled";
+  }
 }
 
-startTimerBtn.addEventListener("click", function() {
-    if (timerInterval) return;
-    timerInterval = setInterval(function() {
-        timeLeft--;
-        updateTimerDisplay();
-        if (timeLeft <= 0) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            alert("Time is up! Your essay has been auto-saved.");
-        }
-    }, 1000);
-    startTimerBtn.textContent = "Running...";
-    startTimerBtn.disabled = true;
+// --- Save API Key ---
+saveKeyBtn.addEventListener("click", function() {
+  const key = apiKeyInput.value.trim();
+  if (key && key !== "********") {
+    GEMINI_API_KEY = key;
+    localStorage.setItem("gemini_api_key", key);
+    apiKeyInput.value = "********";
+    updateAiStatus();
+  }
 });
 
-resetTimerBtn.addEventListener("click", function() {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    timeLeft = 45 * 60;
-    updateTimerDisplay();
-    startTimerBtn.textContent = "Start Timer";
-    startTimerBtn.disabled = false;
+aiToggle.addEventListener("change", function() {
+  aiEnabled = aiToggle.checked;
+  localStorage.setItem("ai_enabled", String(aiEnabled));
+  updateAiStatus();
 });
 
-// ===== RESET =====
-resetEssayBtn.addEventListener("click", function() {
-    if (confirm("Are you sure you want to reset your essay? This cannot be undone.")) {
-        essayInput.value = "";
-        localStorage.removeItem("essay_draft_health");
-        updateWordCount();
-        resultsSection.classList.remove("visible");
-    }
+// --- Test AI Connection ---
+testAiBtn.addEventListener("click", async function() {
+  if (!GEMINI_API_KEY) {
+    modelIndicator.textContent = "No API key saved.";
+    return;
+  }
+  modelIndicator.textContent = "Testing...";
+  const success = await testConnection();
+  if (success) {
+    modelIndicator.textContent = "Connected: " + MODELS[currentModelIndex];
+    aiDot.className = "dot active";
+  } else {
+    modelIndicator.textContent = "Connection failed. Check your API key.";
+    aiDot.className = "dot error";
+  }
 });
 
-// ===== SAMPLE ANSWER =====
+async function testConnection() {
+  for (let i = 0; i < MODELS.length; i++) {
+    try {
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + MODELS[i] + ":generateContent?key=" + GEMINI_API_KEY;
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({contents:[{parts:[{text:"Say OK"}]}]})
+      });
+      if (resp.ok) { currentModelIndex = i; return true; }
+    } catch(e) {}
+  }
+  return false;
+}
+
+// --- Sample Answer ---
 sampleBtn.addEventListener("click", function() {
-    sampleAnswer.classList.toggle("visible");
-    sampleBtn.textContent = sampleAnswer.classList.contains("visible") ? "Hide Sample Answer" : "Show Sample A2 Answer";
+  sampleAnswer.classList.toggle("visible");
+  sampleBtn.textContent = sampleAnswer.classList.contains("visible") ? "Hide Sample Answer" : "Show Sample Answer";
 });
 
-// ===== TRY AGAIN =====
-tryAgainBtn.addEventListener("click", function() {
+// --- Reset ---
+resetBtn.addEventListener("click", function() {
+  if (confirm("Are you sure you want to reset your essay?")) {
+    essayInput.value = "";
+    localStorage.removeItem("essay_draft");
+    updateWordCount();
     resultsSection.classList.remove("visible");
-    essayInput.focus();
+    wordWarning.classList.remove("visible");
+  }
 });
 
-// ===== CHECK ESSAY =====
-checkEssayBtn.addEventListener("click", async function() {
-    const essay = essayInput.value.trim();
-    if (getWordCount() < 80) return;
-    const key = localStorage.getItem("gemini_api_key");
-    if (aiEnabled && key) {
-        await checkWithGemini(essay, key);
+// --- Check Essay ---
+checkBtn.addEventListener("click", async function() {
+  const count = getWordCount();
+  if (count < 80) {
+    wordWarning.classList.add("visible");
+    return;
+  }
+  wordWarning.classList.remove("visible");
+  const essay = essayInput.value.trim();
+
+  if (aiEnabled && GEMINI_API_KEY) {
+    loadingOverlay.classList.add("visible");
+    loadingModel.textContent = "Trying: " + MODELS[currentModelIndex];
+    const result = await callGeminiWithFallback(essay);
+    loadingOverlay.classList.remove("visible");
+    if (result) {
+      displayResults(result);
     } else {
-        checkWithHeuristics(essay);
+      const local = heuristicCheck(essay);
+      displayResults(local);
     }
+  } else {
+    const local = heuristicCheck(essay);
+    displayResults(local);
+  }
 });
 
-// ===== GEMINI AI CHECKING =====
-const EXAMINER_PROMPT = `You are a professional CDI/DELE A2 Spanish writing examiner. You evaluate essays written by A2-level Spanish learners with a beginner-friendly approach.
+// --- Gemini AI Call with Fallback ---
+async function callGeminiWithFallback(essay) {
+  const prompt = buildPrompt(essay);
+  for (let i = 0; i < MODELS.length; i++) {
+    const modelIdx = (currentModelIndex + i) % MODELS.length;
+    const model = MODELS[modelIdx];
+    loadingModel.textContent = "Trying: " + model;
+    try {
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + GEMINI_API_KEY;
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+          contents:[{parts:[{text:prompt}]}],
+          generationConfig:{temperature:0.3,maxOutputTokens:4096}
+        })
+      });
+      if (!resp.ok) continue;
+      const data = await resp.json();
+      const text = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+      if (!text) continue;
+      const jsonStr = text.replace(/```json\n?/g,"").replace(/```\n?/g,"").trim();
+      const parsed = JSON.parse(jsonStr);
+      currentModelIndex = modelIdx;
+      updateAiStatus();
+      return parsed;
+    } catch(e) {
+      continue;
+    }
+  }
+  return null;
+}
 
-TASK: The student was asked to write about a time they were ill. They must address:
-1. What happened and what symptoms they had
-2. How they felt
-3. What they did: what medicine they took and which doctors they visited
-4. How long it took to recover
-5. Whether they have had the same problem again
+function buildPrompt(essay) {
+  return `You are a professional CDI/DELE A2 Spanish writing examiner. Analyze the following student essay for CEFR A2 level.
 
-EVALUATION CRITERIA (total 10 points):
-- Grammar (3 points): Allow simple A2 structures. Accept basic past tenses (preterite/imperfect). Deduct for major errors that impede understanding.
-- Vocabulary (2 points): Expect basic health/illness vocabulary. Give credit for variety and correct usage.
-- Task completion (3 points): Check each of the 5 required points. Deduct 0.5 points for each missing point.
-- Organization/cohesion (1 point): Basic paragraph structure, some connectors used.
-- Orthography/accents (1 point): Check spelling, accents, punctuation. Be lenient at A2 level but note missing accents.
+TASK: The student had to write about a special trip. They should cover:
+1. Where they went, when, and with whom
+2. Why they decided to go there
+3. What the place was like and the weather
+4. What activities they did and what they ate
+5. Their opinion about the place and the trip
 
-PRIORITIES:
-- Communication clarity over perfection
-- Allow simple structures
-- Be encouraging but honest
-- Explain all corrections in SIMPLE ENGLISH suitable for A2 students
+IMPORTANT:
+- This is A2 level. Accept simple communication. Do NOT require advanced grammar.
+- Be encouraging but honest.
+- Explain all mistakes in SIMPLE ENGLISH.
+- Check grammar, spelling, punctuation, accents, vocabulary variety, task completion.
 
-RETURN FORMAT - You MUST return ONLY valid JSON with this exact structure:
+SCORING (total 10):
+- Grammar: 3 points
+- Vocabulary: 2 points
+- Task completion: 3 points
+- Organization/cohesion: 1 point
+- Orthography/accents: 1 point
+
+Return ONLY valid JSON (no markdown, no explanation outside JSON) with this exact structure:
 {
   "score": {
     "grammar": 0,
     "vocabulary": 0,
-    "taskCompletion": 0,
+    "task_completion": 0,
     "organization": 0,
     "orthography": 0,
     "total": 0
   },
   "corrections": [
     {
-      "original": "incorrect text",
-      "corrected": "correct text",
-      "category": "grammar|vocabulary|orthography|punctuation|accent",
-      "explanation": "simple English explanation"
+      "original": "incorrect word or phrase",
+      "corrected": "correct version",
+      "explanation": "simple English explanation",
+      "category": "grammar|spelling|punctuation|accent|vocabulary"
     }
   ],
-  "taskChecklist": {
-    "symptoms": { "present": true, "comment": "" },
-    "feelings": { "present": true, "comment": "" },
-    "treatment": { "present": true, "comment": "" },
-    "recovery": { "present": true, "comment": "" },
-    "recurrence": { "present": true, "comment": "" }
+  "task_points_covered": {
+    "where_when_who": true,
+    "why": true,
+    "place_weather": true,
+    "activities_food": true,
+    "opinion": true
   },
+  "missing_tasks": ["description of what is missing"],
   "strengths": ["list of things done well"],
   "weaknesses": ["list of areas to improve"],
-  "suggestions": ["specific improvement tips"],
-  "cefrFeedback": "overall A2 level feedback",
-  "correctedVersion": "full corrected essay text"
+  "suggestions": ["specific improvement suggestions"],
+  "overall_feedback": "2-3 sentence summary feedback at A2 level"
 }
 
-Do NOT include any text before or after the JSON. Only output valid JSON.`;
-
-async function checkWithGemini(essay, key) {
-    loadingOverlay.classList.add("visible");
-    try {
-        const resp = await fetch(GEMINI_URL + "?key=" + key, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                contents: [{
-                    parts: [{
-                        text: EXAMINER_PROMPT + "\n\nSTUDENT ESSAY:\n" + essay
-                    }]
-                }],
-                generationConfig: {
-                    temperature: 0.3,
-                    maxOutputTokens: 4096
-                }
-            })
-        });
-        if (!resp.ok) {
-            throw new Error("API request failed");
-        }
-        const data = await resp.json();
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const jsonMatch = text.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error("Invalid AI response format");
-        const result = JSON.parse(jsonMatch[0]);
-        displayResults(result, essay);
-    } catch (e) {
-        console.error("Gemini error:", e);
-        connectionStatus.textContent = "AI error - using heuristic checking.";
-        connectionStatus.style.color = "var(--warning)";
-        checkWithHeuristics(essay);
-    } finally {
-        loadingOverlay.classList.remove("visible");
-    }
+STUDENT ESSAY:
+"""
+${essay}
+"""`;
 }
 
-// ===== HEURISTIC BACKUP SYSTEM =====
-function checkWithHeuristics(essay) {
-    const corrections = [];
-    const words = essay.split(/\s+/);
-    const lower = essay.toLowerCase();
+// --- Heuristic Backup ---
+function heuristicCheck(essay) {
+  const text = essay.toLowerCase();
+  const words = text.split(/\s+/);
+  const wordCount = words.length;
+  const sentences = essay.split(/[.!?]+/).filter(function(s){return s.trim().length > 0;});
 
-    // Common A2 Spanish mistakes - regex checks
-    const commonMistakes = [
-        { pattern: /\bestoy enfermo\b/gi, fix: "estuve enfermo", cat: "grammar", explain: "Use past tense (preterite) for completed actions: 'estuve' not 'estoy'" },
-        { pattern: /\btengo fiebre\b/gi, fix: "tenia fiebre", cat: "grammar", explain: "Use imperfect tense to describe ongoing past symptoms: 'tenia' not 'tengo'" },
-        { pattern: /\bme siento\b/gi, fix: "me sentia", cat: "grammar", explain: "Use imperfect tense for past feelings: 'me sentia' not 'me siento'" },
-        { pattern: /\bvoy al medico\b/gi, fix: "fui al medico", cat: "grammar", explain: "Use preterite for completed past actions: 'fui' not 'voy'" },
-        { pattern: /\btomo medicina\b/gi, fix: "tome medicina", cat: "grammar", explain: "Use preterite for completed actions: 'tome' not 'tomo'" },
-        { pattern: /\bmas mejor\b/gi, fix: "mejor", cat: "grammar", explain: "'Mejor' already means 'better' - do not add 'mas' before it" },
-        { pattern: /\bmucho dolor\b/gi, fix: "mucho dolor", cat: "grammar", explain: "Correct! 'Mucho' agrees with masculine noun 'dolor'" },
-        { pattern: /\bhabia ido\b/gi, fix: "fui", cat: "grammar", explain: "At A2 level, simple preterite 'fui' is preferred over pluperfect" }
-    ];
+  let grammarScore = 2.5;
+  let vocabScore = 1.5;
+  let taskScore = 0;
+  let orgScore = 0.5;
+  let orthoScore = 0.75;
+  const corrections = [];
 
-    // Punctuation checks
-    const punctErrors = [];
-    if (!essay.endsWith(".") && !essay.endsWith("!") && !essay.endsWith("?")) {
-        punctErrors.push({ original: essay.slice(-20), corrected: essay.slice(-20) + ".", category: "punctuation", explanation: "End your text with a period." });
-    }
-    const sentences = essay.split(/[.!?]+/).filter(s => s.trim());
-    sentences.forEach(s => {
-        const trimmed = s.trim();
-        if (trimmed && trimmed[0] !== trimmed[0].toUpperCase() && trimmed[0].match(/[a-z]/i)) {
-            punctErrors.push({ original: trimmed.slice(0, 15), corrected: trimmed[0].toUpperCase() + trimmed.slice(1, 15), category: "punctuation", explanation: "Start each sentence with a capital letter." });
-        }
+  // Task completion checks
+  const taskPoints = {
+    where_when_who: false,
+    why: false,
+    place_weather: false,
+    activities_food: false,
+    opinion: false
+  };
+  const missingTasks = [];
+
+  const whereWords = ["fui","fuimos","viaje","viajamos","visite","visit\u00e9","fuimos a","fui a"];
+  const whenWords = ["verano","invierno","enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre","pasado","pasada","semana","mes","a\u00f1o"];
+  const whoWords = ["familia","amigos","amigo","amiga","novio","novia","hermano","hermana","padres","solo","sola","marido","mujer","compa\u00f1eros"];
+  const whyWords = ["porque","decid\u00ed","decidimos","quer\u00eda","quer\u00edamos","para"];
+  const placeWords = ["bonito","bonita","grande","peque\u00f1o","peque\u00f1a","tranquilo","tranquila","moderno","antigua","hermoso","hermosa"];
+  const weatherWords = ["sol","calor","fr\u00edo","lluvia","llov\u00eda","viento","nublado","tiempo","temperatura"];
+  const activityWords = ["visit\u00e9","visitamos","nad\u00e9","nadamos","pase\u00e9","comimos","com\u00ed","bail\u00e9","bailamos","caminamos","vimos","hicimos","fui a","fuimos a"];
+  const foodWords = ["com\u00ed","comimos","cena","cen\u00e9","desayun\u00e9","comida","plato","paella","tapas","marisco","pescado","carne"];
+  const opinionWords = ["gust\u00f3","encant\u00f3","pareci\u00f3","opini\u00f3n","creo","pienso","genial","incre\u00edble","maravilloso","fant\u00e1stico","horrible","aburrido","divertido","recomiendo"];
+
+  if (whereWords.some(function(w){return text.includes(w);})) taskPoints.where_when_who = true;
+  if (whenWords.some(function(w){return text.includes(w);})) taskPoints.where_when_who = true;
+  if (whoWords.some(function(w){return text.includes(w);})) taskPoints.where_when_who = true;
+  if (whyWords.some(function(w){return text.includes(w);})) taskPoints.why = true;
+  if (placeWords.some(function(w){return text.includes(w);}) || weatherWords.some(function(w){return text.includes(w);})) taskPoints.place_weather = true;
+  if (activityWords.some(function(w){return text.includes(w);}) || foodWords.some(function(w){return text.includes(w);})) taskPoints.activities_food = true;
+  if (opinionWords.some(function(w){return text.includes(w);})) taskPoints.opinion = true;
+
+  let tasksCovered = 0;
+  if (taskPoints.where_when_who) tasksCovered++;
+  else missingTasks.push("You did not clearly say where you went, when, or with whom.");
+  if (taskPoints.why) tasksCovered++;
+  else missingTasks.push("You did not explain why you chose that destination.");
+  if (taskPoints.place_weather) tasksCovered++;
+  else missingTasks.push("You did not describe the place or the weather.");
+  if (taskPoints.activities_food) tasksCovered++;
+  else missingTasks.push("You did not mention activities or food.");
+  if (taskPoints.opinion) tasksCovered++;
+  else missingTasks.push("You did not give your opinion about the trip.");
+
+  taskScore = Math.round((tasksCovered / 5) * 3 * 10) / 10;
+
+  // Vocabulary repetition check
+  const contentWords = words.filter(function(w){return w.length > 4;});
+  const freq = {};
+  contentWords.forEach(function(w){freq[w]=(freq[w]||0)+1;});
+  const repeated = Object.keys(freq).filter(function(w){return freq[w] >= 4;});
+  if (repeated.length > 0) {
+    vocabScore = Math.max(0.5, vocabScore - 0.5);
+    repeated.forEach(function(w) {
+      corrections.push({original:w,corrected:"(try a synonym)",explanation:"This word is repeated " + freq[w] + " times. Try using different words.",category:"vocabulary"});
     });
+  }
 
-    // Missing accents detection
-    const accentWords = [
-        { wrong: "medico", right: "medico", cat: "accent" },
-        { wrong: "tambien", right: "tambien", cat: "accent" },
-        { wrong: "despues", right: "despues", cat: "accent" },
-        { wrong: "dias", right: "dias", cat: "accent" },
-        { wrong: "tenia", right: "tenia", cat: "accent" },
-        { wrong: "sentia", right: "sentia", cat: "accent" },
-        { wrong: "tome", right: "tome", cat: "accent" },
-        { wrong: "receto", right: "receto", cat: "accent" }
-    ];
+  // Punctuation checks
+  if (!essay.match(/[.!?]$/)) {
+    orthoScore = Math.max(0, orthoScore - 0.25);
+    corrections.push({original:"(end of text)",corrected:"Add . or !",explanation:"Your text should end with a period, exclamation, or question mark.",category:"punctuation"});
+  }
 
-    // Apply regex checks
-    commonMistakes.forEach(rule => {
-        const match = essay.match(rule.pattern);
-        if (match) {
-            corrections.push({ original: match[0], corrected: rule.fix, category: rule.cat, explanation: rule.explain });
-        }
-    });
+  // Common A2 mistakes
+  const commonMistakes = [
+    {pattern:/\byo soy ir\b/gi, fix:"yo fui", cat:"grammar", msg:"Use the past tense 'fui' (I went), not 'soy ir'."},
+    {pattern:/\bmucho bueno\b/gi, fix:"muy bueno", cat:"grammar", msg:"Use 'muy' (very) before adjectives, not 'mucho'."},
+    {pattern:/\bmucho bonito\b/gi, fix:"muy bonito", cat:"grammar", msg:"Use 'muy' before adjectives."},
+    {pattern:/\bes bueno\b/gi, fix:"fue bueno / estaba bueno", cat:"grammar", msg:"For past experiences, use 'fue' or 'estaba' instead of 'es'."},
+    {pattern:/\byo gustar\b/gi, fix:"me gusta / me gust\u00f3", cat:"grammar", msg:"'Gustar' works differently: use 'me gust\u00f3' (I liked)."},
+    {pattern:/\ba mi me gusta\b/gi, fix:"a m\u00ed me gust\u00f3", cat:"accent", msg:"'m\u00ed' needs an accent when used after a preposition. Use past tense 'gust\u00f3' for past events."}
+  ];
 
-    corrections.push(...punctErrors);
-
-    // Repeated vocabulary detection
-    const wordFreq = {};
-    words.forEach(w => {
-        const clean = w.toLowerCase().replace(/[^a-z]/gi, "");
-        if (clean.length > 4) wordFreq[clean] = (wordFreq[clean] || 0) + 1;
-    });
-    Object.entries(wordFreq).forEach(([word, count]) => {
-        if (count > 3) {
-            corrections.push({ original: word, corrected: word + " (varied)", category: "vocabulary", explanation: `You used '${word}' ${count} times. Try using synonyms for variety.` });
-        }
-    });
-
-    // Task completion checks
-    const taskChecklist = {
-        symptoms: { present: false, comment: "Missing: describe your symptoms" },
-        feelings: { present: false, comment: "Missing: explain how you felt" },
-        treatment: { present: false, comment: "Missing: mention medicine or doctor" },
-        recovery: { present: false, comment: "Missing: say how long recovery took" },
-        recurrence: { present: false, comment: "Missing: mention if problem returned" }
-    };
-
-    const symptomWords = ["fiebre", "dolor", "tos", "gripe", "resfriado", "sintoma", "mareo", "nausea", "garganta", "cabeza", "estomago"];
-    const feelingWords = ["sentia", "senti", "cansad", "mal", "terrible", "horrible", "debil", "triste"];
-    const treatmentWords = ["medico", "doctor", "medicina", "pastilla", "jarabe", "antibiotico", "hospital", "farmacia", "recet"];
-    const recoveryWords = ["recuper", "mejor", "cura", "semana", "dias", "tardo", "tiempo"];
-    const recurrenceWords = ["vuelto", "otra vez", "mismo problema", "nunca mas", "de nuevo", "repetir"];
-
-    if (symptomWords.some(w => lower.includes(w))) taskChecklist.symptoms = { present: true, comment: "Good! Symptoms described." };
-    if (feelingWords.some(w => lower.includes(w))) taskChecklist.feelings = { present: true, comment: "Good! Feelings expressed." };
-    if (treatmentWords.some(w => lower.includes(w))) taskChecklist.treatment = { present: true, comment: "Good! Treatment mentioned." };
-    if (recoveryWords.some(w => lower.includes(w))) taskChecklist.recovery = { present: true, comment: "Good! Recovery discussed." };
-    if (recurrenceWords.some(w => lower.includes(w))) taskChecklist.recurrence = { present: true, comment: "Good! Recurrence addressed." };
-
-    // Score calculation
-    let grammarScore = 3;
-    let vocabScore = 2;
-    let taskScore = 3;
-    let orgScore = 1;
-    let orthoScore = 1;
-
-    const grammarErrors = corrections.filter(c => c.category === "grammar").length;
-    grammarScore = Math.max(0, 3 - grammarErrors * 0.5);
-
-    const repeatedWords = Object.values(wordFreq).filter(c => c > 3).length;
-    vocabScore = Math.max(0, 2 - repeatedWords * 0.5);
-
-    const completedTasks = Object.values(taskChecklist).filter(t => t.present).length;
-    taskScore = completedTasks * 0.6;
-
-    const connectors = ["primero", "despues", "luego", "ademas", "por eso", "al final", "porque", "aunque", "sin embargo", "entonces"];
-    const connectorsUsed = connectors.filter(c => lower.includes(c)).length;
-    orgScore = Math.min(1, connectorsUsed * 0.25);
-
-    const punctCount = corrections.filter(c => c.category === "punctuation" || c.category === "accent").length;
-    orthoScore = Math.max(0, 1 - punctCount * 0.25);
-
-    const total = Math.round((grammarScore + vocabScore + taskScore + orgScore + orthoScore) * 10) / 10;
-
-    const strengths = [];
-    const weaknesses = [];
-    const suggestions = [];
-
-    if (grammarScore >= 2) strengths.push("Good basic grammar usage");
-    else weaknesses.push("Grammar needs improvement - review past tenses");
-
-    if (completedTasks >= 4) strengths.push("Most task requirements addressed");
-    else weaknesses.push("Some task points are missing");
-
-    if (connectorsUsed >= 2) strengths.push("Good use of connectors");
-    else suggestions.push("Try using more connectors like 'primero', 'despues', 'al final'");
-
-    if (getWordCount() >= 100) strengths.push("Good essay length");
-    suggestions.push("Review your accents and punctuation");
-    suggestions.push("Vary your vocabulary to avoid repetition");
-
-    const result = {
-        score: { grammar: grammarScore, vocabulary: vocabScore, taskCompletion: taskScore, organization: orgScore, orthography: orthoScore, total: total },
-        corrections: corrections,
-        taskChecklist: taskChecklist,
-        strengths: strengths.length ? strengths : ["You attempted the task"],
-        weaknesses: weaknesses.length ? weaknesses : ["Keep practicing"],
-        suggestions: suggestions,
-        cefrFeedback: total >= 7 ? "Good A2 level performance! You communicate effectively." : total >= 5 ? "Adequate A2 level. Main ideas are clear but there are areas to improve." : "Below A2 expectations. Focus on basic grammar and task completion.",
-        correctedVersion: ""
-    };
-
-    displayResults(result, essay);
-}
-// ===== DISPLAY RESULTS =====
-function displayResults(result, essay) {
-    // Score circle
-    const total = result.score.total;
-    scoreCircle.textContent = total + "/10";
-    scoreCircle.style.borderColor = total >= 7 ? "var(--success)" : total >= 5 ? "var(--warning)" : "var(--error)";
-
-    // CEFR feedback
-    cefrFeedback.textContent = result.cefrFeedback || "";
-
-    // Score breakdown
-    scoreBreakdown.innerHTML = `
-        <div class="score-item"><div class="label">Grammar</div><div class="value">${result.score.grammar}/3</div></div>
-        <div class="score-item"><div class="label">Vocabulary</div><div class="value">${result.score.vocabulary}/2</div></div>
-        <div class="score-item"><div class="label">Task Completion</div><div class="value">${result.score.taskCompletion}/3</div></div>
-        <div class="score-item"><div class="label">Organization</div><div class="value">${result.score.organization}/1</div></div>
-        <div class="score-item"><div class="label">Orthography</div><div class="value">${result.score.orthography}/1</div></div>
-    `;
-
-    // Highlighted text with errors
-    let highlighted = essay;
-    if (result.corrections && result.corrections.length > 0) {
-        const sorted = [...result.corrections].sort((a, b) => b.original.length - a.original.length);
-        sorted.forEach(c => {
-            if (c.original && c.original.length > 1) {
-                const escaped = c.original.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-                const regex = new RegExp(escaped, "gi");
-                highlighted = highlighted.replace(regex, function(match) {
-                    return `<span class="error-word" data-tooltip="${c.explanation || ''}">${match}</span>`;
-                });
-            }
-        });
+  commonMistakes.forEach(function(rule) {
+    const match = essay.match(rule.pattern);
+    if (match) {
+      grammarScore = Math.max(0, grammarScore - 0.5);
+      corrections.push({original:match[0],corrected:rule.fix,explanation:rule.msg,category:rule.cat});
     }
-    highlightedText.innerHTML = highlighted;
+  });
 
-    // Corrections list
-    let correctionsHTML = "";
-    if (result.corrections && result.corrections.length > 0) {
-        result.corrections.forEach(c => {
-            correctionsHTML += `
-                <div class="correction-item">
-                    <div class="category">${c.category || "general"}</div>
-                    <span class="original">${c.original}</span>
-                    &rarr; <span class="corrected">${c.corrected}</span>
-                    <div class="explanation">${c.explanation || ""}</div>
-                </div>
-            `;
-        });
-    } else {
-        correctionsHTML = '<p style="color:var(--text-muted)">No corrections found. Well done!</p>';
-    }
+  // Organization
+  if (sentences.length >= 4) orgScore = 0.75;
+  if (sentences.length >= 6) orgScore = 1;
+  if (essay.includes("\n") || essay.includes("\r")) orgScore = Math.min(1, orgScore + 0.25);
 
-    // Task checklist
-    if (result.taskChecklist) {
-        correctionsHTML += '<div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)"><h4 style="margin-bottom:.75rem;font-family:var(--font)">Task Completion Checklist</h4>';
-        const items = [
-            { key: "symptoms", label: "Symptoms described" },
-            { key: "feelings", label: "Feelings expressed" },
-            { key: "treatment", label: "Treatment mentioned" },
-            { key: "recovery", label: "Recovery time stated" },
-            { key: "recurrence", label: "Recurrence addressed" }
-        ];
-        items.forEach(item => {
-            const check = result.taskChecklist[item.key];
-            const icon = check && check.present ? "&#10003;" : "&#10007;";
-            const color = check && check.present ? "var(--success)" : "var(--error)";
-            const comment = check ? check.comment : "";
-            correctionsHTML += `<p style="padding:.3rem 0;font-size:.9rem"><span style="color:${color};font-weight:bold">${icon}</span> ${item.label} <span style="color:var(--text-light);font-size:.8rem">${comment}</span></p>`;
-        });
-        correctionsHTML += "</div>";
-    }
-    correctionsContainer.innerHTML = correctionsHTML;
+  // Connectors check
+  const connectors = ["porque","pero","tambi\u00e9n","adem\u00e1s","primero","despu\u00e9s","luego","por eso","al final"];
+  const usedConnectors = connectors.filter(function(c){return text.includes(c);});
+  if (usedConnectors.length >= 3) orgScore = 1;
 
-    // Feedback sections
-    let feedbackHTML = "";
-    if (result.strengths && result.strengths.length > 0) {
-        feedbackHTML += '<div class="feedback-section strengths"><h4>Strengths</h4><ul>';
-        result.strengths.forEach(s => feedbackHTML += `<li>${s}</li>`);
-        feedbackHTML += "</ul></div>";
-    }
-    if (result.weaknesses && result.weaknesses.length > 0) {
-        feedbackHTML += '<div class="feedback-section weaknesses"><h4>Areas to Improve</h4><ul>';
-        result.weaknesses.forEach(w => feedbackHTML += `<li>${w}</li>`);
-        feedbackHTML += "</ul></div>";
-    }
-    if (result.suggestions && result.suggestions.length > 0) {
-        feedbackHTML += '<div style="margin-top:1rem"><h4 style="font-family:var(--font);margin-bottom:.5rem">Suggestions</h4><ul style="list-style:none;padding:0">';
-        result.suggestions.forEach(s => feedbackHTML += `<li style="padding:.3rem 0;font-size:.9rem;color:var(--text-muted)">&#8226; ${s}</li>`);
-        feedbackHTML += "</ul></div>";
-    }
-    if (result.correctedVersion) {
-        feedbackHTML += `<div style="margin-top:1.5rem;padding:1rem;background:var(--success-light);border-radius:var(--radius);border:1px solid var(--success-border)"><h4 style="font-family:var(--font);margin-bottom:.5rem;color:var(--success)">Corrected Version</h4><p style="font-size:.9rem;line-height:1.8;color:var(--text-muted)">${result.correctedVersion}</p></div>`;
-    }
-    feedbackContainer.innerHTML = feedbackHTML;
+  const total = Math.min(10, Math.round((grammarScore + vocabScore + taskScore + orgScore + orthoScore) * 10) / 10);
 
-    // Show results
-    resultsSection.classList.add("visible");
-    resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  const strengths = [];
+  const weaknesses = [];
+  const suggestions = [];
+
+  if (wordCount >= 80) strengths.push("You wrote enough words (minimum 80 met).");
+  if (tasksCovered >= 4) strengths.push("You covered most of the required task points.");
+  if (usedConnectors.length >= 2) strengths.push("Good use of connectors to link ideas.");
+  if (sentences.length >= 5) strengths.push("Good text length with multiple sentences.");
+
+  if (repeated.length > 0) weaknesses.push("Some vocabulary is repeated too often.");
+  if (missingTasks.length > 0) weaknesses.push("Some task requirements are not addressed.");
+  if (corrections.length > 3) weaknesses.push("Several grammar or spelling errors found.");
+
+  suggestions.push("Re-read the task instructions and make sure you answer every point.");
+  if (repeated.length > 0) suggestions.push("Use synonyms to avoid repeating the same words.");
+  if (usedConnectors.length < 2) suggestions.push("Use connectors like 'porque', 'pero', 'tambien', 'despues' to link your ideas.");
+
+  return {
+    score:{grammar:grammarScore,vocabulary:vocabScore,task_completion:taskScore,organization:orgScore,orthography:orthoScore,total:total},
+    corrections:corrections,
+    task_points_covered:taskPoints,
+    missing_tasks:missingTasks,
+    strengths:strengths,
+    weaknesses:weaknesses,
+    suggestions:suggestions,
+    overall_feedback:"Basic local analysis complete. For more detailed feedback, enable AI mode with a valid Gemini API key.",
+    local_mode:true
+  };
 }
 
-// ===== INIT =====
+// --- Display Results ---
+function displayResults(result) {
+  resultsSection.classList.add("visible");
+
+  // Score
+  const total = result.score.total || 0;
+  finalScoreEl.innerHTML = total + "<span>/10</span>";
+
+  // Breakdown
+  scoreBreakdown.innerHTML = [
+    {label:"Grammar (3)",value:result.score.grammar},
+    {label:"Vocabulary (2)",value:result.score.vocabulary},
+    {label:"Task Completion (3)",value:result.score.task_completion},
+    {label:"Organization (1)",value:result.score.organization},
+    {label:"Orthography (1)",value:result.score.orthography}
+  ].map(function(item){
+    return '<div class="score-item"><div class="score-item-label">' + item.label + '</div><div class="score-item-value">' + item.value + '</div></div>';
+  }).join("");
+
+  // Corrections display
+  let essayText = essayInput.value;
+  if (result.corrections && result.corrections.length > 0) {
+    const sorted = result.corrections.slice().sort(function(a,b){return b.original.length - a.original.length;});
+    const replaced = {};
+    sorted.forEach(function(c) {
+      if (replaced[c.original]) return;
+      const escaped = c.original.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp("(" + escaped + ")", "gi");
+      if (regex.test(essayText)) {
+        essayText = essayText.replace(regex, '<span class="error-word">$1<span class="tooltip"><span class="tooltip-correction">' + escapeHtml(c.corrected) + '</span><br>' + escapeHtml(c.explanation) + '<span class="tooltip-category">' + escapeHtml(c.category) + '</span></span></span>');
+        replaced[c.original] = true;
+      }
+    });
+  }
+  correctionDisplay.innerHTML = essayText.replace(/\n/g,"<br>");
+
+  if (result.local_mode) {
+    const warnDiv = document.createElement("div");
+    warnDiv.className = "warning-msg error-msg visible";
+    warnDiv.style.marginTop = "1rem";
+    warnDiv.textContent = "AI checking is temporarily unavailable. Basic local analysis mode is active.";
+    correctionDisplay.parentNode.insertBefore(warnDiv, correctionDisplay.nextSibling);
+  }
+
+  // Feedback
+  strengthsList.innerHTML = (result.strengths || []).map(function(s){return "<li>" + escapeHtml(s) + "</li>";}).join("");
+  weaknessesList.innerHTML = (result.weaknesses || []).concat(result.missing_tasks || []).map(function(s){return "<li>" + escapeHtml(s) + "</li>";}).join("");
+  suggestionsList.innerHTML = (result.suggestions || []).map(function(s){return "<li>" + escapeHtml(s) + "</li>";}).join("");
+
+  // Scroll to results
+  resultsSection.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function escapeHtml(str) {
+  if (!str) return "";
+  return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// --- Init ---
 init();
+})();
 </script>
 </body>
 </html>
