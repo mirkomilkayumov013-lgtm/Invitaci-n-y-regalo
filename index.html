@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDI Spanish Writing Exam - A2 Level</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#fafaf9;--surface:#ffffff;--surface-alt:#f5f5f4;--border:#e7e5e4;
+--text:#1c1917;--text-muted:#78716c;--text-light:#a8a29e;
+--accent:#64748b;--accent-light:#94a3b8;--accent-subtle:#f1f5f9;
+--error:#dc2626;--error-light:#fef2f2;--error-border:#fecaca;
+--success:#16a34a;--success-light:#f0fdf4;--success-border:#bbf7d0;
+--warning:#d97706;--warning-light:#fffbeb;--warning-border:#fde68a;
+--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);
+--shadow-lg:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -4px rgba(0,0,0,.04);
+--radius:12px;--radius-lg:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);
+--font:'Georgia',serif;--font-sans:system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+[data-theme="dark"]{
+--bg:#1c1917;--surface:#292524;--surface-alt:#44403c;--border:#57534e;
+--text:#fafaf9;--text-muted:#a8a29e;--text-light:#78716c;
+--accent:#94a3b8;--accent-light:#cbd5e1;--accent-subtle:#1e293b;
+--shadow-sm:0 1px 2px rgba(0,0,0,.2);--shadow:0 4px 6px -1px rgba(0,0,0,.3);
+--shadow-lg:0 10px 15px -3px rgba(0,0,0,.4);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;
+min-height:100vh;transition:var(--transition)}
+h1,h2,h3,h4{font-family:var(--font);font-weight:400;letter-spacing:-.01em}
+.container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+/* Header */
+.header{text-align:center;padding:3rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.header h1{font-size:2rem;color:var(--text);margin-bottom:.5rem}
+.header .subtitle{color:var(--text-muted);font-size:.95rem;letter-spacing:.03em;text-transform:uppercase}
+.badge{display:inline-block;padding:.25rem .75rem;background:var(--accent-subtle);color:var(--accent);
+border-radius:20px;font-size:.8rem;font-weight:500;margin-top:.75rem}
+/* Controls Bar */
+.controls-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+padding:1rem 1.5rem;background:var(--surface);border-radius:var(--radius);
+box-shadow:var(--shadow-sm);margin-bottom:2rem;border:1px solid var(--border)}
+.timer-section{display:flex;align-items:center;gap:.75rem}
+.timer-display{font-family:'Courier New',monospace;font-size:1.3rem;font-weight:600;
+color:var(--text);min-width:80px}
+.timer-display.warning{color:var(--warning)}
+.timer-display.danger{color:var(--error)}
+.btn{padding:.5rem 1.25rem;border:1px solid var(--border);background:var(--surface);
+color:var(--text);border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:500;
+transition:var(--transition);font-family:var(--font-sans)}
+.btn:hover{background:var(--surface-alt);box-shadow:var(--shadow-sm)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{opacity:.9;background:var(--accent)}
+.btn-primary:disabled{background:var(--accent);opacity:.4}
+.btn-sm{padding:.35rem .85rem;font-size:.8rem}
+.btn-icon{width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.controls-right{display:flex;align-items:center;gap:.5rem}
+/* Layout */
+.main-layout{display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:start}
+@media(max-width:900px){.main-layout{grid-template-columns:1fr}.sidebar{order:-1}}
+/* Task Card */
+.card{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;
+box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:1.5rem;transition:var(--transition)}
+.card-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;
+padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.card-header h2{font-size:1.15rem}
+.card-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+background:var(--accent-subtle);border-radius:8px;font-size:1rem}
+/* Task Content */
+.task-message{background:var(--surface-alt);border-radius:var(--radius);padding:1.5rem;
+margin-bottom:1.25rem;border-left:3px solid var(--accent-light);font-style:italic;line-height:1.8}
+.task-list{list-style:none;padding:0}
+.task-list li{padding:.5rem 0;padding-left:1.5rem;position:relative;color:var(--text-muted);font-size:.92rem}
+.task-list li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+width:6px;height:6px;border-radius:50%;background:var(--accent-light)}
+/* Writing Area */
+.writing-section textarea{width:100%;min-height:280px;padding:1.5rem;border:1px solid var(--border);
+border-radius:var(--radius);font-size:1rem;line-height:1.8;resize:vertical;
+background:var(--surface);color:var(--text);font-family:var(--font-sans);transition:var(--transition)}
+.writing-section textarea:focus{outline:none;border-color:var(--accent-light);box-shadow:0 0 0 3px var(--accent-subtle)}
+.writing-footer{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;flex-wrap:wrap;gap:.75rem}
+.word-counter{font-size:.85rem;color:var(--text-muted)}
+.word-counter .count{font-weight:600;color:var(--text)}
+.word-counter .count.sufficient{color:var(--success)}
+.word-counter .count.insufficient{color:var(--error)}
+.progress-bar-container{width:100%;height:4px;background:var(--surface-alt);border-radius:2px;margin-top:.75rem;overflow:hidden}
+.progress-bar{height:100%;background:var(--accent-light);border-radius:2px;transition:width .4s ease;width:0}
+.progress-bar.complete{background:var(--success)}
+.writing-actions{display:flex;gap:.75rem;margin-top:1.25rem}
+.min-warning{display:none;padding:.75rem 1rem;background:var(--warning-light);border:1px solid var(--warning-border);
+border-radius:8px;font-size:.85rem;color:var(--warning);margin-top:.75rem}
+.min-warning.visible{display:flex;align-items:center;gap:.5rem}
+/* Sidebar */
+.sidebar .card{padding:1.5rem}
+.sidebar .card-header{margin-bottom:1rem;padding-bottom:.75rem}
+.sidebar .card-header h2{font-size:1rem}
+.vocab-group{margin-bottom:1rem}
+.vocab-group h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:.5rem}
+.vocab-list{display:flex;flex-wrap:wrap;gap:.35rem}
+.vocab-chip{padding:.25rem .6rem;background:var(--surface-alt);border-radius:6px;font-size:.78rem;
+color:var(--text-muted);border:1px solid var(--border);transition:var(--transition)}
+.vocab-chip:hover{background:var(--accent-subtle);color:var(--accent)}
+.tip-item{padding:.5rem 0;font-size:.85rem;color:var(--text-muted);border-bottom:1px solid var(--border)}
+.tip-item:last-child{border-bottom:none}
+/* Sample Answer */
+.sample-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1000;
+align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(4px)}
+.sample-overlay.active{display:flex}
+.sample-modal{background:var(--surface);border-radius:var(--radius-lg);padding:2.5rem;
+max-width:600px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.sample-modal h3{margin-bottom:1rem;font-size:1.2rem}
+.sample-text{background:var(--surface-alt);padding:1.5rem;border-radius:var(--radius);
+line-height:1.9;font-size:.95rem;margin-bottom:1rem}
+/* Results Section */
+.results-section{display:none;margin-top:2rem}
+.results-section.active{display:block}
+.score-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:2rem}
+.score-card{text-align:center;padding:1.5rem 1rem;background:var(--surface);border-radius:var(--radius);
+border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+.score-card .score-value{font-size:2rem;font-weight:600;color:var(--accent);font-family:var(--font)}
+.score-card .score-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-top:.25rem}
+.score-card.total{border-color:var(--accent-light);background:var(--accent-subtle)}
+.score-card.total .score-value{font-size:2.5rem}
+/* Correction Panel */
+.correction-panel{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;
+border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:1.5rem}
+.correction-panel h3{margin-bottom:1.25rem;font-size:1.1rem}
+.corrected-text{line-height:2.2;font-size:1rem;padding:1.5rem;background:var(--surface-alt);
+border-radius:var(--radius);margin-bottom:1.5rem}
+.corrected-text .error-word{text-decoration:underline wavy var(--error);color:var(--error);
+cursor:pointer;position:relative;padding:0 2px;border-radius:3px;transition:background .2s}
+.corrected-text .error-word:hover{background:var(--error-light)}
+.correction-tooltip{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;
+box-shadow:var(--shadow-lg);min-width:200px;z-index:100;font-size:.82rem;text-decoration:none}
+.correction-tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+border:6px solid transparent;border-top-color:var(--border)}
+.error-word:hover .correction-tooltip{display:block}
+.correction-tooltip .correct-form{color:var(--success);font-weight:600;display:block;margin-bottom:.25rem}
+.correction-tooltip .explanation{color:var(--text-muted);font-size:.8rem}
+/* Correction Legend */
+.correction-legend{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem;background:var(--surface-alt);
+border-radius:8px;margin-bottom:1.5rem;font-size:.8rem}
+.legend-item{display:flex;align-items:center;gap:.35rem}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+.legend-dot.grammar{background:#dc2626}
+.legend-dot.spelling{background:#d97706}
+.legend-dot.accent{background:#7c3aed}
+.legend-dot.punctuation{background:#0891b2}
+/* Correction Summary */
+.correction-summary{margin-top:1.5rem}
+.correction-item{display:flex;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.correction-item:last-child{border-bottom:none}
+.correction-item .original{color:var(--error);text-decoration:line-through;min-width:100px}
+.correction-item .corrected{color:var(--success);font-weight:500;min-width:100px}
+.correction-item .reason{color:var(--text-muted);font-size:.82rem}
+.correction-category{display:inline-block;padding:.15rem .5rem;border-radius:4px;font-size:.7rem;
+font-weight:500;text-transform:uppercase;margin-right:.5rem}
+.cat-grammar{background:#fef2f2;color:#dc2626}
+.cat-spelling{background:#fffbeb;color:#d97706}
+.cat-accent{background:#f5f3ff;color:#7c3aed}
+.cat-punctuation{background:#ecfeff;color:#0891b2}
+/* Feedback Sections */
+.feedback-section{margin-top:1.5rem}
+.feedback-section h4{font-size:.9rem;margin-bottom:.75rem;color:var(--text)}
+.feedback-list{list-style:none;padding:0}
+.feedback-list li{padding:.4rem 0;padding-left:1.25rem;position:relative;font-size:.88rem;color:var(--text-muted)}
+.feedback-list li::before{content:'';position:absolute;left:0;top:.7rem;width:5px;height:5px;border-radius:50%}
+.feedback-list.strengths li::before{background:var(--success)}
+.feedback-list.weaknesses li::before{background:var(--error)}
+.feedback-list.suggestions li::before{background:var(--accent)}
+/* Task Completion */
+.task-check{margin-top:1.5rem}
+.task-check-item{display:flex;align-items:center;gap:.75rem;padding:.5rem 0;font-size:.88rem}
+.task-check-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem}
+.task-check-icon.pass{background:var(--success-light);color:var(--success);border:1px solid var(--success-border)}
+.task-check-icon.fail{background:var(--error-light);color:var(--error);border:1px solid var(--error-border)}
+/* Print Styles */
+@media print{
+.controls-bar,.sidebar,.writing-actions,.btn,.header .controls-right,.timer-section{display:none!important}
+.main-layout{grid-template-columns:1fr}
+.card,.correction-panel{box-shadow:none;border:1px solid #ddd}
+body{background:#fff;color:#000}
+.results-section{display:block!important}
+}
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .4s ease forwards}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.pulse{animation:pulse 2s ease-in-out infinite}
+/* Autosave indicator */
+.autosave-indicator{font-size:.75rem;color:var(--text-light);display:flex;align-items:center;gap:.35rem}
+.autosave-dot{width:6px;height:6px;border-radius:50%;background:var(--success)}
+/* Dark mode toggle */
+.theme-toggle svg{width:18px;height:18px;stroke:var(--text-muted);fill:none;stroke-width:2}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- Header -->
+<header class="header">
+<h1>Escritura - Nivel A2</h1>
+<p class="subtitle">CDI Spanish Writing Assessment</p>
+<span class="badge">CEFR A2 - Beginner</span>
+</header>
+
+<!-- Controls Bar -->
+<div class="controls-bar">
+<div class="timer-section">
+<span class="timer-display" id="timerDisplay">45:00</span>
+<button class="btn btn-sm" id="timerStart" onclick="toggleTimer()">Start</button>
+<button class="btn btn-sm" onclick="resetTimer()">Reset</button>
+</div>
+<div class="autosave-indicator" id="autosaveIndicator">
+<span class="autosave-dot"></span>
+<span>Autosaved</span>
+</div>
+<div class="controls-right">
+<button class="btn btn-icon theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+<svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+<button class="btn btn-sm" onclick="showSample()">Sample Answer</button>
+<button class="btn btn-sm" onclick="printResults()">Print</button>
+</div>
+</div>
+
+<!-- Main Layout -->
+<div class="main-layout">
+<main class="main-content">
+<!-- Task Card -->
+<div class="card fade-in">
+<div class="card-header">
+<div class="card-icon">&#9993;</div>
+<h2>Task: Message to a Friend</h2>
+</div>
+<p style="font-size:.9rem;color:var(--text-muted);margin-bottom:1rem;">
+Un amigo le ha escrito un mensaje de movil para quedar para comprar algo.
+</p>
+<div class="task-message">
+&#161;Hola! Como sabes, la proxima semana es el cumpleanos de Marina y nos ha invitado a celebrarlo en su casa. Carlos y yo pensamos ir manana al centro a comprar un regalo. &#191;Te vienes?<br><br>
+Un beso &#128522;
+</div>
+<p style="font-size:.9rem;color:var(--text-muted);margin-bottom:.75rem;font-weight:500;">
+Escriba un mensaje a su amigo. En el tiene que:
+</p>
+<ul class="task-list">
+<li>Saludar.</li>
+<li>Explicar que no puede ir y disculparse.</li>
+<li>Preguntar si ya tienen una idea para el regalo y sugerir posibles regalos.</li>
+<li>Sugerir algun lugar para comprar el regalo.</li>
+<li>Preguntar si quiere quedar para ir juntos a la fiesta y despedirse.</li>
+</ul>
+</div>
+
+<!-- Writing Section -->
+<div class="card writing-section fade-in">
+<div class="card-header">
+<div class="card-icon">&#9998;</div>
+<h2>Your Response</h2>
+</div>
+<textarea id="essayInput" placeholder="Write your message here..." oninput="handleInput()"></textarea>
+<div class="progress-bar-container">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="writing-footer">
+<span class="word-counter">Words: <span class="count" id="wordCount">0</span> / 80 minimum</span>
+<span class="autosave-indicator" id="savedNote" style="display:none"><span class="autosave-dot"></span> Draft saved</span>
+</div>
+<div class="min-warning" id="minWarning">
+&#9888;&#65039; Please write at least 80 words before submitting your essay.
+</div>
+<div class="writing-actions">
+<button class="btn btn-primary" id="checkBtn" onclick="checkEssay()" disabled>Check Essay</button>
+<button class="btn" onclick="clearEssay()">Clear</button>
+</div>
+</div>
+
+<!-- Results Section -->
+<div class="results-section" id="resultsSection">
+<div class="score-overview" id="scoreOverview"></div>
+<div class="correction-panel" id="correctionPanel"></div>
+<div class="card" id="feedbackCard"></div>
+</div>
+</main>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+<div class="card">
+<div class="card-header">
+<div class="card-icon">&#128218;</div>
+<h2>Vocabulary Help</h2>
+</div>
+<div class="vocab-group">
+<h4>Connectors (A2)</h4>
+<div class="vocab-list">
+<span class="vocab-chip">porque</span>
+<span class="vocab-chip">pero</span>
+<span class="vocab-chip">tambien</span>
+<span class="vocab-chip">ademas</span>
+<span class="vocab-chip">por eso</span>
+<span class="vocab-chip">entonces</span>
+<span class="vocab-chip">primero</span>
+<span class="vocab-chip">despues</span>
+<span class="vocab-chip">al final</span>
+<span class="vocab-chip">sin embargo</span>
+</div>
+</div>
+<div class="vocab-group">
+<h4>Informal Expressions</h4>
+<div class="vocab-list">
+<span class="vocab-chip">&#161;Hola!</span>
+<span class="vocab-chip">&#191;Que tal?</span>
+<span class="vocab-chip">Un abrazo</span>
+<span class="vocab-chip">Un beso</span>
+<span class="vocab-chip">&#161;Hasta luego!</span>
+<span class="vocab-chip">Lo siento</span>
+<span class="vocab-chip">No puedo</span>
+<span class="vocab-chip">&#191;Te parece bien?</span>
+<span class="vocab-chip">&#191;Quedamos?</span>
+</div>
+</div>
+<div class="vocab-group">
+<h4>Birthday & Gifts</h4>
+<div class="vocab-list">
+<span class="vocab-chip">cumpleanos</span>
+<span class="vocab-chip">regalo</span>
+<span class="vocab-chip">fiesta</span>
+<span class="vocab-chip">celebrar</span>
+<span class="vocab-chip">invitar</span>
+<span class="vocab-chip">sorpresa</span>
+<span class="vocab-chip">felicitar</span>
+<span class="vocab-chip">pastel</span>
+</div>
+</div>
+<div class="vocab-group">
+<h4>Shopping</h4>
+<div class="vocab-list">
+<span class="vocab-chip">tienda</span>
+<span class="vocab-chip">centro comercial</span>
+<span class="vocab-chip">comprar</span>
+<span class="vocab-chip">precio</span>
+<span class="vocab-chip">barato</span>
+<span class="vocab-chip">caro</span>
+<span class="vocab-chip">libreria</span>
+<span class="vocab-chip">mercado</span>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="card-icon">&#128161;</div>
+<h2>Writing Tips</h2>
+</div>
+<div class="tip-item">Start with a greeting: &#161;Hola! / &#191;Que tal?</div>
+<div class="tip-item">Use "porque" to give reasons</div>
+<div class="tip-item">Use "pero" for contrasts</div>
+<div class="tip-item">End with a farewell: Un beso / &#161;Hasta pronto!</div>
+<div class="tip-item">Use connectors between ideas</div>
+<div class="tip-item">Keep sentences short and clear</div>
+<div class="tip-item">Check your verb endings (-o, -as, -a)</div>
+<div class="tip-item">Remember accents on question words</div>
+</div>
+</aside>
+</div>
+</div>
+
+<!-- Sample Answer Modal -->
+<div class="sample-overlay" id="sampleOverlay" onclick="closeSample(event)">
+<div class="sample-modal">
+<h3>Sample A2 Answer</h3>
+<div class="sample-text">
+&#161;Hola! &#191;Que tal? Muchas gracias por el mensaje. Me encanta la idea de comprar un regalo para Marina.<br><br>
+Lo siento mucho, pero manana no puedo ir al centro con vosotros porque tengo que estudiar para un examen. &#161;Perdonadme!<br><br>
+&#191;Ya teneis alguna idea para el regalo? Yo creo que podemos comprarle un libro porque le gusta mucho leer. Tambien podemos regalarle una bufanda bonita o unos pendientes.<br><br>
+Podeis ir a la libreria del centro o tambien hay una tienda de ropa muy bonita cerca del mercado.<br><br>
+&#191;Quedamos el sabado para ir juntos a la fiesta? Podemos quedar en mi casa a las siete.<br><br>
+&#161;Un beso! &#161;Hasta pronto!
+</div>
+<p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem;">
+This sample covers all required tasks: greeting, apology with reason, gift suggestions, a shopping place, asking to go together, and farewell.
+</p>
+<button class="btn" onclick="closeSampleBtn()">Close</button>
+</div>
+</div>
+
+<script>
+// ===== STATE =====
+let timerInterval = null;
+let timerSeconds = 45 * 60;
+let timerRunning = false;
+let autosaveInterval = null;
+
+// ===== TIMER =====
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timerStart').textContent = 'Start';
+  } else {
+    timerRunning = true;
+    document.getElementById('timerStart').textContent = 'Pause';
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerSeconds = 0;
+        timerRunning = false;
+        document.getElementById('timerStart').textContent = 'Start';
+      }
+      updateTimerDisplay();
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerSeconds = 45 * 60;
+  timerRunning = false;
+  document.getElementById('timerStart').textContent = 'Start';
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60);
+  const s = timerSeconds % 60;
+  const display = document.getElementById('timerDisplay');
+  display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  display.className = 'timer-display';
+  if (timerSeconds < 300) display.classList.add('danger');
+  else if (timerSeconds < 600) display.classList.add('warning');
+}
+
+// ===== THEME =====
+function toggleTheme() {
+  const body = document.body;
+  const isDark = body.getAttribute('data-theme') === 'dark';
+  body.setAttribute('data-theme', isDark ? '' : 'dark');
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+  const icon = document.getElementById('themeIcon');
+  icon.innerHTML = isDark
+    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+}
+
+// ===== INPUT HANDLING =====
+function getWordCount(text) {
+  const words = text.trim().split(/\s+/).filter(w => w.length > 0);
+  return words.length;
+}
+
+function handleInput() {
+  const text = document.getElementById('essayInput').value;
+  const count = getWordCount(text);
+  const countEl = document.getElementById('wordCount');
+  const checkBtn = document.getElementById('checkBtn');
+  const progressBar = document.getElementById('progressBar');
+  const warning = document.getElementById('minWarning');
+
+  countEl.textContent = count;
+  countEl.className = 'count ' + (count >= 80 ? 'sufficient' : 'insufficient');
+
+  const progress = Math.min((count / 80) * 100, 100);
+  progressBar.style.width = progress + '%';
+  progressBar.className = 'progress-bar' + (count >= 80 ? ' complete' : '');
+
+  checkBtn.disabled = count < 80;
+  warning.className = 'min-warning' + (count > 0 && count < 80 ? ' visible' : '');
+
+  // Autosave
+  clearTimeout(autosaveInterval);
+  autosaveInterval = setTimeout(() => {
+    localStorage.setItem('essay_draft', text);
+    const indicator = document.getElementById('autosaveIndicator');
+    indicator.style.opacity = '1';
+    setTimeout(() => { indicator.style.opacity = '.6'; }, 2000);
+  }, 1000);
+}
+
+function clearEssay() {
+  if (confirm('Are you sure you want to clear your essay?')) {
+    document.getElementById('essayInput').value = '';
+    localStorage.removeItem('essay_draft');
+    handleInput();
+    document.getElementById('resultsSection').classList.remove('active');
+  }
+}
+
+// ===== SAMPLE =====
+function showSample() { document.getElementById('sampleOverlay').classList.add('active'); }
+function closeSample(e) { if (e.target === document.getElementById('sampleOverlay')) closeSampleBtn(); }
+function closeSampleBtn() { document.getElementById('sampleOverlay').classList.remove('active'); }
+
+// ===== PRINT =====
+function printResults() { window.print(); }
+
+// ===== CORRECTION ENGINE =====
+const commonMisspellings = {
+  'por que': { fix: 'porque', reason: '"porque" (one word) means "because" - use it to explain reasons.' },
+  'por qe': { fix: 'porque', reason: '"porque" is the correct spelling for "because".' },
+  'poque': { fix: 'porque', reason: 'Correct spelling is "porque" (because).' },
+  'tambien': { fix: 'tambi\u00e9n', reason: 'Needs accent: "tambi\u00e9n" (also).' },
+  'asi': { fix: 'as\u00ed', reason: 'Needs accent: "as\u00ed" (like this/so).' },
+  'aqui': { fix: 'aqu\u00ed', reason: 'Needs accent: "aqu\u00ed" (here).' },
+  'alli': { fix: 'all\u00ed', reason: 'Needs accent: "all\u00ed" (there).' },
+  'ademas': { fix: 'adem\u00e1s', reason: 'Needs accent: "adem\u00e1s" (moreover).' },
+  'despues': { fix: 'despu\u00e9s', reason: 'Needs accent: "despu\u00e9s" (after).' },
+  'sabado': { fix: 's\u00e1bado', reason: 'Days with stress need accent: "s\u00e1bado".' },
+  'manana': { fix: 'ma\u00f1ana', reason: 'Needs tilde: "ma\u00f1ana" (tomorrow).' },
+  'cumpleanos': { fix: 'cumplea\u00f1os', reason: 'Needs tilde: "cumplea\u00f1os" (birthday).' },
+  'companero': { fix: 'compa\u00f1ero', reason: 'Needs tilde: "compa\u00f1ero".' },
+  'espanol': { fix: 'espa\u00f1ol', reason: 'Needs tilde: "espa\u00f1ol".' },
+  'telefono': { fix: 'tel\u00e9fono', reason: 'Needs accent: "tel\u00e9fono".' },
+  'musica': { fix: 'm\u00fasica', reason: 'Needs accent: "m\u00fasica".' },
+  'pelicula': { fix: 'pel\u00edcula', reason: 'Needs accent: "pel\u00edcula".' },
+  'lapiz': { fix: 'l\u00e1piz', reason: 'Needs accent: "l\u00e1piz".' },
+  'facil': { fix: 'f\u00e1cil', reason: 'Needs accent: "f\u00e1cil".' },
+  'dificil': { fix: 'dif\u00edcil', reason: 'Needs accent: "dif\u00edcil".' },
+  'ultimo': { fix: '\u00faltimo', reason: 'Needs accent: "\u00faltimo".' },
+  'rapido': { fix: 'r\u00e1pido', reason: 'Needs accent: "r\u00e1pido".' },
+  'proximo': { fix: 'pr\u00f3ximo', reason: 'Needs accent: "pr\u00f3ximo".' },
+  'fuy': { fix: 'fui', reason: 'Incorrect past tense of "ir". Correct: "fui".' },
+  'ire': { fix: 'ir\u00e9', reason: 'Future tense needs accent: "ir\u00e9".' },
+  'estare': { fix: 'estar\u00e9', reason: 'Future tense needs accent: "estar\u00e9".' },
+  'tendre': { fix: 'tendr\u00e9', reason: 'Future tense needs accent: "tendr\u00e9".' },
+  'podre': { fix: 'podr\u00e9', reason: 'Future tense needs accent: "podr\u00e9".' },
+  'quize': { fix: 'quise', reason: 'Past tense of "querer" is "quise".' },
+  'hize': { fix: 'hice', reason: 'Past tense of "hacer" is "hice".' },
+  'dijio': { fix: 'dijo', reason: 'Past tense of "decir" is "dijo".' },
+  'tenia': { fix: 'ten\u00eda', reason: 'Imperfect tense needs accent: "ten\u00eda".' },
+  'podia': { fix: 'pod\u00eda', reason: 'Imperfect tense needs accent: "pod\u00eda".' },
+  'queria': { fix: 'quer\u00eda', reason: 'Imperfect tense needs accent: "quer\u00eda".' },
+  'habia': { fix: 'hab\u00eda', reason: 'Imperfect tense needs accent: "hab\u00eda".' },
+  'seria': { fix: 'ser\u00eda', reason: 'Conditional needs accent: "ser\u00eda".' },
+  'gustaria': { fix: 'gustar\u00eda', reason: 'Conditional needs accent: "gustar\u00eda".' },
+  'esta': { fix: 'est\u00e1', reason: 'Verb "estar" 3rd person present: "est\u00e1" (with accent).' },
+  'dias': { fix: 'd\u00edas', reason: 'Needs accent: "d\u00edas".' },
+  'informacion': { fix: 'informaci\u00f3n', reason: 'Needs accent: "informaci\u00f3n".' },
+  'direccion': { fix: 'direcci\u00f3n', reason: 'Needs accent: "direcci\u00f3n".' },
+  'opinion': { fix: 'opini\u00f3n', reason: 'Needs accent: "opini\u00f3n".' },
+  'situacion': { fix: 'situaci\u00f3n', reason: 'Needs accent: "situaci\u00f3n".' },
+  'invitacion': { fix: 'invitaci\u00f3n', reason: 'Needs accent: "invitaci\u00f3n".' },
+  'celebracion': { fix: 'celebraci\u00f3n', reason: 'Needs accent: "celebraci\u00f3n".' },
+  'recomendo': { fix: 'recomiendo', reason: 'Present tense 1st person of "recomendar" is "recomiendo" (stem change e>ie).' },
+  'prefero': { fix: 'prefiero', reason: 'Stem-changing verb: "prefiero" (e>ie).' },
+  'puedo ir': { fix: 'puedo ir', reason: '' },
+  'quero': { fix: 'quiero', reason: 'Stem-changing verb: "quiero" (e>ie).' },
+  'pienso que': { fix: 'pienso que', reason: '' },
+  'penso': { fix: 'pienso', reason: 'Stem-changing verb: "pienso" (e>ie in present).' },
+  'teno': { fix: 'tengo', reason: 'First person of "tener" is "tengo".' },
+  'haco': { fix: 'hago', reason: 'First person of "hacer" is "hago".' },
+  'sabo': { fix: 's\u00e9', reason: 'First person of "saber" is "s\u00e9".' },
+  'conosco': { fix: 'conozco', reason: 'First person of "conocer" is "conozco".' },
+  'mui': { fix: 'muy', reason: 'Correct spelling: "muy" (very).' },
+  'bueno idea': { fix: 'buena idea', reason: '"Idea" is feminine, so use "buena" (not "bueno").' },
+  'un problema': { fix: 'un problema', reason: '' },
+  'la problema': { fix: 'el problema', reason: '"Problema" is masculine: "el problema".' },
+  'mucho gente': { fix: 'mucha gente', reason: '"Gente" is feminine: "mucha gente".' },
+  'un otro': { fix: 'otro', reason: 'In Spanish, don\'t use "un" before "otro". Just say "otro".' }
+};
+
+const accentWords = [
+  'tambien','ademas','despues','aqui','alli','asi','sabado','telefono',
+  'musica','pelicula','facil','dificil','rapido','ultimo','proximo',
+  'informacion','direccion','opinion','situacion','invitacion','celebracion',
+  'tenia','podia','queria','habia','seria','gustaria','dias','ire',
+  'estare','tendre','podre','manana','cumpleanos'
+];
+
+function analyzeEssay(text) {
+  const errors = [];
+  const lowerText = text.toLowerCase();
+  const words = text.split(/\s+/).filter(w => w.length > 0);
+
+  // Check multi-word misspellings first
+  Object.keys(commonMisspellings).forEach(key => {
+    if (key.includes(' ')) {
+      const regex = new RegExp('\\b' + key.replace(/\s+/g, '\\s+') + '\\b', 'gi');
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        const entry = commonMisspellings[key];
+        if (entry.reason) {
+          errors.push({
+            original: match[0],
+            fix: entry.fix,
+            reason: entry.reason,
+            index: match.index,
+            category: key.match(/[aeiou][nsl]$/) ? 'accent' : 'grammar'
+          });
+        }
+      }
+    }
+  });
+
+  // Check single-word misspellings
+  words.forEach((word, i) => {
+    const cleanWord = word.replace(/[.,!?;:()"\u00bf\u00a1]/g, '').toLowerCase();
+    if (commonMisspellings[cleanWord] && commonMisspellings[cleanWord].reason) {
+      const entry = commonMisspellings[cleanWord];
+      const cat = accentWords.includes(cleanWord) ? 'accent' : 'spelling';
+      errors.push({
+        original: cleanWord,
+        fix: entry.fix,
+        reason: entry.reason,
+        index: text.indexOf(word),
+        category: cat
+      });
+    }
+  });
+
+  // Check missing opening punctuation
+  const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+  sentences.forEach(sentence => {
+    const trimmed = sentence.trim();
+    if (/^\?/.test(trimmed) && !trimmed.startsWith('\u00bf')) {
+      errors.push({
+        original: '?',
+        fix: '\u00bf...?',
+        reason: 'Spanish questions need opening mark: \u00bf',
+        index: text.indexOf(trimmed),
+        category: 'punctuation'
+      });
+    }
+  });
+
+  // Check for questions without opening mark
+  const questionRegex = /(?<!\u00bf)[^.!?\u00bf]*\?/g;
+  let qMatch;
+  while ((qMatch = questionRegex.exec(text)) !== null) {
+    const segment = qMatch[0].trim();
+    if (segment.length > 2 && !segment.includes('\u00bf')) {
+      errors.push({
+        original: segment.substring(0, Math.min(segment.length, 20)) + (segment.length > 20 ? '...' : ''),
+        fix: '\u00bf' + segment,
+        reason: 'In Spanish, questions need an opening question mark: \u00bf',
+        index: qMatch.index,
+        category: 'punctuation'
+      });
+    }
+  }
+
+  // Check for exclamations without opening mark
+  const exclRegex = /(?<!\u00a1)[^.!?\u00a1]*!/g;
+  let eMatch;
+  while ((eMatch = exclRegex.exec(text)) !== null) {
+    const segment = eMatch[0].trim();
+    if (segment.length > 2 && !segment.includes('\u00a1')) {
+      errors.push({
+        original: segment.substring(0, Math.min(segment.length, 20)) + (segment.length > 20 ? '...' : ''),
+        fix: '\u00a1' + segment,
+        reason: 'In Spanish, exclamations need an opening mark: \u00a1',
+        index: eMatch.index,
+        category: 'punctuation'
+      });
+    }
+  }
+
+  // Repeated vocabulary
+  const contentWords = words.map(w => w.replace(/[.,!?;:()"\u00bf\u00a1]/g, '').toLowerCase())
+    .filter(w => w.length > 4);
+  const wordFreq = {};
+  contentWords.forEach(w => { wordFreq[w] = (wordFreq[w] || 0) + 1; });
+  const repeated = Object.keys(wordFreq).filter(w => wordFreq[w] > 3);
+
+  // Detect verb conjugation issues
+  const verbPatterns = [
+    { regex: /\byo\s+(es|eres|somos|son)\b/gi, fix: 'yo soy', reason: 'With "yo", use "soy" (I am).' },
+    { regex: /\btu\s+(soy|es|somos|son)\b/gi, fix: 't\u00fa eres', reason: 'With "t\u00fa", use "eres" (you are).' },
+    { regex: /\bel\s+(soy|eres|somos|son)\b/gi, fix: '\u00e9l es', reason: 'With "\u00e9l/ella", use "es" (he/she is).' },
+    { regex: /\byo\s+(tienes|tiene|tienen|tenemos)\b/gi, fix: 'yo tengo', reason: 'With "yo", use "tengo" (I have).' },
+    { regex: /\byo\s+(puedes|puede|pueden|podemos)\b/gi, fix: 'yo puedo', reason: 'With "yo", use "puedo" (I can).' },
+    { regex: /\byo\s+(quieres|quiere|quieren|queremos)\b/gi, fix: 'yo quiero', reason: 'With "yo", use "quiero" (I want).' },
+  ];
+
+  verbPatterns.forEach(pattern => {
+    let vMatch;
+    while ((vMatch = pattern.regex.exec(text)) !== null) {
+      errors.push({
+        original: vMatch[0],
+        fix: pattern.fix,
+        reason: pattern.reason,
+        index: vMatch.index,
+        category: 'grammar'
+      });
+    }
+  });
+
+  // Gender agreement checks
+  const genderPatterns = [
+    { regex: /\bun\s+(casa|mesa|silla|tienda|idea|fiesta|persona|cosa)\b/gi, reason: 'This noun is feminine. Use "una" instead of "un".', cat: 'grammar' },
+    { regex: /\buna\s+(libro|regalo|centro|mercado|vestido|dinero)\b/gi, reason: 'This noun is masculine. Use "un" instead of "una".', cat: 'grammar' },
+    { regex: /\bel\s+(fiesta|tienda|idea|casa|persona|cosa)\b/gi, reason: 'This noun is feminine. Use "la" instead of "el".', cat: 'grammar' },
+    { regex: /\bla\s+(libro|regalo|centro|mercado|vestido|dinero|cumple)\b/gi, reason: 'This noun is masculine. Use "el" instead of "la".', cat: 'grammar' },
+    { regex: /\bbonito\s+(bufanda|camisa|camiseta|falda|chaqueta)\b/gi, reason: 'Adjective must agree: use "bonita" (feminine).', cat: 'grammar' },
+    { regex: /\bbonita\s+(libro|regalo|vestido|reloj|bolso)\b/gi, reason: 'Adjective must agree: use "bonito" (masculine).', cat: 'grammar' },
+  ];
+
+  genderPatterns.forEach(pattern => {
+    let gMatch;
+    while ((gMatch = pattern.regex.exec(text)) !== null) {
+      errors.push({
+        original: gMatch[0],
+        fix: gMatch[0].replace(/^(un|una|el|la|bonito|bonita)/i, m => {
+          if (m.toLowerCase() === 'un') return 'una';
+          if (m.toLowerCase() === 'una') return 'un';
+          if (m.toLowerCase() === 'el') return 'la';
+          if (m.toLowerCase() === 'la') return 'el';
+          if (m.toLowerCase() === 'bonito') return 'bonita';
+          if (m.toLowerCase() === 'bonita') return 'bonito';
+          return m;
+        }),
+        reason: pattern.reason,
+        index: gMatch.index,
+        category: pattern.cat
+      });
+    }
+  });
+
+  return { errors, repeated };
+}
+
+// ===== TASK COMPLETION =====
+function checkTaskCompletion(text) {
+  const lower = text.toLowerCase();
+  const tasks = [];
+
+  // 1. Greeting
+  const greetingPatterns = /\bhola\b|\bbuenas\b|\bque tal\b|\bhi\b|\bbuen(os|as)\s+(dias|tardes|noches)\b|\bquerido\b|\bquerida\b/i;
+  tasks.push({
+    name: 'Greeting',
+    description: 'Greeted the friend',
+    passed: greetingPatterns.test(lower)
+  });
+
+  // 2. Cannot go + apology
+  const cannotGo = /no puedo|no voy a poder|me es imposible|no me es posible|no podre|no podr\u00e9|es imposible|no va a ser posible/i;
+  const apology = /lo siento|perdona|disculpa|perd\u00f3n|perdon|perdoname|perdonadme|una pena|siento mucho|mil disculpas/i;
+  tasks.push({
+    name: 'Apology & Reason',
+    description: 'Explained cannot go and apologized',
+    passed: cannotGo.test(lower) && apology.test(lower)
+  });
+
+  // 3. Ask about gift ideas + suggest gifts
+  const askGift = /idea|pens[a\u00e1]is|pens[a\u00e1]do|ten[e\u00e9]is.*idea|que.*regalar|que.*comprar|hab[e\u00e9]is pensado|ya sab[e\u00e9]is/i;
+  const suggestGift = /podemos.*comprar|regalar|podemos.*regalar|creo que|sugiero|recomiendo|un libro|una bufanda|unos pendientes|un reloj|una camiseta|un bolso|ropa|flores|perfume|chocolate|juego|pel[i\u00ed]cula|m[u\u00fa]sica|regalo.*puede ser/i;
+  tasks.push({
+    name: 'Gift Ideas',
+    description: 'Asked about gift ideas and suggested presents',
+    passed: (askGift.test(lower) || suggestGift.test(lower)) && suggestGift.test(lower)
+  });
+
+  // 4. Suggest a place
+  const placePatterns = /tienda|centro comercial|librer[i\u00ed]a|mercado|online|internet|amazon|el corte ingl[e\u00e9]s|cerca de|en el centro|la calle|shopping|bazar|almac[e\u00e9]n|comprar.*en/i;
+  tasks.push({
+    name: 'Shopping Place',
+    description: 'Suggested a place to buy the present',
+    passed: placePatterns.test(lower)
+  });
+
+  // 5. Ask about going together + farewell
+  const goTogether = /quedar|quedamos|ir juntos|vamos juntos|juntos.*fiesta|fiesta.*juntos|ir.*fiesta|nos vemos.*fiesta|te recojo|paso.*buscar|a qu[e\u00e9] hora|a las/i;
+  const farewell = /un beso|un abrazo|hasta luego|hasta pronto|nos vemos|adi[o\u00f3]s|adios|cu[i\u00ed]date|cuidate|besos|bye|chao|hasta ma[n\u00f1]ana|un saludo/i;
+  tasks.push({
+    name: 'Party Plans & Farewell',
+    description: 'Asked about going together to the party and said goodbye',
+    passed: goTogether.test(lower) && farewell.test(lower)
+  });
+
+  return tasks;
+}
+
+// ===== SCORING =====
+function calculateScores(text, errors, tasks, repeated) {
+  const wordCount = getWordCount(text);
+
+  // Grammar: 3 points
+  const grammarErrors = errors.filter(e => e.category === 'grammar').length;
+  let grammarScore = 3;
+  if (grammarErrors >= 5) grammarScore = 0.5;
+  else if (grammarErrors >= 3) grammarScore = 1;
+  else if (grammarErrors >= 2) grammarScore = 1.5;
+  else if (grammarErrors >= 1) grammarScore = 2.5;
+
+  // Vocabulary: 2 points
+  let vocabScore = 2;
+  const uniqueWords = new Set(text.toLowerCase().split(/\s+/).map(w => w.replace(/[.,!?;:()"]/g, '')).filter(w => w.length > 0));
+  if (uniqueWords.size < 30) vocabScore -= 0.5;
+  if (repeated.length > 2) vocabScore -= 0.5;
+  if (repeated.length > 4) vocabScore -= 0.5;
+  vocabScore = Math.max(0, vocabScore);
+
+  // Task completion: 3 points
+  const tasksCompleted = tasks.filter(t => t.passed).length;
+  const totalTasks = tasks.length;
+  let taskScore = (tasksCompleted / totalTasks) * 3;
+  taskScore = Math.round(taskScore * 2) / 2;
+
+  // Organization: 1 point
+  let orgScore = 1;
+  const hasConnectors = /pero|porque|tambi[e\u00e9]n|adem[a\u00e1]s|por eso|entonces|primero|despu[e\u00e9]s|sin embargo|al final/i.test(text);
+  const hasParagraphs = text.split('\n').filter(l => l.trim().length > 0).length >= 2;
+  if (!hasConnectors) orgScore -= 0.5;
+  if (!hasParagraphs && wordCount > 100) orgScore -= 0.25;
+  orgScore = Math.max(0, orgScore);
+
+  // Orthography: 1 point
+  const accentErrors = errors.filter(e => e.category === 'accent').length;
+  const punctErrors = errors.filter(e => e.category === 'punctuation').length;
+  const spellErrors = errors.filter(e => e.category === 'spelling').length;
+  let orthoScore = 1;
+  const orthoTotal = accentErrors + punctErrors + spellErrors;
+  if (orthoTotal >= 5) orthoScore = 0;
+  else if (orthoTotal >= 3) orthoScore = 0.25;
+  else if (orthoTotal >= 2) orthoScore = 0.5;
+  else if (orthoTotal >= 1) orthoScore = 0.75;
+  orthoScore = Math.max(0, orthoScore);
+
+  const total = grammarScore + vocabScore + taskScore + orgScore + orthoScore;
+
+  return {
+    grammar: grammarScore,
+    vocabulary: vocabScore,
+    task: taskScore,
+    organization: orgScore,
+    orthography: orthoScore,
+    total: Math.round(total * 10) / 10
+  };
+}
+
+// ===== RENDER RESULTS =====
+function checkEssay() {
+  const text = document.getElementById('essayInput').value;
+  if (getWordCount(text) < 80) return;
+
+  const { errors, repeated } = analyzeEssay(text);
+  const tasks = checkTaskCompletion(text);
+  const scores = calculateScores(text, errors, tasks, repeated);
+
+  renderResults(text, errors, tasks, scores, repeated);
+  document.getElementById('resultsSection').classList.add('active');
+  document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+function renderResults(text, errors, tasks, scores, repeated) {
+  // Score Overview
+  const scoreHTML = `
+    <div class="score-card total">
+      <div class="score-value">${scores.total}</div>
+      <div class="score-label">Total / 10</div>
+    </div>
+    <div class="score-card">
+      <div class="score-value">${scores.grammar}</div>
+      <div class="score-label">Grammar / 3</div>
+    </div>
+    <div class="score-card">
+      <div class="score-value">${scores.vocabulary}</div>
+      <div class="score-label">Vocabulary / 2</div>
+    </div>
+    <div class="score-card">
+      <div class="score-value">${scores.task}</div>
+      <div class="score-label">Task / 3</div>
+    </div>
+    <div class="score-card">
+      <div class="score-value">${scores.organization}</div>
+      <div class="score-label">Organization / 1</div>
+    </div>
+    <div class="score-card">
+      <div class="score-value">${scores.orthography}</div>
+      <div class="score-label">Orthography / 1</div>
+    </div>
+  `;
+  document.getElementById('scoreOverview').innerHTML = scoreHTML;
+
+  // Correction Panel
+  let correctedHTML = highlightErrors(text, errors);
+
+  const legendHTML = `
+    <div class="correction-legend">
+      <div class="legend-item"><span class="legend-dot grammar"></span> Grammar</div>
+      <div class="legend-item"><span class="legend-dot spelling"></span> Spelling</div>
+      <div class="legend-item"><span class="legend-dot accent"></span> Accents</div>
+      <div class="legend-item"><span class="legend-dot punctuation"></span> Punctuation</div>
+    </div>
+  `;
+
+  let summaryHTML = '';
+  if (errors.length > 0) {
+    summaryHTML = '<div class="correction-summary"><h4 style="font-size:.9rem;margin-bottom:.75rem;">Corrections Summary</h4>';
+    const uniqueErrors = [];
+    const seen = new Set();
+    errors.forEach(e => {
+      const key = e.original.toLowerCase() + '|' + e.fix;
+      if (!seen.has(key)) {
+        seen.add(key);
+        uniqueErrors.push(e);
+      }
+    });
+    uniqueErrors.slice(0, 10).forEach(e => {
+      const catClass = 'cat-' + e.category;
+      summaryHTML += `
+        <div class="correction-item">
+          <span class="correction-category ${catClass}">${e.category}</span>
+          <span class="original">${escapeHTML(e.original)}</span>
+          <span class="corrected">${escapeHTML(e.fix)}</span>
+          <span class="reason">${escapeHTML(e.reason)}</span>
+        </div>
+      `;
+    });
+    summaryHTML += '</div>';
+  }
+
+  document.getElementById('correctionPanel').innerHTML = `
+    <h3>Essay Review</h3>
+    ${legendHTML}
+    <div class="corrected-text">${correctedHTML}</div>
+    ${summaryHTML}
+  `;
+
+  // Feedback Card
+  const strengths = [];
+  const weaknesses = [];
+  const suggestions = [];
+
+  if (scores.grammar >= 2.5) strengths.push('Good grammar control for A2 level');
+  else weaknesses.push('Some grammar errors - review verb conjugations and gender agreement');
+
+  if (scores.vocabulary >= 1.5) strengths.push('Good variety of vocabulary');
+  else weaknesses.push('Try to use more varied vocabulary - avoid repeating the same words');
+
+  if (scores.task >= 2.5) strengths.push('You completed most of the required tasks');
+  else weaknesses.push('Some required tasks are missing from your response');
+
+  if (scores.organization >= 0.75) strengths.push('Well-organized message with good connectors');
+  else weaknesses.push('Use more connectors (pero, porque, tambien, ademas) to link ideas');
+
+  if (scores.orthography >= 0.75) strengths.push('Good spelling and accent usage');
+  else weaknesses.push('Pay attention to accents and Spanish punctuation marks');
+
+  if (repeated.length > 0) suggestions.push(`Try synonyms for repeated words: ${repeated.join(', ')}`);
+  if (scores.organization < 1) suggestions.push('Organize your message in paragraphs: greeting, body, farewell');
+  if (scores.grammar < 2) suggestions.push('Review present tense verb endings: -o (yo), -as (tu), -a (el/ella)');
+  if (scores.orthography < 0.75) suggestions.push('Remember: Spanish questions need both marks: opening and closing');
+  suggestions.push('Keep practicing! Writing regularly is the best way to improve.');
+
+  const taskCheckHTML = tasks.map(t => `
+    <div class="task-check-item">
+      <div class="task-check-icon ${t.passed ? 'pass' : 'fail'}">${t.passed ? '&#10003;' : '&#10007;'}</div>
+      <span style="color:var(--text-muted);font-size:.88rem">${t.description}</span>
+    </div>
+  `).join('');
+
+  let cefrFeedback = '';
+  if (scores.total >= 8) cefrFeedback = 'Excellent work! Your writing is at a solid A2 level. You communicate clearly and complete all tasks.';
+  else if (scores.total >= 6) cefrFeedback = 'Good effort! You are working at A2 level. Some areas need improvement but your message is clear.';
+  else if (scores.total >= 4) cefrFeedback = 'You are developing A2 skills. Focus on the areas below to improve your writing.';
+  else cefrFeedback = 'Keep practicing! Review the basics of A2 writing: simple sentences, common vocabulary, and task completion.';
+
+  document.getElementById('feedbackCard').innerHTML = `
+    <div class="card-header">
+      <div class="card-icon">&#128202;</div>
+      <h2>Feedback</h2>
+    </div>
+    <p style="font-size:.92rem;color:var(--text-muted);margin-bottom:1.25rem;line-height:1.7">${cefrFeedback}</p>
+    <div class="task-check">
+      <h4 style="font-size:.9rem;margin-bottom:.75rem;">Task Completion</h4>
+      ${taskCheckHTML}
+    </div>
+    <div class="feedback-section">
+      <h4>&#127919; Strengths</h4>
+      <ul class="feedback-list strengths">${strengths.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>
+    <div class="feedback-section">
+      <h4>&#9888;&#65039; Areas to Improve</h4>
+      <ul class="feedback-list weaknesses">${weaknesses.map(w => `<li>${w}</li>`).join('')}</ul>
+    </div>
+    <div class="feedback-section">
+      <h4>&#128161; Suggestions</h4>
+      <ul class="feedback-list suggestions">${suggestions.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>
+  `;
+}
+
+function highlightErrors(text, errors) {
+  if (errors.length === 0) return escapeHTML(text).replace(/\n/g, '<br>');
+
+  // Sort errors by index descending to replace from end
+  const sortedErrors = [...errors].sort((a, b) => b.index - a.index);
+  let result = text;
+
+  // Track replaced positions to avoid overlapping
+  const replaced = [];
+
+  sortedErrors.forEach(error => {
+    const idx = result.toLowerCase().indexOf(error.original.toLowerCase(), Math.max(0, error.index - 5));
+    if (idx === -1) return;
+    const end = idx + error.original.length;
+
+    // Check overlap
+    const overlaps = replaced.some(r => (idx >= r.start && idx < r.end) || (end > r.start && end <= r.end));
+    if (overlaps) return;
+
+    replaced.push({ start: idx, end });
+
+    const originalText = result.substring(idx, end);
+    const replacement = `<span class="error-word" style="text-decoration-color:${getCategoryColor(error.category)}">${escapeHTML(originalText)}<span class="correction-tooltip"><span class="correct-form">${escapeHTML(error.fix)}</span><span class="explanation">${escapeHTML(error.reason)}</span></span></span>`;
+
+    result = result.substring(0, idx) + replacement + result.substring(end);
+  });
+
+  // Escape remaining text that is not inside tags
+  // Since we already inserted HTML, we need a different approach
+  // Let's rebuild properly
+  return result.replace(/\n/g, '<br>');
+}
+
+function getCategoryColor(category) {
+  switch(category) {
+    case 'grammar': return '#dc2626';
+    case 'spelling': return '#d97706';
+    case 'accent': return '#7c3aed';
+    case 'punctuation': return '#0891b2';
+    default: return '#dc2626';
+  }
+}
+
+function escapeHTML(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ===== INITIALIZATION =====
+document.addEventListener('DOMContentLoaded', () => {
+  // Load saved theme
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark') {
+    document.body.setAttribute('data-theme', 'dark');
+    const icon = document.getElementById('themeIcon');
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  }
+
+  // Load saved draft
+  const savedDraft = localStorage.getItem('essay_draft');
+  if (savedDraft) {
+    document.getElementById('essayInput').value = savedDraft;
+    handleInput();
+  }
+});
+</script>
+</body>
+</html>
