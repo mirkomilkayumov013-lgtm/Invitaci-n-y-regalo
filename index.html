@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CDI/DELE A2 Spanish Writing Exam - Restaurant Review</title>
+<title>CDI/DELE A2 Spanish Writing Exam - Health &amp; Illness</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -35,6 +35,7 @@ h1,h2,h3,h4{font-family:var(--font);font-weight:400;letter-spacing:-.02em}
 .header h1{font-size:2.2rem;color:var(--text);margin-bottom:.5rem}
 .header p{color:var(--text-muted);font-size:1rem}
 .badge{display:inline-block;padding:.25rem .75rem;background:var(--accent-subtle);color:var(--accent);border-radius:20px;font-size:.8rem;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
+.top-bar{display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding:1rem 0}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;box-shadow:var(--shadow-sm);transition:var(--transition)}
 .card:hover{box-shadow:var(--shadow)}
 .card-title{font-size:1.2rem;margin-bottom:1rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
@@ -49,1112 +50,867 @@ textarea::placeholder{color:var(--text-light)}
 .controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1.5rem 0}
 .btn{padding:.7rem 1.5rem;border:none;border-radius:var(--radius);font-size:.9rem;font-weight:500;cursor:pointer;transition:var(--transition);font-family:var(--font-sans);display:inline-flex;align-items:center;gap:.4rem}
 .btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover:not(:disabled){background:#475569;transform:translateY(-1px);box-shadow:var(--shadow)}
-.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-primary:hover{background:#475569;transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-primary:disabled{background:var(--text-light);cursor:not-allowed;transform:none;box-shadow:none}
 .btn-secondary{background:var(--surface-alt);color:var(--text-muted);border:1px solid var(--border)}
 .btn-secondary:hover{background:var(--border);color:var(--text)}
 .btn-danger{background:var(--error-light);color:var(--error);border:1px solid var(--error-border)}
 .btn-danger:hover{background:var(--error);color:#fff}
 .btn-success{background:var(--success-light);color:var(--success);border:1px solid var(--success-border)}
 .btn-success:hover{background:var(--success);color:#fff}
-.word-counter{font-size:.85rem;color:var(--text-muted);display:flex;align-items:center;gap:.5rem}
-.word-counter.sufficient{color:var(--success)}
-.word-counter.insufficient{color:var(--warning)}
-.progress-bar{width:100%;height:4px;background:var(--surface-alt);border-radius:2px;overflow:hidden;margin:.5rem 0}
-.progress-bar-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease}
-.progress-bar-fill.complete{background:var(--success)}
-.timer{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.timer.warning{color:var(--warning)}
-.timer.danger{color:var(--error)}
-.warning-msg{background:var(--warning-light);border:1px solid var(--warning-border);color:var(--warning);padding:1rem 1.5rem;border-radius:var(--radius);font-size:.9rem;margin:1rem 0;display:none;animation:fadeIn .3s ease}
-.top-bar{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
-.top-bar-actions{display:flex;gap:.75rem;align-items:center}
-.toggle{width:44px;height:24px;background:var(--border);border-radius:12px;cursor:pointer;position:relative;transition:var(--transition)}
-.toggle.active{background:var(--accent)}
-.toggle::after{content:"";position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition);box-shadow:var(--shadow-sm)}
-.toggle.active::after{left:23px}
-.layout{display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:start}
-.sidebar{position:sticky;top:80px}
+.word-counter{font-size:.85rem;color:var(--text-muted);display:flex;align-items:center;gap:.3rem}
+.word-counter.warning{color:var(--warning)}
+.word-counter.success{color:var(--success)}
+.timer{font-size:1.1rem;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;padding:.5rem 1rem;background:var(--surface-alt);border-radius:var(--radius);border:1px solid var(--border)}
+.timer.danger{color:var(--error);border-color:var(--error-border);background:var(--error-light)}
+.progress-bar{width:100%;height:6px;background:var(--surface-alt);border-radius:3px;overflow:hidden;margin:1rem 0}
+.progress-bar .fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease}
+.progress-bar .fill.warning{background:var(--warning)}
+.progress-bar .fill.success{background:var(--success)}
+.main-grid{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;align-items:start}
+.sidebar{position:sticky;top:1.5rem}
 .sidebar .card{padding:1.5rem}
-.sidebar .card-title{font-size:1rem;margin-bottom:.75rem}
+.sidebar h4{font-size:1rem;margin-bottom:.75rem;color:var(--text)}
 .vocab-list{list-style:none;padding:0}
 .vocab-list li{padding:.4rem 0;font-size:.85rem;color:var(--text-muted);border-bottom:1px solid var(--border)}
 .vocab-list li:last-child{border-bottom:none}
 .vocab-list li span{color:var(--text);font-weight:500}
-.results-section{display:none;animation:fadeIn .5s ease}
-.score-circle{width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.5rem;border:3px solid var(--accent);background:var(--accent-subtle)}
-.score-circle .score-num{font-size:2.5rem;font-weight:300;font-family:var(--font);color:var(--text)}
-.score-circle .score-label{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
-.score-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
-.score-item{padding:1rem;background:var(--surface-alt);border-radius:var(--radius);text-align:center}
-.score-item .score-val{font-size:1.5rem;font-family:var(--font);color:var(--text)}
-.score-item .score-cat{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.03em;margin-top:.25rem}
-.feedback-section{margin:1.5rem 0}
-.feedback-section h4{margin-bottom:.75rem;color:var(--text)}
-.feedback-item{padding:.75rem 1rem;margin:.5rem 0;border-radius:var(--radius);font-size:.9rem;line-height:1.6}
-.feedback-item.error{background:var(--error-light);border:1px solid var(--error-border);color:#991b1b}
-.feedback-item.success{background:var(--success-light);border:1px solid var(--success-border);color:#166534}
-.feedback-item.warning{background:var(--warning-light);border:1px solid var(--warning-border);color:#92400e}
-.feedback-item.info{background:var(--accent-subtle);border:1px solid var(--border);color:var(--text-muted)}
-.highlight-error{background:#fecaca;padding:1px 4px;border-radius:4px;text-decoration:underline wavy #dc2626;cursor:help;position:relative}
-.highlight-warning{background:#fde68a;padding:1px 4px;border-radius:4px;cursor:help}
-.highlight-error:hover::after,.highlight-warning:hover::after{content:attr(title);position:absolute;bottom:100%;left:0;background:var(--text);color:var(--bg);padding:.4rem .8rem;border-radius:6px;font-size:.75rem;white-space:nowrap;z-index:10;max-width:300px;white-space:normal;box-shadow:var(--shadow-lg)}
-.essay-review{padding:1.5rem;background:var(--surface-alt);border-radius:var(--radius);line-height:2;font-size:1rem;margin:1rem 0}
-.model-answer{display:none;padding:1.5rem;background:var(--success-light);border:1px solid var(--success-border);border-radius:var(--radius);margin:1rem 0;line-height:1.8;font-style:italic;color:#166534;animation:fadeIn .3s ease}
-.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
-.tab{padding:.75rem 1.5rem;cursor:pointer;font-size:.9rem;color:var(--text-muted);border-bottom:2px solid transparent;transition:var(--transition)}
-.tab.active{color:var(--text);border-bottom-color:var(--accent)}
-.tab:hover{color:var(--text)}
-.tab-content{display:none}
-.tab-content.active{display:block;animation:fadeIn .3s ease}
-.api-section{margin-top:1rem;padding:1.5rem;background:var(--surface-alt);border-radius:var(--radius);border:1px solid var(--border)}
-.api-key-input{display:flex;gap:.5rem;align-items:center;margin:.75rem 0}
-.api-key-input input{flex:1;padding:.6rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;background:var(--surface);color:var(--text);outline:none;font-family:var(--font-sans)}
-.api-key-input input:focus{border-color:var(--accent)}
-.api-key-input .btn{padding:.6rem .8rem;font-size:.8rem}
-.ai-status{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;padding:.3rem .8rem;border-radius:20px;margin:.5rem 0}
-.ai-status.connected{background:var(--success-light);color:var(--success);border:1px solid var(--success-border)}
-.ai-status.disconnected{background:var(--error-light);color:var(--error);border:1px solid var(--error-border)}
-.ai-status.idle{background:var(--surface-alt);color:var(--text-muted);border:1px solid var(--border)}
-.ai-status-dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.loading{display:none;text-align:center;padding:2rem}
-.loading .spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem}
-.collapsible-header{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.collapsible-header::after{content:"+";font-size:1.2rem;color:var(--text-muted);transition:var(--transition)}
-.collapsible-header.open::after{content:"-"}
-.collapsible-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.collapsible-body.open{max-height:2000px}
-.correction-card{padding:1rem;margin:.5rem 0;border-radius:var(--radius);border:1px solid var(--error-border);background:var(--error-light)}
-.correction-card .original{text-decoration:line-through;color:#991b1b;font-size:.9rem}
-.correction-card .corrected{color:var(--success);font-weight:500;font-size:.9rem}
-.correction-card .explanation{font-size:.8rem;color:var(--text-muted);margin-top:.3rem}
-.correction-card .category{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:.3rem;font-weight:600}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.toggle{position:relative;width:44px;height:24px;background:var(--border);border-radius:12px;cursor:pointer;transition:var(--transition)}
+.toggle.active{background:var(--accent)}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:var(--transition);box-shadow:var(--shadow-sm)}
+.toggle.active::after{left:22px}
+.settings-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;display:none}
+.settings-panel.visible{display:block}
+.settings-panel input[type="text"]{width:100%;padding:.7rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-size:.9rem;background:var(--surface-alt);color:var(--text);outline:none;transition:var(--transition)}
+.settings-panel input[type="text"]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(100,116,139,.1)}
+.ai-status{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-muted)}
+.ai-status .dot{width:8px;height:8px;border-radius:50%;background:var(--text-light)}
+.ai-status .dot.connected{background:var(--success)}
+.ai-status .dot.disconnected{background:var(--error)}
+.loading-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:1000;align-items:center;justify-content:center}
+.loading-overlay.visible{display:flex}
+.loading-box{background:var(--surface);border-radius:var(--radius-lg);padding:3rem;text-align:center;box-shadow:var(--shadow-lg)}
+.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media print{.top-bar,.controls,.sidebar,.btn,.timer,.toggle,.tabs,.api-key-input,.warning-msg,.api-section{display:none!important}.layout{grid-template-columns:1fr}.card{box-shadow:none;border:1px solid #ddd}.results-section{display:block!important}}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.score-breakdown{grid-template-columns:1fr}}
-@media(max-width:600px){.container{padding:1rem}.card{padding:1.5rem}.header h1{font-size:1.6rem}.controls{flex-direction:column;align-items:stretch}.top-bar{flex-wrap:wrap;gap:.5rem}}
+.results-section{display:none}
+.results-section.visible{display:block}
+.score-display{text-align:center;padding:2rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.score-circle{width:100px;height:100px;border-radius:50%;border:4px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:2rem;font-weight:300;font-family:var(--font)}
+.score-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0}
+.score-item{padding:1rem;background:var(--surface-alt);border-radius:var(--radius);text-align:center}
+.score-item .label{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.score-item .value{font-size:1.4rem;font-family:var(--font);margin-top:.3rem}
+.correction-item{padding:1rem;margin:.75rem 0;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-alt)}
+.correction-item .original{text-decoration:line-through;color:var(--error);background:var(--error-light);padding:.1rem .3rem;border-radius:4px}
+.correction-item .corrected{color:var(--success);font-weight:500;background:var(--success-light);padding:.1rem .3rem;border-radius:4px}
+.correction-item .explanation{font-size:.85rem;color:var(--text-muted);margin-top:.5rem}
+.correction-item .category{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:500;margin-bottom:.3rem}
+.highlighted-text{line-height:2;font-size:1rem}
+.highlighted-text .error-word{text-decoration:underline wavy var(--error);text-underline-offset:3px;cursor:pointer;position:relative;padding:.1rem .2rem;border-radius:3px;background:var(--error-light)}
+.highlighted-text .error-word:hover::after{content:attr(data-tooltip);position:absolute;bottom:100%;left:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.5rem .75rem;font-size:.8rem;white-space:nowrap;box-shadow:var(--shadow-lg);z-index:10;color:var(--text)}
+.feedback-section{margin:1.5rem 0;padding:1rem 1.5rem;border-radius:var(--radius);border-left:3px solid var(--accent)}
+.feedback-section.strengths{border-left-color:var(--success);background:var(--success-light)}
+.feedback-section.weaknesses{border-left-color:var(--warning);background:var(--warning-light)}
+.feedback-section h4{margin-bottom:.5rem;font-size:1rem}
+.feedback-section ul{list-style:none;padding:0}
+.feedback-section ul li{padding:.3rem 0;font-size:.9rem;color:var(--text-muted)}
+.feedback-section ul li::before{content:"\2022";margin-right:.5rem;color:var(--accent)}
+.dark-toggle{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-muted);cursor:pointer}
+.sample-answer{display:none;padding:1.5rem;background:var(--surface-alt);border-radius:var(--radius);margin:1rem 0;font-size:.9rem;line-height:1.8;color:var(--text-muted);border:1px solid var(--border)}
+.sample-answer.visible{display:block}
+.tips-section{font-size:.85rem;color:var(--text-muted);line-height:1.8}
+.tips-section li{margin-bottom:.3rem}
+.warning-message{padding:.75rem 1rem;background:var(--warning-light);border:1px solid var(--warning-border);border-radius:var(--radius);font-size:.85rem;color:var(--warning);display:none;margin:.75rem 0}
+.warning-message.visible{display:block}
+@media(max-width:900px){
+.main-grid{grid-template-columns:1fr}
+.sidebar{position:static}
+}
+@media print{
+.top-bar,.controls,.sidebar,.settings-panel,.btn,.timer,.loading-overlay{display:none!important}
+.card{box-shadow:none;border:1px solid #ddd}
+.results-section{display:block!important}
+}
 </style>
 </head>
 <body>
-<div class="top-bar">
-<div class="badge">CEFR A2 - Writing</div>
-<div class="top-bar-actions">
-<div class="timer" id="timer">
-<span id="timerIcon">&#9201;</span>
-<span id="timerDisplay">45:00</span>
-<button class="btn btn-secondary" id="timerBtn" onclick="toggleTimer()" style="padding:.4rem .8rem;font-size:.8rem">Start</button>
-<button class="btn btn-secondary" onclick="resetTimer()" style="padding:.4rem .8rem;font-size:.8rem">Reset</button>
-</div>
-<div style="display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--text-muted)">
-<span>&#9790;</span>
-<div class="toggle" id="darkToggle" onclick="toggleDarkMode()"></div>
-</div>
-</div>
-</div>
-
 <div class="container">
-<div class="header">
-<h1>Restaurant Review</h1>
-<p>CDI/DELE Spanish Writing Exam &middot; CEFR A2 Level</p>
+<div class="top-bar">
+<div class="ai-status" id="aiStatus">
+<span class="dot" id="aiDot"></span>
+<span id="aiStatusText">AI Disconnected</span>
+</div>
+<label class="dark-toggle" id="darkToggle">
+<span>Dark Mode</span>
+<div class="toggle" id="darkToggleBtn"></div>
+</label>
+<button class="btn btn-secondary" id="settingsBtn">Settings</button>
 </div>
 
-<div class="layout">
-<main>
-<!-- Task Card -->
+<div class="header">
+<span class="badge">CDI / DELE A2</span>
+<h1>Spanish Writing Exam</h1>
+<p>Health &amp; Illness - Expresion escrita</p>
+</div>
+<div class="settings-panel" id="settingsPanel">
+<h3 class="card-title"><span class="icon">&#9881;</span> AI Settings - Gemini API</h3>
+<p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem">
+Enter your Gemini API key to enable AI-powered essay correction. Get a free key from
+<a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--accent)">Google AI Studio</a>.
+</p>
+<div style="display:flex;gap:.75rem;margin-bottom:1rem">
+<input type="text" id="apiKeyInput" placeholder="Paste your Gemini API key here...">
+<button class="btn btn-primary" id="saveKeyBtn">Save API Key</button>
+</div>
+<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+<button class="btn btn-success" id="testConnectionBtn">Test Connection</button>
+<label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-muted);cursor:pointer">
+<span>AI Checking</span>
+<div class="toggle" id="aiToggle"></div>
+</label>
+<span id="connectionStatus" style="font-size:.85rem;color:var(--text-muted)"></span>
+</div>
+</div>
+
+<div class="main-grid">
+<div class="main-content">
 <div class="card">
-<div class="card-title"><span class="icon">&#9993;</span> Task / Tarea</div>
+<h3 class="card-title"><span class="icon">&#128221;</span> Task Instructions</h3>
 <div class="task-message">
-Usted tiene que escribir un texto sobre un restaurante en el que estuvo. Hable de:
+Usted tiene que escribir un texto sobre una vez que estuvo enfermo. Hable de:
 </div>
 <ul class="task-list">
-<li>C&oacute;mo era, d&oacute;nde estaba, qu&eacute; tipo de comida serv&iacute;an.</li>
-<li>Qui&eacute;n se lo recomend&oacute;.</li>
-<li>Con qui&eacute;n fue.</li>
-<li>Qu&eacute; comi&oacute;.</li>
-<li>Le gust&oacute; o no le gust&oacute;. Por qu&eacute;.</li>
+<li>Que le paso, que sintomas tenia.</li>
+<li>Como se sentia.</li>
+<li>Que hizo: que medicinas tomo y a que medicos fue.</li>
+<li>Cuanto tiempo tardo en curarse.</li>
+<li>Si ha vuelto a tener el mismo problema.</li>
 </ul>
-<p style="margin-top:1rem;font-size:.85rem;color:var(--text-light)">Minimum 80 words. Maximum score: 10 points.</p>
+<p style="font-size:.85rem;color:var(--text-muted);margin-top:1rem">
+<strong>Minimum:</strong> 80 words | <strong>Time limit:</strong> 45 minutes | <strong>Maximum score:</strong> 10 points
+</p>
 </div>
 
-<!-- Writing Area -->
 <div class="card">
-<div class="card-title"><span class="icon">&#9998;</span> Your Response</div>
-<textarea id="essayInput" placeholder="Escriba su texto aqui... (minimum 80 words)" oninput="onEssayInput()"></textarea>
-<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+<h3 class="card-title" style="margin-bottom:0"><span class="icon">&#9998;</span> Your Essay</h3>
+<div class="timer" id="timer">45:00</div>
+</div>
+<div class="progress-bar"><div class="fill" id="progressFill" style="width:0%"></div></div>
+<textarea id="essayInput" placeholder="Write your essay here about a time you were ill..."></textarea>
+<div class="warning-message" id="wordWarning">You need at least 80 words to submit your essay for evaluation.</div>
 <div class="controls">
-<div class="word-counter" id="wordCounter">0 / 80 words minimum</div>
-<div style="margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap">
-<button class="btn btn-danger" onclick="clearEssay()" style="font-size:.8rem">Clear</button>
-<button class="btn btn-secondary" onclick="showModelAnswer()">Model Answer</button>
-<button class="btn btn-primary" id="checkBtn" disabled onclick="checkEssay()">Check Essay</button>
-</div>
-</div>
-<div class="warning-msg" id="warningMsg">&#9888; Please write at least 80 words before checking your essay.</div>
-</div>
-
-<!-- Model Answer -->
-<div class="model-answer" id="modelAnswer">
-<strong>Model A2 Answer:</strong><br><br>
-El mes pasado fui a un restaurante que se llama "La Casa de Maria". Es un restaurante peque&ntilde;o y muy bonito que est&aacute; en el centro de la ciudad, cerca de la plaza mayor. Sirven comida espa&ntilde;ola tradicional.<br><br>
-Mi amiga Laura me lo recomend&oacute; porque ella va muchas veces con su familia. Dijo que la comida es muy buena y no es cara.<br><br>
-Fui con mi novio un s&aacute;bado por la noche. Yo com&iacute; una ensalada mixta y despu&eacute;s un filete de pollo con patatas fritas. Mi novio comi&oacute; paella, que es el plato especial del restaurante. De postre, compartimos un flan casero.<br><br>
-Me gust&oacute; mucho el restaurante porque la comida estaba muy rica y el camarero fue muy amable. El ambiente era tranquilo y acogedor. Tambi&eacute;n me gust&oacute; porque los precios eran buenos. Quiero volver pronto con mis amigos.
-</div>
-
-<!-- AI Settings Card -->
-<div class="card">
-<div class="card-title"><span class="icon">&#9883;</span> Analysis Mode</div>
-<div class="tabs">
-<div class="tab active" onclick="switchTab('heuristic')">Heuristic Check</div>
-<div class="tab" onclick="switchTab('ai')">AI Check (Gemini)</div>
-</div>
-<div class="tab-content active" id="tab-heuristic">
-<p style="font-size:.85rem;color:var(--text-muted)">Uses built-in JavaScript analysis with regex patterns and keyword detection. Works completely offline.</p>
-<div class="ai-status idle"><span class="ai-status-dot"></span> Offline mode - no internet required</div>
-</div>
-<div class="tab-content" id="tab-ai">
-<p style="font-size:.85rem;color:var(--text-muted);margin-bottom:.75rem">Uses Google Gemini AI (gemini-1.5-flash) for detailed essay analysis. Requires API key and internet.</p>
-<div class="api-section">
-<p style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem"><strong>How to get your API key:</strong> Visit <em>Google AI Studio</em>, create a project, and generate an API key. Paste it below.</p>
-<div class="api-key-input">
-<input type="password" id="apiKeyInput" placeholder="Paste your Gemini API key here...">
-<button class="btn btn-secondary" onclick="toggleApiKeyVisibility()" id="toggleKeyBtn" style="padding:.6rem;font-size:.8rem">&#128065;</button>
-</div>
-<div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-<button class="btn btn-success" onclick="saveApiKey()" style="font-size:.8rem">Save API Key</button>
-<button class="btn btn-secondary" onclick="testApiConnection()" style="font-size:.8rem">Test Connection</button>
-<button class="btn btn-danger" onclick="clearApiKey()" style="font-size:.8rem">Clear Key</button>
-</div>
-<div style="margin-top:.75rem">
-<div class="ai-status idle" id="aiStatusIndicator"><span class="ai-status-dot"></span> <span id="aiStatusText">No API key configured</span></div>
-</div>
-<p style="font-size:.75rem;color:var(--text-light);margin-top:.5rem" id="apiKeyStatus"></p>
+<span class="word-counter" id="wordCounter">0 words</span>
+<div style="margin-left:auto;display:flex;gap:.75rem;flex-wrap:wrap">
+<button class="btn btn-secondary" id="startTimerBtn">Start Timer</button>
+<button class="btn btn-secondary" id="resetTimerBtn">Reset Timer</button>
+<button class="btn btn-danger" id="resetEssayBtn">Reset Essay</button>
+<button class="btn btn-primary" id="checkEssayBtn" disabled>Check Essay</button>
 </div>
 </div>
 </div>
 
-<!-- Loading -->
-<div class="loading" id="loadingState">
+<div class="loading-overlay" id="loadingOverlay">
+<div class="loading-box">
 <div class="spinner"></div>
-<p style="color:var(--text-muted);font-size:.9rem">Analyzing your essay with AI...</p>
-<p style="color:var(--text-light);font-size:.8rem;margin-top:.5rem">This may take a few seconds</p>
+<p style="color:var(--text-muted)">AI is analyzing your essay...</p>
+<p style="font-size:.8rem;color:var(--text-light);margin-top:.5rem">This may take a few seconds</p>
+</div>
 </div>
 
-<!-- Results -->
 <div class="results-section" id="resultsSection">
 <div class="card">
-<div class="card-title"><span class="icon">&#9733;</span> Your Score</div>
-<div class="score-circle">
-<span class="score-num" id="totalScore">0</span>
-<span class="score-label">out of 10</span>
+<h3 class="card-title"><span class="icon">&#127942;</span> Your Results</h3>
+<div class="score-display">
+<div class="score-circle" id="scoreCircle">-</div>
+<p style="color:var(--text-muted);font-size:.9rem" id="cefrFeedback"></p>
 </div>
-<div class="score-breakdown">
-<div class="score-item"><div class="score-val" id="scoreGrammar">0</div><div class="score-cat">Grammar /3</div></div>
-<div class="score-item"><div class="score-val" id="scoreVocab">0</div><div class="score-cat">Vocabulary /2</div></div>
-<div class="score-item"><div class="score-val" id="scoreTask">0</div><div class="score-cat">Task /3</div></div>
-<div class="score-item"><div class="score-val" id="scoreOrg">0</div><div class="score-cat">Organization /1</div></div>
-<div class="score-item" style="grid-column:1/-1"><div class="score-val" id="scoreOrtho">0</div><div class="score-cat">Orthography /1</div></div>
-</div>
-<div id="cefrFeedback" style="text-align:center;margin-top:1rem;font-size:.9rem;color:var(--text-muted)"></div>
+<div class="score-breakdown" id="scoreBreakdown"></div>
 </div>
 
-<!-- Essay Review -->
 <div class="card">
-<div class="card-title"><span class="icon">&#128270;</span> Essay Review</div>
-<div class="essay-review" id="essayReview"></div>
+<h3 class="card-title"><span class="icon">&#128270;</span> Highlighted Corrections</h3>
+<div class="highlighted-text" id="highlightedText"></div>
 </div>
 
-<!-- Corrections -->
-<div class="card" id="correctionsCard" style="display:none">
-<div class="card-title"><span class="icon">&#128221;</span> Inline Corrections</div>
+<div class="card">
+<h3 class="card-title"><span class="icon">&#128466;</span> Detailed Corrections</h3>
 <div id="correctionsContainer"></div>
 </div>
 
-<!-- Detailed Feedback -->
-<div class="card">
-<div class="card-title"><span class="icon">&#128172;</span> Detailed Feedback</div>
+<div class="card" id="feedbackCard">
+<h3 class="card-title"><span class="icon">&#128172;</span> Feedback</h3>
 <div id="feedbackContainer"></div>
 </div>
 
-<!-- Print Button -->
-<div style="text-align:center;margin:1.5rem 0">
-<button class="btn btn-secondary" onclick="window.print()">&#128424; Print Results</button>
+<div class="controls" style="justify-content:center">
+<button class="btn btn-secondary" onclick="window.print()">Print Results</button>
+<button class="btn btn-primary" id="tryAgainBtn">Try Again</button>
 </div>
 </div>
-</main>
-<!-- Sidebar -->
-<aside class="sidebar">
+</div>
+
+<div class="sidebar">
 <div class="card">
-<div class="collapsible-header open" onclick="toggleCollapsible(this)">
-<div class="card-title" style="margin:0"><span class="icon">&#127860;</span> Restaurant Vocabulary</div>
-</div>
-<div class="collapsible-body open">
+<h4>&#129658; Health Vocabulary</h4>
 <ul class="vocab-list">
-<li><span>el restaurante</span> - restaurant</li>
-<li><span>el camarero/a</span> - waiter/waitress</li>
-<li><span>la carta/el menu</span> - menu</li>
-<li><span>el plato</span> - dish/plate</li>
-<li><span>la cuenta</span> - the bill</li>
-<li><span>reservar</span> - to book/reserve</li>
-<li><span>pedir</span> - to order</li>
-<li><span>recomendar</span> - to recommend</li>
-<li><span>el ambiente</span> - atmosphere</li>
-<li><span>acogedor</span> - cozy/welcoming</li>
+<li><span>la fiebre</span> - fever</li>
+<li><span>el dolor de cabeza</span> - headache</li>
+<li><span>el resfriado</span> - cold</li>
+<li><span>la gripe</span> - flu</li>
+<li><span>la tos</span> - cough</li>
+<li><span>el dolor de garganta</span> - sore throat</li>
+<li><span>el mareo</span> - dizziness</li>
+<li><span>las nauseas</span> - nausea</li>
+<li><span>el dolor de estomago</span> - stomach ache</li>
+<li><span>la infeccion</span> - infection</li>
+</ul>
+</div>
+
+<div class="card">
+<h4>&#128138; Medicine &amp; Treatment</h4>
+<ul class="vocab-list">
+<li><span>el medico</span> - doctor</li>
+<li><span>la pastilla</span> - pill</li>
+<li><span>el jarabe</span> - syrup</li>
+<li><span>el antibiotico</span> - antibiotic</li>
+<li><span>la receta</span> - prescription</li>
+<li><span>la farmacia</span> - pharmacy</li>
+<li><span>el hospital</span> - hospital</li>
+<li><span>la consulta</span> - appointment</li>
+<li><span>descansar</span> - to rest</li>
+<li><span>recuperarse</span> - to recover</li>
+</ul>
+</div>
+
+<div class="card">
+<h4>&#128279; Useful Connectors</h4>
+<ul class="vocab-list">
+<li><span>primero</span> - first</li>
+<li><span>despues</span> - after</li>
+<li><span>luego</span> - then</li>
+<li><span>ademas</span> - also/besides</li>
+<li><span>por eso</span> - because of that</li>
+<li><span>al final</span> - in the end</li>
+<li><span>porque</span> - because</li>
+<li><span>aunque</span> - although</li>
+<li><span>sin embargo</span> - however</li>
+<li><span>por ejemplo</span> - for example</li>
+</ul>
+</div>
+
+<div class="card">
+<h4>&#128161; Expressions</h4>
+<ul class="vocab-list">
+<li><span>me sentia mal</span> - I felt bad</li>
+<li><span>tenia fiebre</span> - I had fever</li>
+<li><span>me dolia...</span> - ...hurt me</li>
+<li><span>fui al medico</span> - I went to the doctor</li>
+<li><span>me receto</span> - prescribed me</li>
+<li><span>tarde X dias</span> - it took X days</li>
+<li><span>me recupere</span> - I recovered</li>
+<li><span>no he vuelto a...</span> - I haven't... again</li>
+</ul>
+</div>
+
+<div class="card">
+<h4>&#128218; Writing Tips</h4>
+<div class="tips-section">
+<ul style="list-style:none;padding:0">
+<li>&#8226; Use past tenses: preterite and imperfect</li>
+<li>&#8226; Start with what happened</li>
+<li>&#8226; Describe symptoms clearly</li>
+<li>&#8226; Explain your feelings</li>
+<li>&#8226; Mention specific medicine/doctor</li>
+<li>&#8226; State recovery time</li>
+<li>&#8226; End with current status</li>
+<li>&#8226; Use connectors between ideas</li>
+<li>&#8226; Keep sentences short and clear</li>
 </ul>
 </div>
 </div>
 
 <div class="card">
-<div class="collapsible-header open" onclick="toggleCollapsible(this)">
-<div class="card-title" style="margin:0"><span class="icon">&#127828;</span> Food Vocabulary</div>
-</div>
-<div class="collapsible-body open">
-<ul class="vocab-list">
-<li><span>la carne</span> - meat</li>
-<li><span>el pescado</span> - fish</li>
-<li><span>la ensalada</span> - salad</li>
-<li><span>la sopa</span> - soup</li>
-<li><span>el postre</span> - dessert</li>
-<li><span>la paella</span> - paella</li>
-<li><span>las patatas fritas</span> - fries</li>
-<li><span>el arroz</span> - rice</li>
-<li><span>las verduras</span> - vegetables</li>
-<li><span>la tortilla</span> - omelette</li>
-<li><span>el pollo</span> - chicken</li>
-<li><span>el helado</span> - ice cream</li>
-</ul>
+<button class="btn btn-secondary" id="sampleBtn" style="width:100%">Show Sample A2 Answer</button>
+<div class="sample-answer" id="sampleAnswer">
+El mes pasado estuve muy enfermo. Tenia mucha fiebre y dolor de cabeza. Tambien me dolia la garganta y tenia tos. Me sentia muy cansado y no podia dormir bien. Primero, fui a la farmacia y compre un jarabe para la tos. Pero despues de dos dias, no me sentia mejor. Entonces fui al medico. El medico me examino y me dijo que tenia una infeccion. Me receto un antibiotico y me dijo que tenia que descansar mucho. Tarde una semana en recuperarme completamente. Ahora me siento bien y no he vuelto a tener el mismo problema. Creo que me enferme porque no dormia suficiente.
 </div>
 </div>
-
-<div class="card">
-<div class="collapsible-header" onclick="toggleCollapsible(this)">
-<div class="card-title" style="margin:0"><span class="icon">&#128218;</span> Useful Connectors</div>
-</div>
-<div class="collapsible-body">
-<ul class="vocab-list">
-<li><span>Primero</span> - First</li>
-<li><span>Despues</span> - After/Then</li>
-<li><span>Tambien</span> - Also</li>
-<li><span>Ademas</span> - Moreover</li>
-<li><span>Porque</span> - Because</li>
-<li><span>Pero</span> - But</li>
-<li><span>Por eso</span> - That is why</li>
-<li><span>Al final</span> - In the end</li>
-<li><span>Sin embargo</span> - However</li>
-<li><span>Por ejemplo</span> - For example</li>
-</ul>
 </div>
 </div>
-
-<div class="card">
-<div class="collapsible-header" onclick="toggleCollapsible(this)">
-<div class="card-title" style="margin:0"><span class="icon">&#11088;</span> Review Expressions</div>
 </div>
-<div class="collapsible-body">
-<ul class="vocab-list">
-<li><span>Me gusto mucho</span> - I liked it a lot</li>
-<li><span>No me gusto</span> - I did not like it</li>
-<li><span>La comida estaba rica</span> - The food was tasty</li>
-<li><span>El servicio fue bueno</span> - The service was good</li>
-<li><span>Los precios eran buenos</span> - Prices were good</li>
-<li><span>Quiero volver</span> - I want to go back</li>
-<li><span>Lo recomiendo</span> - I recommend it</li>
-<li><span>Fue una experiencia...</span> - It was an experience...</li>
-<li><span>El lugar era bonito</span> - The place was pretty</li>
-<li><span>La atencion fue...</span> - The service was...</li>
-</ul>
-</div>
-</div>
-
-<div class="card">
-<div class="collapsible-header" onclick="toggleCollapsible(this)">
-<div class="card-title" style="margin:0"><span class="icon">&#128161;</span> A2 Writing Tips</div>
-</div>
-<div class="collapsible-body">
-<ul class="vocab-list">
-<li>Use past tenses (preterito/imperfecto)</li>
-<li>Keep sentences short and clear</li>
-<li>Connect ideas with connectors</li>
-<li>Answer ALL parts of the task</li>
-<li>Describe using adjectives</li>
-<li>Give your opinion at the end</li>
-<li>Use "me gusto" / "no me gusto"</li>
-<li>Check accent marks</li>
-<li>Write at least 80 words</li>
-<li>Organize in paragraphs</li>
-</ul>
-</div>
-</div>
-</aside>
-</div>
-</div>
-
 <script>
 // ===== GEMINI API CONFIGURATION =====
-// Paste your Gemini API key below or use the UI to save it to localStorage
 const GEMINI_API_KEY = localStorage.getItem("gemini_api_key") || "";
 const GEMINI_MODEL = "gemini-1.5-flash";
-const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent";
-// ===== END GEMINI API CONFIGURATION =====
+const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
-// ===== APPLICATION STATE =====
+// ===== STATE =====
 let timerInterval = null;
-let timerSeconds = 45 * 60;
-let timerRunning = false;
-let currentMode = 'heuristic';
-let autosaveInterval = null;
-let aiEnabled = false;
+let timeLeft = 45 * 60;
+let aiEnabled = localStorage.getItem("ai_enabled") === "true";
+let darkMode = localStorage.getItem("dark_mode") === "true";
+
+// ===== DOM ELEMENTS =====
+const essayInput = document.getElementById("essayInput");
+const wordCounter = document.getElementById("wordCounter");
+const checkEssayBtn = document.getElementById("checkEssayBtn");
+const wordWarning = document.getElementById("wordWarning");
+const progressFill = document.getElementById("progressFill");
+const timerDisplay = document.getElementById("timer");
+const startTimerBtn = document.getElementById("startTimerBtn");
+const resetTimerBtn = document.getElementById("resetTimerBtn");
+const resetEssayBtn = document.getElementById("resetEssayBtn");
+const settingsBtn = document.getElementById("settingsBtn");
+const settingsPanel = document.getElementById("settingsPanel");
+const apiKeyInput = document.getElementById("apiKeyInput");
+const saveKeyBtn = document.getElementById("saveKeyBtn");
+const testConnectionBtn = document.getElementById("testConnectionBtn");
+const aiToggle = document.getElementById("aiToggle");
+const aiDot = document.getElementById("aiDot");
+const aiStatusText = document.getElementById("aiStatusText");
+const connectionStatus = document.getElementById("connectionStatus");
+const loadingOverlay = document.getElementById("loadingOverlay");
+const resultsSection = document.getElementById("resultsSection");
+const scoreCircle = document.getElementById("scoreCircle");
+const cefrFeedback = document.getElementById("cefrFeedback");
+const scoreBreakdown = document.getElementById("scoreBreakdown");
+const highlightedText = document.getElementById("highlightedText");
+const correctionsContainer = document.getElementById("correctionsContainer");
+const feedbackContainer = document.getElementById("feedbackContainer");
+const sampleBtn = document.getElementById("sampleBtn");
+const sampleAnswer = document.getElementById("sampleAnswer");
+const darkToggle = document.getElementById("darkToggle");
+const darkToggleBtn = document.getElementById("darkToggleBtn");
+const tryAgainBtn = document.getElementById("tryAgainBtn");
 
 // ===== INITIALIZATION =====
-document.addEventListener('DOMContentLoaded', function() {
-    loadAutosave();
-    loadApiKey();
-    loadTheme();
-    startAutosave();
-    updateWordCounter();
-    updateAiStatus();
-});
-
-// ===== DARK MODE =====
-function toggleDarkMode() {
-    const toggle = document.getElementById('darkToggle');
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (isDark) {
-        document.documentElement.removeAttribute('data-theme');
-        toggle.classList.remove('active');
-        localStorage.setItem('theme', 'light');
-    } else {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        toggle.classList.add('active');
-        localStorage.setItem('theme', 'dark');
+function init() {
+    const savedEssay = localStorage.getItem("essay_draft_health");
+    if (savedEssay) essayInput.value = savedEssay;
+    updateWordCount();
+    if (GEMINI_API_KEY) apiKeyInput.value = GEMINI_API_KEY;
+    if (aiEnabled) {
+        aiToggle.classList.add("active");
+        updateAIStatus(!!GEMINI_API_KEY);
+    }
+    if (darkMode) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        darkToggleBtn.classList.add("active");
     }
 }
 
-function loadTheme() {
-    if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        document.getElementById('darkToggle').classList.add('active');
+// ===== DARK MODE =====
+darkToggle.addEventListener("click", function() {
+    darkMode = !darkMode;
+    localStorage.setItem("dark_mode", darkMode);
+    darkToggleBtn.classList.toggle("active");
+    document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "");
+});
+
+// ===== SETTINGS =====
+settingsBtn.addEventListener("click", function() {
+    settingsPanel.classList.toggle("visible");
+});
+
+saveKeyBtn.addEventListener("click", function() {
+    const key = apiKeyInput.value.trim();
+    if (key) {
+        localStorage.setItem("gemini_api_key", key);
+        connectionStatus.textContent = "Key saved successfully!";
+        connectionStatus.style.color = "var(--success)";
+        updateAIStatus(true);
+    } else {
+        connectionStatus.textContent = "Please enter a valid API key.";
+        connectionStatus.style.color = "var(--error)";
+    }
+});
+
+testConnectionBtn.addEventListener("click", async function() {
+    const key = apiKeyInput.value.trim() || localStorage.getItem("gemini_api_key");
+    if (!key) {
+        connectionStatus.textContent = "No API key found.";
+        connectionStatus.style.color = "var(--error)";
+        return;
+    }
+    connectionStatus.textContent = "Testing connection...";
+    connectionStatus.style.color = "var(--text-muted)";
+    try {
+        const resp = await fetch(GEMINI_URL + "?key=" + key, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: "Say hello in one word." }] }]
+            })
+        });
+        if (resp.ok) {
+            connectionStatus.textContent = "Connection successful!";
+            connectionStatus.style.color = "var(--success)";
+            updateAIStatus(true);
+        } else {
+            const err = await resp.json();
+            connectionStatus.textContent = "Error: " + (err.error?.message || "Connection failed.");
+            connectionStatus.style.color = "var(--error)";
+            updateAIStatus(false);
+        }
+    } catch (e) {
+        connectionStatus.textContent = "Network error. Check your connection.";
+        connectionStatus.style.color = "var(--error)";
+        updateAIStatus(false);
+    }
+});
+
+aiToggle.addEventListener("click", function() {
+    aiEnabled = !aiEnabled;
+    localStorage.setItem("ai_enabled", aiEnabled);
+    aiToggle.classList.toggle("active");
+    updateAIStatus(aiEnabled && !!localStorage.getItem("gemini_api_key"));
+});
+
+function updateAIStatus(connected) {
+    if (connected && aiEnabled) {
+        aiDot.className = "dot connected";
+        aiStatusText.textContent = "AI Connected";
+    } else {
+        aiDot.className = "dot disconnected";
+        aiStatusText.textContent = aiEnabled ? "AI Key Missing" : "AI Disabled";
+    }
+}
+
+// ===== WORD COUNT & AUTOSAVE =====
+essayInput.addEventListener("input", function() {
+    updateWordCount();
+    localStorage.setItem("essay_draft_health", essayInput.value);
+});
+
+function getWordCount() {
+    const text = essayInput.value.trim();
+    if (!text) return 0;
+    return text.split(/\s+/).filter(w => w.length > 0).length;
+}
+
+function updateWordCount() {
+    const count = getWordCount();
+    wordCounter.textContent = count + " words";
+    const pct = Math.min((count / 80) * 100, 100);
+    progressFill.style.width = pct + "%";
+    if (count < 80) {
+        wordCounter.className = "word-counter warning";
+        progressFill.className = "fill warning";
+        checkEssayBtn.disabled = true;
+        wordWarning.classList.add("visible");
+    } else {
+        wordCounter.className = "word-counter success";
+        progressFill.className = "fill success";
+        checkEssayBtn.disabled = false;
+        wordWarning.classList.remove("visible");
     }
 }
 
 // ===== TIMER =====
-function toggleTimer() {
-    if (timerRunning) {
-        clearInterval(timerInterval);
-        timerRunning = false;
-        document.getElementById('timerBtn').textContent = 'Resume';
-    } else {
-        timerRunning = true;
-        document.getElementById('timerBtn').textContent = 'Pause';
-        timerInterval = setInterval(function() {
-            timerSeconds--;
-            if (timerSeconds <= 0) {
-                clearInterval(timerInterval);
-                timerRunning = false;
-                document.getElementById('timerBtn').textContent = 'Done';
-                alert('Time is up! Please finish your essay.');
-                return;
-            }
-            updateTimerDisplay();
-        }, 1000);
-    }
-}
-
-function resetTimer() {
-    clearInterval(timerInterval);
-    timerRunning = false;
-    timerSeconds = 45 * 60;
-    updateTimerDisplay();
-    document.getElementById('timerBtn').textContent = 'Start';
-}
-
 function updateTimerDisplay() {
-    const m = Math.floor(timerSeconds / 60);
-    const s = timerSeconds % 60;
-    const display = document.getElementById('timerDisplay');
-    const timer = document.getElementById('timer');
-    display.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-    timer.classList.remove('warning', 'danger');
-    if (timerSeconds < 300) timer.classList.add('danger');
-    else if (timerSeconds < 600) timer.classList.add('warning');
+    const m = Math.floor(timeLeft / 60);
+    const s = timeLeft % 60;
+    timerDisplay.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    if (timeLeft <= 300) timerDisplay.classList.add("danger");
+    else timerDisplay.classList.remove("danger");
 }
 
-// ===== WORD COUNTER =====
-function getWords(text) {
-    return text.trim().split(/\s+/).filter(function(w) { return w.length > 0; });
-}
-
-function updateWordCounter() {
-    const text = document.getElementById('essayInput').value;
-    const words = getWords(text);
-    const count = words.length;
-    const counter = document.getElementById('wordCounter');
-    const progress = document.getElementById('progressFill');
-    const btn = document.getElementById('checkBtn');
-    const pct = Math.min((count / 80) * 100, 100);
-
-    counter.textContent = count + ' / 80 words minimum';
-    counter.className = 'word-counter ' + (count >= 80 ? 'sufficient' : 'insufficient');
-    progress.style.width = pct + '%';
-    progress.className = 'progress-bar-fill' + (count >= 80 ? ' complete' : '');
-    btn.disabled = count < 80;
-
-    if (count < 80) {
-        document.getElementById('warningMsg').style.display = 'none';
-    }
-}
-
-function onEssayInput() {
-    updateWordCounter();
-}
-
-// ===== AUTOSAVE =====
-function startAutosave() {
-    autosaveInterval = setInterval(function() {
-        const text = document.getElementById('essayInput').value;
-        if (text.trim()) {
-            localStorage.setItem('cdi_restaurant_essay_autosave', text);
+startTimerBtn.addEventListener("click", function() {
+    if (timerInterval) return;
+    timerInterval = setInterval(function() {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            alert("Time is up! Your essay has been auto-saved.");
         }
-    }, 5000);
-}
+    }, 1000);
+    startTimerBtn.textContent = "Running...";
+    startTimerBtn.disabled = true;
+});
 
-function loadAutosave() {
-    const saved = localStorage.getItem('cdi_restaurant_essay_autosave');
-    if (saved) {
-        document.getElementById('essayInput').value = saved;
+resetTimerBtn.addEventListener("click", function() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timeLeft = 45 * 60;
+    updateTimerDisplay();
+    startTimerBtn.textContent = "Start Timer";
+    startTimerBtn.disabled = false;
+});
+
+// ===== RESET =====
+resetEssayBtn.addEventListener("click", function() {
+    if (confirm("Are you sure you want to reset your essay? This cannot be undone.")) {
+        essayInput.value = "";
+        localStorage.removeItem("essay_draft_health");
+        updateWordCount();
+        resultsSection.classList.remove("visible");
     }
-}
+});
 
-// ===== CLEAR ESSAY =====
-function clearEssay() {
-    if (confirm('Are you sure you want to clear your essay?')) {
-        document.getElementById('essayInput').value = '';
-        localStorage.removeItem('cdi_restaurant_essay_autosave');
-        updateWordCounter();
-        document.getElementById('resultsSection').style.display = 'none';
-        document.getElementById('modelAnswer').style.display = 'none';
-    }
-}
+// ===== SAMPLE ANSWER =====
+sampleBtn.addEventListener("click", function() {
+    sampleAnswer.classList.toggle("visible");
+    sampleBtn.textContent = sampleAnswer.classList.contains("visible") ? "Hide Sample Answer" : "Show Sample A2 Answer";
+});
 
-// ===== MODEL ANSWER =====
-function showModelAnswer() {
-    const el = document.getElementById('modelAnswer');
-    el.style.display = el.style.display === 'none' || !el.style.display ? 'block' : 'none';
-}
+// ===== TRY AGAIN =====
+tryAgainBtn.addEventListener("click", function() {
+    resultsSection.classList.remove("visible");
+    essayInput.focus();
+});
 
-// ===== TABS =====
-function switchTab(mode) {
-    currentMode = mode;
-    document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
-    document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
-    if (mode === 'heuristic') {
-        document.querySelectorAll('.tab')[0].classList.add('active');
-        document.getElementById('tab-heuristic').classList.add('active');
+// ===== CHECK ESSAY =====
+checkEssayBtn.addEventListener("click", async function() {
+    const essay = essayInput.value.trim();
+    if (getWordCount() < 80) return;
+    const key = localStorage.getItem("gemini_api_key");
+    if (aiEnabled && key) {
+        await checkWithGemini(essay, key);
     } else {
-        document.querySelectorAll('.tab')[1].classList.add('active');
-        document.getElementById('tab-ai').classList.add('active');
+        checkWithHeuristics(essay);
     }
-}
+});
 
-// ===== COLLAPSIBLE =====
-function toggleCollapsible(header) {
-    header.classList.toggle('open');
-    header.nextElementSibling.classList.toggle('open');
-}
+// ===== GEMINI AI CHECKING =====
+const EXAMINER_PROMPT = `You are a professional CDI/DELE A2 Spanish writing examiner. You evaluate essays written by A2-level Spanish learners with a beginner-friendly approach.
 
-// ===== API KEY MANAGEMENT =====
-function saveApiKey() {
-    const key = document.getElementById('apiKeyInput').value.trim();
-    if (key) {
-        localStorage.setItem('gemini_api_key', key);
-        document.getElementById('apiKeyStatus').textContent = 'API key saved successfully.';
-        document.getElementById('apiKeyStatus').style.color = 'var(--success)';
-        aiEnabled = true;
-        updateAiStatus();
-    } else {
-        document.getElementById('apiKeyStatus').textContent = 'Please enter a valid API key.';
-        document.getElementById('apiKeyStatus').style.color = 'var(--error)';
-    }
-}
+TASK: The student was asked to write about a time they were ill. They must address:
+1. What happened and what symptoms they had
+2. How they felt
+3. What they did: what medicine they took and which doctors they visited
+4. How long it took to recover
+5. Whether they have had the same problem again
 
-function clearApiKey() {
-    localStorage.removeItem('gemini_api_key');
-    document.getElementById('apiKeyInput').value = '';
-    document.getElementById('apiKeyStatus').textContent = 'API key cleared.';
-    document.getElementById('apiKeyStatus').style.color = 'var(--text-muted)';
-    aiEnabled = false;
-    updateAiStatus();
-}
+EVALUATION CRITERIA (total 10 points):
+- Grammar (3 points): Allow simple A2 structures. Accept basic past tenses (preterite/imperfect). Deduct for major errors that impede understanding.
+- Vocabulary (2 points): Expect basic health/illness vocabulary. Give credit for variety and correct usage.
+- Task completion (3 points): Check each of the 5 required points. Deduct 0.5 points for each missing point.
+- Organization/cohesion (1 point): Basic paragraph structure, some connectors used.
+- Orthography/accents (1 point): Check spelling, accents, punctuation. Be lenient at A2 level but note missing accents.
 
-function loadApiKey() {
-    const key = localStorage.getItem('gemini_api_key');
-    if (key) {
-        document.getElementById('apiKeyInput').value = key;
-        document.getElementById('apiKeyStatus').textContent = 'API key loaded from local storage.';
-        document.getElementById('apiKeyStatus').style.color = 'var(--success)';
-        aiEnabled = true;
-    }
-}
-
-function toggleApiKeyVisibility() {
-    const input = document.getElementById('apiKeyInput');
-    input.type = input.type === 'password' ? 'text' : 'password';
-}
-
-function updateAiStatus() {
-    const indicator = document.getElementById('aiStatusIndicator');
-    const statusText = document.getElementById('aiStatusText');
-    const key = localStorage.getItem('gemini_api_key');
-
-    indicator.classList.remove('connected', 'disconnected', 'idle');
-    if (key && aiEnabled) {
-        indicator.classList.add('connected');
-        statusText.textContent = 'AI Ready - Key configured';
-    } else {
-        indicator.classList.add('idle');
-        statusText.textContent = 'No API key configured';
-    }
-}
-
-async function testApiConnection() {
-    const key = localStorage.getItem('gemini_api_key');
-    if (!key) {
-        alert('Please save an API key first.');
-        return;
-    }
-
-    const indicator = document.getElementById('aiStatusIndicator');
-    const statusText = document.getElementById('aiStatusText');
-    indicator.classList.remove('connected', 'disconnected', 'idle');
-    indicator.classList.add('idle');
-    statusText.textContent = 'Testing connection...';
-
-    try {
-        const response = await fetch(GEMINI_API_URL + '?key=' + key, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: 'Say hello in one word.' }] }],
-                generationConfig: { temperature: 0, maxOutputTokens: 10 }
-            })
-        });
-
-        if (response.ok) {
-            indicator.classList.remove('idle');
-            indicator.classList.add('connected');
-            statusText.textContent = 'Connected - AI is ready';
-            aiEnabled = true;
-            document.getElementById('apiKeyStatus').textContent = 'Connection test successful!';
-            document.getElementById('apiKeyStatus').style.color = 'var(--success)';
-        } else {
-            throw new Error('Status ' + response.status);
-        }
-    } catch (error) {
-        indicator.classList.remove('idle');
-        indicator.classList.add('disconnected');
-        statusText.textContent = 'Connection failed - check key';
-        document.getElementById('apiKeyStatus').textContent = 'Connection failed: ' + error.message;
-        document.getElementById('apiKeyStatus').style.color = 'var(--error)';
-    }
-}
-
-// ===== MAIN CHECK =====
-function checkEssay() {
-    const text = document.getElementById('essayInput').value;
-    const words = getWords(text);
-    if (words.length < 80) {
-        document.getElementById('warningMsg').style.display = 'block';
-        return;
-    }
-    document.getElementById('warningMsg').style.display = 'none';
-
-    if (currentMode === 'ai') {
-        const key = localStorage.getItem('gemini_api_key');
-        if (!key) {
-            alert('Please enter and save your Gemini API key first, or switch to Heuristic mode.');
-            return;
-        }
-        checkWithGemini(text, key);
-    } else {
-        const result = heuristicAnalysis(text);
-        displayResults(result);
-    }
-}
-
-// ===== HEURISTIC ANALYSIS =====
-function heuristicAnalysis(text) {
-    const lower = text.toLowerCase();
-    const words = getWords(text);
-    const sentences = text.split(/[.!?]+/).filter(function(s) { return s.trim().length > 0; });
-
-    let feedback = [];
-    let errors = [];
-    let corrections = [];
-    let grammarScore = 3;
-    let vocabScore = 2;
-    let taskScore = 3;
-    let orgScore = 1;
-    let orthoScore = 1;
-
-    // ===== TASK COMPLETION CHECK =====
-    let taskChecks = {
-        description: false,
-        location: false,
-        foodType: false,
-        recommended: false,
-        withWhom: false,
-        whatAte: false,
-        opinion: false
-    };
-
-    // 1. Described the restaurant
-    const descWords = ['era', 'estaba', 'bonito', 'bonita', 'grande', 'pequeno', 'moderno', 'elegante', 'acogedor', 'tradicional', 'nuevo', 'antiguo', 'famoso', 'conocido', 'precioso', 'agradable', 'tranquilo', 'decoracion', 'ambiente', 'luminoso', 'oscuro', 'amplio', 'comodo'];
-    if (descWords.some(function(w) { return lower.includes(w); })) taskChecks.description = true;
-
-    // 2. Mentioned where it was
-    const locationWords = ['esta en', 'estaba en', 'se encuentra', 'centro', 'calle', 'plaza', 'barrio', 'ciudad', 'cerca de', 'lejos de', 'al lado de', 'enfrente', 'pueblo', 'zona', 'avenida', 'esquina', 'donde'];
-    if (locationWords.some(function(w) { return lower.includes(w); })) taskChecks.location = true;
-
-    // 3. Mentioned type of food
-    const foodTypeWords = ['comida', 'cocina', 'espanola', 'italiana', 'mexicana', 'china', 'japonesa', 'francesa', 'mediterranea', 'tradicional', 'casera', 'internacional', 'vegetariana', 'mariscos', 'pescado', 'carne', 'tapas', 'pizza', 'sushi', 'thai', 'india', 'americana', 'servian', 'tipo de', 'especialidad'];
-    if (foodTypeWords.some(function(w) { return lower.includes(w); })) taskChecks.foodType = true;
-
-    // 4. Who recommended
-    const recommendWords = ['recomendo', 'recomendaron', 'dijo', 'sugirio', 'amigo', 'amiga', 'hermano', 'hermana', 'padre', 'madre', 'familia', 'companero', 'vecino', 'colega', 'novio', 'novia', 'pareja', 'primo', 'prima', 'conocido', 'recomendar'];
-    if (recommendWords.some(function(w) { return lower.includes(w); })) taskChecks.recommended = true;
-
-    // 5. Who they went with
-    const withWhomWords = ['fui con', 'fuimos', 'con mi', 'con mis', 'con un', 'con una', 'acompanado', 'juntos', 'con ella', 'con el', 'solo', 'sola', 'con nosotros'];
-    if (withWhomWords.some(function(w) { return lower.includes(w); })) taskChecks.withWhom = true;
-
-    // 6. What they ate
-    const ateWords = ['comi', 'comimos', 'pedi', 'pedimos', 'tome', 'tomamos', 'probe', 'probamos', 'cene', 'cenamos', 'desayune', 'almorce', 'plato', 'entrante', 'postre', 'bebida', 'ensalada', 'sopa', 'carne', 'pollo', 'pescado', 'arroz', 'paella', 'tortilla', 'patatas', 'pasta', 'pizza', 'hamburguesa', 'flan', 'helado', 'tarta', 'vino', 'cerveza', 'agua'];
-    if (ateWords.some(function(w) { return lower.includes(w); })) taskChecks.whatAte = true;
-
-    // 7. Opinion (liked or not)
-    const opinionWords = ['gusto', 'encanto', 'me parecio', 'fue genial', 'fue horrible', 'estuvo bien', 'estuvo mal', 'me encanta', 'no me gusto', 'delicioso', 'horrible', 'terrible', 'fantastico', 'increible', 'perfecto', 'malo', 'bueno', 'mejor', 'peor', 'rico', 'rica', 'asqueroso', 'maravilloso', 'excelente', 'recomiendo', 'volver'];
-    if (opinionWords.some(function(w) { return lower.includes(w); })) taskChecks.opinion = true;
-
-    // Calculate task score
-    let completedTasks = Object.values(taskChecks).filter(function(v) { return v; }).length;
-    taskScore = Math.round((completedTasks / 7) * 3 * 10) / 10;
-    taskScore = Math.min(3, taskScore);
-
-    // Task feedback
-    if (!taskChecks.description) feedback.push({type:'warning', text:'Missing: Describe what the restaurant was like (big, small, modern, cozy, etc.).'});
-    if (!taskChecks.location) feedback.push({type:'warning', text:'Missing: Mention where the restaurant was located (city, street, area).'});
-    if (!taskChecks.foodType) feedback.push({type:'warning', text:'Missing: Say what type of food they served (Spanish, Italian, traditional, etc.).'});
-    if (!taskChecks.recommended) feedback.push({type:'warning', text:'Missing: Explain who recommended the restaurant to you.'});
-    if (!taskChecks.withWhom) feedback.push({type:'warning', text:'Missing: Say who you went with (friend, family, partner, alone).'});
-    if (!taskChecks.whatAte) feedback.push({type:'warning', text:'Missing: Describe what you ate at the restaurant.'});
-    if (!taskChecks.opinion) feedback.push({type:'warning', text:'Missing: Give your opinion - did you like it or not? Why?'});
-
-    // ===== GRAMMAR CHECKS =====
-    let grammarErrors = 0;
-
-    const grammarPatterns = [
-        {pattern: /\byo soy tengo\b/gi, msg: 'Use "tengo" alone, not "soy tengo".'},
-        {pattern: /\bestoy\s+\w+ar\b/gi, msg: 'After "estoy" use gerund (-ando/-iendo), not infinitive.'},
-        {pattern: /\bme gusto\s+mucho\s+el\b/gi, msg: 'Careful: "me gusto" = I liked it. Check subject agreement.'},
-        {pattern: /\bmucho bueno\b/gi, msg: 'Use "muy bueno" instead of "mucho bueno".'},
-        {pattern: /\bmucho bien\b/gi, msg: 'Use "muy bien" instead of "mucho bien".'},
-        {pattern: /\bmucho grande\b/gi, msg: 'Use "muy grande" instead of "mucho grande".'},
-        {pattern: /\bmucho bonito\b/gi, msg: 'Use "muy bonito" instead of "mucho bonito".'},
-        {pattern: /\byo puede\b/gi, msg: 'Use "yo puedo" (not "yo puede").'},
-        {pattern: /\byo fue\b/gi, msg: 'Use "yo fui" (not "yo fue"). "Fue" is for el/ella/usted.'},
-        {pattern: /\byo comio\b/gi, msg: 'Use "yo comi" (not "yo comio"). "-io" is for el/ella/usted.'},
-        {pattern: /\bnosotros fue\b/gi, msg: 'Use "nosotros fuimos" (not "nosotros fue").'},
-        {pattern: /\bel comida\b/gi, msg: '"Comida" is feminine. Use "la comida" (not "el comida").'},
-        {pattern: /\bel restaurante era bonita\b/gi, msg: '"Restaurante" is masculine. Use "bonito" (not "bonita").'},
-        {pattern: /\bla restaurante\b/gi, msg: '"Restaurante" is masculine. Use "el restaurante" (not "la restaurante").'},
-        {pattern: /\bfui a comi\b/gi, msg: 'Use "fui a comer" (infinitive after "ir a").'},
-        {pattern: /\bes muy rica\b.*\brestaurante\b/gi, msg: 'Check agreement: "restaurante" is masculine.'},
-    ];
-
-    grammarPatterns.forEach(function(p) {
-        if (p.pattern.test(text)) {
-            grammarErrors++;
-            errors.push({pattern: p.pattern, msg: p.msg});
-            corrections.push({category: 'Grammar', original: text.match(p.pattern)?.[0] || '', corrected: '', explanation: p.msg});
-            feedback.push({type:'error', text:'Grammar: ' + p.msg});
-        }
-    });
-
-    // Subject-verb agreement
-    if (/\byo\s+(quiere|puede|tiene|va|hace|sabe|viene|sale|dice|fue|comio|pidio)\b/gi.test(lower)) {
-        grammarErrors++;
-        feedback.push({type:'error', text:'Grammar: Check verb conjugation with "yo". First person past endings are -i (comi, fui, pedi).'});
-    }
-    if (/\bel restaurante\s+(eran|estaban|tenian|servian)\b/gi.test(lower)) {
-        grammarErrors++;
-        feedback.push({type:'error', text:'Grammar: "El restaurante" is singular, so use singular verbs (era, estaba, tenia, servia).'});
-    }
-
-    // Deduct grammar points
-    if (grammarErrors >= 5) grammarScore = 1;
-    else if (grammarErrors >= 3) grammarScore = 1.5;
-    else if (grammarErrors >= 2) grammarScore = 2;
-    else if (grammarErrors >= 1) grammarScore = 2.5;
-
-    // ===== VOCABULARY CHECKS =====
-    let uniqueWords = new Set(words.map(function(w) { return w.toLowerCase().replace(/[^a-z\u00e0-\u00ff]/g, ''); }));
-    let vocabRichness = uniqueWords.size / words.length;
-
-    // Check repeated words
-    let wordFreq = {};
-    words.forEach(function(w) {
-        let clean = w.toLowerCase().replace(/[^a-z\u00e0-\u00ff]/g, '');
-        if (clean.length > 3) {
-            wordFreq[clean] = (wordFreq[clean] || 0) + 1;
-        }
-    });
-
-    const commonWords = ['para', 'como', 'pero', 'porque', 'esta', 'este', 'esos', 'esas', 'tambien', 'puede', 'puedo', 'mucho', 'muy', 'bien', 'todo', 'todos', 'tiene', 'donde', 'cuando', 'habia', 'eran', 'fueron'];
-    let repeatedWords = Object.entries(wordFreq).filter(function(entry) { return entry[1] > 3 && !commonWords.includes(entry[0]); });
-
-    if (repeatedWords.length > 2) {
-        vocabScore -= 0.5;
-        feedback.push({type:'warning', text:'Vocabulary: You repeat some words too often. Try synonyms for: ' + repeatedWords.map(function(e) { return "\"" + e[0] + "\""; }).join(', ')});
-    }
-
-    if (vocabRichness < 0.4) {
-        vocabScore -= 0.5;
-        feedback.push({type:'warning', text:'Vocabulary: Try to use more varied vocabulary. You repeat many words.'});
-    }
-
-    // Check for food vocabulary usage
-    const foodVocabUsed = ['restaurante', 'comida', 'comer', 'plato', 'mesa', 'camarero', 'carta', 'menu', 'reserva', 'cuenta', 'propina', 'cocina'].filter(function(w) { return lower.includes(w); });
-    if (foodVocabUsed.length >= 4) {
-        feedback.push({type:'success', text:'Good restaurant vocabulary! You used: ' + foodVocabUsed.join(', ')});
-    }
-
-    // ===== ORGANIZATION CHECKS =====
-    const connectors = ['pero', 'porque', 'tambien', 'ademas', 'por eso', 'entonces', 'sin embargo', 'primero', 'luego', 'despues', 'por ejemplo', 'al final', 'finalmente', 'en primer lugar', 'por otra parte', 'asi que'];
-    let connectorsUsed = connectors.filter(function(c) { return lower.includes(c); });
-
-    if (connectorsUsed.length === 0) {
-        orgScore -= 0.5;
-        feedback.push({type:'warning', text:'Organization: Use connecting words (pero, porque, tambien, ademas) to link your ideas.'});
-    } else if (connectorsUsed.length >= 3) {
-        feedback.push({type:'success', text:'Good use of connectors: ' + connectorsUsed.join(', ')});
-    }
-
-    let paragraphs = text.split(/\n\s*\n/).filter(function(p) { return p.trim().length > 0; });
-    if (paragraphs.length < 2 && words.length > 100) {
-        orgScore -= 0.25;
-        feedback.push({type:'info', text:'Tip: Organize your text into paragraphs for better readability.'});
-    }
-
-    // ===== ORTHOGRAPHY CHECKS =====
-    let orthoErrors = 0;
-
-    // Missing Spanish punctuation
-    let hasQuestions = /\?/.test(text);
-    let hasInvertedQuestion = /\u00bf/.test(text);
-    if (hasQuestions && !hasInvertedQuestion) {
-        orthoErrors++;
-        corrections.push({category: 'Punctuation', original: '...?', corrected: '\u00bf...?', explanation: 'In Spanish, questions need an opening inverted question mark.'});
-        feedback.push({type:'error', text:'Orthography: In Spanish, questions need opening mark: \u00bf...?'});
-    }
-
-    let hasExclamation = /!/.test(text);
-    let hasInvertedExcl = /\u00a1/.test(text);
-    if (hasExclamation && !hasInvertedExcl) {
-        orthoErrors++;
-        corrections.push({category: 'Punctuation', original: '...!', corrected: '\u00a1...!', explanation: 'In Spanish, exclamations need an opening inverted exclamation mark.'});
-        feedback.push({type:'error', text:'Orthography: In Spanish, exclamations need opening mark: \u00a1...!'});
-    }
-
-    // Check for accents
-    if (!/[\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00fc]/u.test(text) && words.length > 30) {
-        orthoErrors++;
-        feedback.push({type:'warning', text:'Orthography: Your text has no Spanish accents or special characters. Remember: tambien, gusto, comio, esta, pedi all need accents.'});
-    }
-
-    // Common spelling mistakes
-    const spellingPatterns = [
-        {pattern: /\brestaurente\b/gi, correct: 'restaurante', msg: 'Spelling: "restaurante" not "restaurente".'},
-        {pattern: /\bbuenisimo\b/gi, correct: 'buenisimo', msg: 'Note: "buenisimo" needs an accent: "buenisimo".'},
-        {pattern: /\btanbien\b/gi, correct: 'tambien', msg: 'Spelling: "tambien" (with m before b), not "tanbien".'},
-        {pattern: /\benviar\b/gi, correct: 'enviar', msg: ''},
-        {pattern: /\bhaber\b.*\bhaber\b/gi, correct: '', msg: 'Style: Avoid repeating "haber" - try different structures.'},
-    ];
-
-    spellingPatterns.forEach(function(p) {
-        if (p.pattern.test(text) && p.msg) {
-            orthoErrors++;
-            if (p.correct) {
-                corrections.push({category: 'Spelling', original: text.match(p.pattern)?.[0] || '', corrected: p.correct, explanation: p.msg});
-            }
-            feedback.push({type:'error', text: p.msg});
-        }
-    });
-
-    if (orthoErrors >= 3) orthoScore = 0;
-    else if (orthoErrors >= 2) orthoScore = 0.5;
-
-    // ===== STRENGTHS =====
-    if (words.length >= 100) feedback.push({type:'success', text:'Good length! You wrote a detailed response with ' + words.length + ' words.'});
-    if (completedTasks >= 6) feedback.push({type:'success', text:'Excellent task completion! You addressed most required points.'});
-    if (completedTasks === 7) feedback.push({type:'success', text:'Perfect! You covered all 7 required points of the task.'});
-
-    // ===== SUGGESTIONS =====
-    feedback.push({type:'info', text:'Tip: At A2 level, focus on clear communication. Simple, correct sentences score well!'});
-    if (sentences.length > 0 && sentences.some(function(s) { return getWords(s).length > 25; })) {
-        feedback.push({type:'info', text:'Tip: Some sentences are very long. Try breaking them into shorter ones for clarity.'});
-    }
-
-    // Ensure scores are in range
-    grammarScore = Math.max(0, Math.min(3, grammarScore));
-    vocabScore = Math.max(0, Math.min(2, vocabScore));
-    taskScore = Math.max(0, Math.min(3, taskScore));
-    orgScore = Math.max(0, Math.min(1, orgScore));
-    orthoScore = Math.max(0, Math.min(1, orthoScore));
-
-    let total = Math.round((grammarScore + vocabScore + taskScore + orgScore + orthoScore) * 10) / 10;
-
-    // Build highlighted essay
-    let reviewHtml = escapeHtml(text);
-    errors.forEach(function(e) {
-        let matches = text.match(e.pattern);
-        if (matches) {
-            matches.forEach(function(match) {
-                let escaped = escapeHtml(match);
-                reviewHtml = reviewHtml.replace(escaped, '<span class="highlight-error" title="' + escapeHtml(e.msg) + '">' + escaped + '</span>');
-            });
-        }
-    });
-    if (repeatedWords.length > 0) {
-        repeatedWords.forEach(function(entry) {
-            let word = entry[0];
-            let regex = new RegExp('\\b(' + escapeRegex(word) + ')\\b', 'gi');
-            let count = 0;
-            reviewHtml = reviewHtml.replace(regex, function(match) {
-                count++;
-                if (count > 2) return '<span class="highlight-warning" title="Repeated word - try a synonym">' + match + '</span>';
-                return match;
-            });
-        });
-    }
-    reviewHtml = reviewHtml.replace(/\n/g, '<br>');
-
-    // CEFR feedback
-    let cefrMsg = '';
-    if (total >= 8) cefrMsg = 'Excellent A2 performance! You are close to B1 level.';
-    else if (total >= 6) cefrMsg = 'Good A2 level work. Keep practicing to improve!';
-    else if (total >= 4) cefrMsg = 'You are at A2 level but need more practice with some areas.';
-    else cefrMsg = 'Keep studying! Focus on the basics and try again.';
-
-    return {
-        grammar: grammarScore,
-        vocab: vocabScore,
-        task: taskScore,
-        org: orgScore,
-        ortho: orthoScore,
-        total: total,
-        feedback: feedback,
-        corrections: corrections,
-        reviewHtml: reviewHtml,
-        cefrFeedback: cefrMsg
-    };
-}
-
-function escapeHtml(str) {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function escapeRegex(str) {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-// ===== DISPLAY RESULTS =====
-function displayResults(result) {
-    document.getElementById('totalScore').textContent = result.total;
-    document.getElementById('scoreGrammar').textContent = result.grammar;
-    document.getElementById('scoreVocab').textContent = result.vocab;
-    document.getElementById('scoreTask').textContent = result.task;
-    document.getElementById('scoreOrg').textContent = result.org;
-    document.getElementById('scoreOrtho').textContent = result.ortho;
-    document.getElementById('essayReview').innerHTML = result.reviewHtml;
-    document.getElementById('cefrFeedback').textContent = result.cefrFeedback || '';
-
-    // Feedback items
-    let feedbackHtml = '';
-    if (result.feedback && result.feedback.length > 0) {
-        result.feedback.forEach(function(f) {
-            feedbackHtml += '<div class="feedback-item ' + f.type + '">' + f.text + '</div>';
-        });
-    }
-    document.getElementById('feedbackContainer').innerHTML = feedbackHtml;
-
-    // Corrections
-    const correctionsCard = document.getElementById('correctionsCard');
-    const correctionsContainer = document.getElementById('correctionsContainer');
-    if (result.corrections && result.corrections.length > 0) {
-        correctionsCard.style.display = 'block';
-        let correctionsHtml = '';
-        result.corrections.forEach(function(c) {
-            correctionsHtml += '<div class="correction-card">';
-            if (c.category) correctionsHtml += '<div class="category">' + c.category + '</div>';
-            if (c.original) correctionsHtml += '<div class="original">' + escapeHtml(c.original) + '</div>';
-            if (c.corrected) correctionsHtml += '<div class="corrected">&rarr; ' + escapeHtml(c.corrected) + '</div>';
-            if (c.explanation) correctionsHtml += '<div class="explanation">' + c.explanation + '</div>';
-            correctionsHtml += '</div>';
-        });
-        correctionsContainer.innerHTML = correctionsHtml;
-    } else {
-        correctionsCard.style.display = 'none';
-    }
-
-    document.getElementById('resultsSection').style.display = 'block';
-    document.getElementById('loadingState').style.display = 'none';
-    document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// ===== GEMINI AI CHECK =====
-async function checkWithGemini(text, apiKey) {
-    document.getElementById('loadingState').style.display = 'block';
-    document.getElementById('resultsSection').style.display = 'none';
-
-    // ===== GEMINI EXAMINER PROMPT =====
-    const examinerPrompt = `You are a professional CDI/DELE A2 Spanish language examiner. You evaluate writing tasks for CEFR A2 level students.
-
-IMPORTANT EVALUATION RULES:
-- You are evaluating an A2 (beginner-intermediate) student
-- Accept simple grammatical structures if communication is clear
-- Prioritize communication clarity over perfection
+PRIORITIES:
+- Communication clarity over perfection
+- Allow simple structures
 - Be encouraging but honest
-- Explain all corrections in SIMPLE ENGLISH that A2 students can understand
-- Do NOT require advanced grammar (subjunctive, complex relative clauses, etc.)
-- Simple past (preterito indefinido) and imperfect (imperfecto) are expected at A2
+- Explain all corrections in SIMPLE ENGLISH suitable for A2 students
 
-THE TASK:
-The student had to write about a restaurant they visited. They needed to cover:
-1. What the restaurant was like, where it was, what type of food they served
-2. Who recommended it
-3. Who they went with
-4. What they ate
-5. Whether they liked it or not, and why
-
-SCORING SYSTEM (total 10 points):
-- Grammar (0-3): Verb conjugation, agreement, sentence structure
-- Vocabulary (0-2): Range and appropriateness of words used
-- Task completion (0-3): Did they cover all 7 required points?
-- Organization/cohesion (0-1): Logical flow, use of connectors, paragraphing
-- Orthography/accents (0-1): Spelling, accents, punctuation marks
-
-STUDENT'S ESSAY:
-"""
-${text}
-"""
-
-RESPOND WITH ONLY VALID JSON in this exact format:
+RETURN FORMAT - You MUST return ONLY valid JSON with this exact structure:
 {
-  "grammar": <number 0-3>,
-  "vocab": <number 0-2>,
-  "task": <number 0-3>,
-  "org": <number 0-1>,
-  "ortho": <number 0-1>,
-  "total": <number sum of above>,
-  "cefrFeedback": "<one sentence CEFR A2 level assessment>",
-  "feedback": [
-    {"type": "error", "text": "<grammar/spelling mistake explanation in simple English>"},
-    {"type": "warning", "text": "<missing task element or style issue>"},
-    {"type": "success", "text": "<what the student did well>"},
-    {"type": "info", "text": "<helpful tip for improvement>"}
-  ],
+  "score": {
+    "grammar": 0,
+    "vocabulary": 0,
+    "taskCompletion": 0,
+    "organization": 0,
+    "orthography": 0,
+    "total": 0
+  },
   "corrections": [
-    {"category": "Grammar|Spelling|Punctuation|Vocabulary|Style", "original": "<wrong text>", "corrected": "<correct version>", "explanation": "<simple explanation in English>"}
+    {
+      "original": "incorrect text",
+      "corrected": "correct text",
+      "category": "grammar|vocabulary|orthography|punctuation|accent",
+      "explanation": "simple English explanation"
+    }
   ],
-  "reviewHtml": "<the complete essay text with errors marked using <span class=\\"highlight-error\\" title=\\"explanation\\">wrong text</span> and style issues with <span class=\\"highlight-warning\\" title=\\"explanation\\">text</span>. Replace newlines with <br>. Escape HTML entities.>"
+  "taskChecklist": {
+    "symptoms": { "present": true, "comment": "" },
+    "feelings": { "present": true, "comment": "" },
+    "treatment": { "present": true, "comment": "" },
+    "recovery": { "present": true, "comment": "" },
+    "recurrence": { "present": true, "comment": "" }
+  },
+  "strengths": ["list of things done well"],
+  "weaknesses": ["list of areas to improve"],
+  "suggestions": ["specific improvement tips"],
+  "cefrFeedback": "overall A2 level feedback",
+  "correctedVersion": "full corrected essay text"
 }
 
-IMPORTANT:
-- Include at least 3 feedback items
-- Include corrections for every mistake found
-- The reviewHtml must contain the COMPLETE essay with inline error highlighting
-- Keep explanations SHORT and SIMPLE (A2 student level English)
-- Be fair - this is A2 level, not C1
-- Return ONLY valid JSON, no other text`;
+Do NOT include any text before or after the JSON. Only output valid JSON.`;
 
+async function checkWithGemini(essay, key) {
+    loadingOverlay.classList.add("visible");
     try {
-        const response = await fetch(GEMINI_API_URL + '?key=' + apiKey, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+        const resp = await fetch(GEMINI_URL + "?key=" + key, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                contents: [{ parts: [{ text: examinerPrompt }] }],
+                contents: [{
+                    parts: [{
+                        text: EXAMINER_PROMPT + "\n\nSTUDENT ESSAY:\n" + essay
+                    }]
+                }],
                 generationConfig: {
                     temperature: 0.3,
                     maxOutputTokens: 4096
                 }
             })
         });
-
-        if (!response.ok) {
-            const errorData = await response.json().catch(function() { return {}; });
-            let errorMsg = 'API Error: Status ' + response.status;
-            if (response.status === 400) errorMsg = 'Invalid API key or bad request. Please check your key.';
-            else if (response.status === 403) errorMsg = 'API key does not have permission. Check your Google AI Studio settings.';
-            else if (response.status === 429) errorMsg = 'Rate limit reached. Please wait a moment and try again.';
-            else if (response.status === 500) errorMsg = 'Gemini server error. Please try again later.';
-            throw new Error(errorMsg);
+        if (!resp.ok) {
+            throw new Error("API request failed");
         }
-
-        const data = await response.json();
-
-        if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
-            throw new Error('Unexpected API response format. The AI may have refused to answer.');
-        }
-
-        let resultText = data.candidates[0].content.parts[0].text;
-
-        // Clean markdown code blocks if present
-        resultText = resultText.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
-
-        let result;
-        try {
-            result = JSON.parse(resultText);
-        } catch (parseError) {
-            // Try to extract JSON from the response
-            const jsonMatch = resultText.match(/\{[\s\S]*\}/);
-            if (jsonMatch) {
-                result = JSON.parse(jsonMatch[0]);
-            } else {
-                throw new Error('Could not parse AI response as JSON. Falling back to heuristic analysis.');
-            }
-        }
-
-        // Validate and sanitize the result
-        result.grammar = Math.max(0, Math.min(3, Number(result.grammar) || 0));
-        result.vocab = Math.max(0, Math.min(2, Number(result.vocab) || 0));
-        result.task = Math.max(0, Math.min(3, Number(result.task) || 0));
-        result.org = Math.max(0, Math.min(1, Number(result.org) || 0));
-        result.ortho = Math.max(0, Math.min(1, Number(result.ortho) || 0));
-        result.total = Math.round((result.grammar + result.vocab + result.task + result.org + result.ortho) * 10) / 10;
-        result.feedback = result.feedback || [];
-        result.corrections = result.corrections || [];
-        result.reviewHtml = result.reviewHtml || escapeHtml(text).replace(/\n/g, '<br>');
-        result.cefrFeedback = result.cefrFeedback || '';
-
-        displayResults(result);
-
-    } catch (error) {
-        document.getElementById('loadingState').style.display = 'none';
-
-        if (error.message.includes('Falling back') || error.message.includes('parse')) {
-            // Fallback to heuristic
-            alert('AI response was not valid. Using heuristic analysis instead.');
-            const fallback = heuristicAnalysis(text);
-            displayResults(fallback);
-        } else if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
-            alert('Network error: Please check your internet connection. You can switch to Heuristic mode for offline analysis.');
-        } else {
-            alert(error.message);
-        }
+        const data = await resp.json();
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const jsonMatch = text.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error("Invalid AI response format");
+        const result = JSON.parse(jsonMatch[0]);
+        displayResults(result, essay);
+    } catch (e) {
+        console.error("Gemini error:", e);
+        connectionStatus.textContent = "AI error - using heuristic checking.";
+        connectionStatus.style.color = "var(--warning)";
+        checkWithHeuristics(essay);
+    } finally {
+        loadingOverlay.classList.remove("visible");
     }
 }
+
+// ===== HEURISTIC BACKUP SYSTEM =====
+function checkWithHeuristics(essay) {
+    const corrections = [];
+    const words = essay.split(/\s+/);
+    const lower = essay.toLowerCase();
+
+    // Common A2 Spanish mistakes - regex checks
+    const commonMistakes = [
+        { pattern: /\bestoy enfermo\b/gi, fix: "estuve enfermo", cat: "grammar", explain: "Use past tense (preterite) for completed actions: 'estuve' not 'estoy'" },
+        { pattern: /\btengo fiebre\b/gi, fix: "tenia fiebre", cat: "grammar", explain: "Use imperfect tense to describe ongoing past symptoms: 'tenia' not 'tengo'" },
+        { pattern: /\bme siento\b/gi, fix: "me sentia", cat: "grammar", explain: "Use imperfect tense for past feelings: 'me sentia' not 'me siento'" },
+        { pattern: /\bvoy al medico\b/gi, fix: "fui al medico", cat: "grammar", explain: "Use preterite for completed past actions: 'fui' not 'voy'" },
+        { pattern: /\btomo medicina\b/gi, fix: "tome medicina", cat: "grammar", explain: "Use preterite for completed actions: 'tome' not 'tomo'" },
+        { pattern: /\bmas mejor\b/gi, fix: "mejor", cat: "grammar", explain: "'Mejor' already means 'better' - do not add 'mas' before it" },
+        { pattern: /\bmucho dolor\b/gi, fix: "mucho dolor", cat: "grammar", explain: "Correct! 'Mucho' agrees with masculine noun 'dolor'" },
+        { pattern: /\bhabia ido\b/gi, fix: "fui", cat: "grammar", explain: "At A2 level, simple preterite 'fui' is preferred over pluperfect" }
+    ];
+
+    // Punctuation checks
+    const punctErrors = [];
+    if (!essay.endsWith(".") && !essay.endsWith("!") && !essay.endsWith("?")) {
+        punctErrors.push({ original: essay.slice(-20), corrected: essay.slice(-20) + ".", category: "punctuation", explanation: "End your text with a period." });
+    }
+    const sentences = essay.split(/[.!?]+/).filter(s => s.trim());
+    sentences.forEach(s => {
+        const trimmed = s.trim();
+        if (trimmed && trimmed[0] !== trimmed[0].toUpperCase() && trimmed[0].match(/[a-z]/i)) {
+            punctErrors.push({ original: trimmed.slice(0, 15), corrected: trimmed[0].toUpperCase() + trimmed.slice(1, 15), category: "punctuation", explanation: "Start each sentence with a capital letter." });
+        }
+    });
+
+    // Missing accents detection
+    const accentWords = [
+        { wrong: "medico", right: "medico", cat: "accent" },
+        { wrong: "tambien", right: "tambien", cat: "accent" },
+        { wrong: "despues", right: "despues", cat: "accent" },
+        { wrong: "dias", right: "dias", cat: "accent" },
+        { wrong: "tenia", right: "tenia", cat: "accent" },
+        { wrong: "sentia", right: "sentia", cat: "accent" },
+        { wrong: "tome", right: "tome", cat: "accent" },
+        { wrong: "receto", right: "receto", cat: "accent" }
+    ];
+
+    // Apply regex checks
+    commonMistakes.forEach(rule => {
+        const match = essay.match(rule.pattern);
+        if (match) {
+            corrections.push({ original: match[0], corrected: rule.fix, category: rule.cat, explanation: rule.explain });
+        }
+    });
+
+    corrections.push(...punctErrors);
+
+    // Repeated vocabulary detection
+    const wordFreq = {};
+    words.forEach(w => {
+        const clean = w.toLowerCase().replace(/[^a-z]/gi, "");
+        if (clean.length > 4) wordFreq[clean] = (wordFreq[clean] || 0) + 1;
+    });
+    Object.entries(wordFreq).forEach(([word, count]) => {
+        if (count > 3) {
+            corrections.push({ original: word, corrected: word + " (varied)", category: "vocabulary", explanation: `You used '${word}' ${count} times. Try using synonyms for variety.` });
+        }
+    });
+
+    // Task completion checks
+    const taskChecklist = {
+        symptoms: { present: false, comment: "Missing: describe your symptoms" },
+        feelings: { present: false, comment: "Missing: explain how you felt" },
+        treatment: { present: false, comment: "Missing: mention medicine or doctor" },
+        recovery: { present: false, comment: "Missing: say how long recovery took" },
+        recurrence: { present: false, comment: "Missing: mention if problem returned" }
+    };
+
+    const symptomWords = ["fiebre", "dolor", "tos", "gripe", "resfriado", "sintoma", "mareo", "nausea", "garganta", "cabeza", "estomago"];
+    const feelingWords = ["sentia", "senti", "cansad", "mal", "terrible", "horrible", "debil", "triste"];
+    const treatmentWords = ["medico", "doctor", "medicina", "pastilla", "jarabe", "antibiotico", "hospital", "farmacia", "recet"];
+    const recoveryWords = ["recuper", "mejor", "cura", "semana", "dias", "tardo", "tiempo"];
+    const recurrenceWords = ["vuelto", "otra vez", "mismo problema", "nunca mas", "de nuevo", "repetir"];
+
+    if (symptomWords.some(w => lower.includes(w))) taskChecklist.symptoms = { present: true, comment: "Good! Symptoms described." };
+    if (feelingWords.some(w => lower.includes(w))) taskChecklist.feelings = { present: true, comment: "Good! Feelings expressed." };
+    if (treatmentWords.some(w => lower.includes(w))) taskChecklist.treatment = { present: true, comment: "Good! Treatment mentioned." };
+    if (recoveryWords.some(w => lower.includes(w))) taskChecklist.recovery = { present: true, comment: "Good! Recovery discussed." };
+    if (recurrenceWords.some(w => lower.includes(w))) taskChecklist.recurrence = { present: true, comment: "Good! Recurrence addressed." };
+
+    // Score calculation
+    let grammarScore = 3;
+    let vocabScore = 2;
+    let taskScore = 3;
+    let orgScore = 1;
+    let orthoScore = 1;
+
+    const grammarErrors = corrections.filter(c => c.category === "grammar").length;
+    grammarScore = Math.max(0, 3 - grammarErrors * 0.5);
+
+    const repeatedWords = Object.values(wordFreq).filter(c => c > 3).length;
+    vocabScore = Math.max(0, 2 - repeatedWords * 0.5);
+
+    const completedTasks = Object.values(taskChecklist).filter(t => t.present).length;
+    taskScore = completedTasks * 0.6;
+
+    const connectors = ["primero", "despues", "luego", "ademas", "por eso", "al final", "porque", "aunque", "sin embargo", "entonces"];
+    const connectorsUsed = connectors.filter(c => lower.includes(c)).length;
+    orgScore = Math.min(1, connectorsUsed * 0.25);
+
+    const punctCount = corrections.filter(c => c.category === "punctuation" || c.category === "accent").length;
+    orthoScore = Math.max(0, 1 - punctCount * 0.25);
+
+    const total = Math.round((grammarScore + vocabScore + taskScore + orgScore + orthoScore) * 10) / 10;
+
+    const strengths = [];
+    const weaknesses = [];
+    const suggestions = [];
+
+    if (grammarScore >= 2) strengths.push("Good basic grammar usage");
+    else weaknesses.push("Grammar needs improvement - review past tenses");
+
+    if (completedTasks >= 4) strengths.push("Most task requirements addressed");
+    else weaknesses.push("Some task points are missing");
+
+    if (connectorsUsed >= 2) strengths.push("Good use of connectors");
+    else suggestions.push("Try using more connectors like 'primero', 'despues', 'al final'");
+
+    if (getWordCount() >= 100) strengths.push("Good essay length");
+    suggestions.push("Review your accents and punctuation");
+    suggestions.push("Vary your vocabulary to avoid repetition");
+
+    const result = {
+        score: { grammar: grammarScore, vocabulary: vocabScore, taskCompletion: taskScore, organization: orgScore, orthography: orthoScore, total: total },
+        corrections: corrections,
+        taskChecklist: taskChecklist,
+        strengths: strengths.length ? strengths : ["You attempted the task"],
+        weaknesses: weaknesses.length ? weaknesses : ["Keep practicing"],
+        suggestions: suggestions,
+        cefrFeedback: total >= 7 ? "Good A2 level performance! You communicate effectively." : total >= 5 ? "Adequate A2 level. Main ideas are clear but there are areas to improve." : "Below A2 expectations. Focus on basic grammar and task completion.",
+        correctedVersion: ""
+    };
+
+    displayResults(result, essay);
+}
+// ===== DISPLAY RESULTS =====
+function displayResults(result, essay) {
+    // Score circle
+    const total = result.score.total;
+    scoreCircle.textContent = total + "/10";
+    scoreCircle.style.borderColor = total >= 7 ? "var(--success)" : total >= 5 ? "var(--warning)" : "var(--error)";
+
+    // CEFR feedback
+    cefrFeedback.textContent = result.cefrFeedback || "";
+
+    // Score breakdown
+    scoreBreakdown.innerHTML = `
+        <div class="score-item"><div class="label">Grammar</div><div class="value">${result.score.grammar}/3</div></div>
+        <div class="score-item"><div class="label">Vocabulary</div><div class="value">${result.score.vocabulary}/2</div></div>
+        <div class="score-item"><div class="label">Task Completion</div><div class="value">${result.score.taskCompletion}/3</div></div>
+        <div class="score-item"><div class="label">Organization</div><div class="value">${result.score.organization}/1</div></div>
+        <div class="score-item"><div class="label">Orthography</div><div class="value">${result.score.orthography}/1</div></div>
+    `;
+
+    // Highlighted text with errors
+    let highlighted = essay;
+    if (result.corrections && result.corrections.length > 0) {
+        const sorted = [...result.corrections].sort((a, b) => b.original.length - a.original.length);
+        sorted.forEach(c => {
+            if (c.original && c.original.length > 1) {
+                const escaped = c.original.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                const regex = new RegExp(escaped, "gi");
+                highlighted = highlighted.replace(regex, function(match) {
+                    return `<span class="error-word" data-tooltip="${c.explanation || ''}">${match}</span>`;
+                });
+            }
+        });
+    }
+    highlightedText.innerHTML = highlighted;
+
+    // Corrections list
+    let correctionsHTML = "";
+    if (result.corrections && result.corrections.length > 0) {
+        result.corrections.forEach(c => {
+            correctionsHTML += `
+                <div class="correction-item">
+                    <div class="category">${c.category || "general"}</div>
+                    <span class="original">${c.original}</span>
+                    &rarr; <span class="corrected">${c.corrected}</span>
+                    <div class="explanation">${c.explanation || ""}</div>
+                </div>
+            `;
+        });
+    } else {
+        correctionsHTML = '<p style="color:var(--text-muted)">No corrections found. Well done!</p>';
+    }
+
+    // Task checklist
+    if (result.taskChecklist) {
+        correctionsHTML += '<div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)"><h4 style="margin-bottom:.75rem;font-family:var(--font)">Task Completion Checklist</h4>';
+        const items = [
+            { key: "symptoms", label: "Symptoms described" },
+            { key: "feelings", label: "Feelings expressed" },
+            { key: "treatment", label: "Treatment mentioned" },
+            { key: "recovery", label: "Recovery time stated" },
+            { key: "recurrence", label: "Recurrence addressed" }
+        ];
+        items.forEach(item => {
+            const check = result.taskChecklist[item.key];
+            const icon = check && check.present ? "&#10003;" : "&#10007;";
+            const color = check && check.present ? "var(--success)" : "var(--error)";
+            const comment = check ? check.comment : "";
+            correctionsHTML += `<p style="padding:.3rem 0;font-size:.9rem"><span style="color:${color};font-weight:bold">${icon}</span> ${item.label} <span style="color:var(--text-light);font-size:.8rem">${comment}</span></p>`;
+        });
+        correctionsHTML += "</div>";
+    }
+    correctionsContainer.innerHTML = correctionsHTML;
+
+    // Feedback sections
+    let feedbackHTML = "";
+    if (result.strengths && result.strengths.length > 0) {
+        feedbackHTML += '<div class="feedback-section strengths"><h4>Strengths</h4><ul>';
+        result.strengths.forEach(s => feedbackHTML += `<li>${s}</li>`);
+        feedbackHTML += "</ul></div>";
+    }
+    if (result.weaknesses && result.weaknesses.length > 0) {
+        feedbackHTML += '<div class="feedback-section weaknesses"><h4>Areas to Improve</h4><ul>';
+        result.weaknesses.forEach(w => feedbackHTML += `<li>${w}</li>`);
+        feedbackHTML += "</ul></div>";
+    }
+    if (result.suggestions && result.suggestions.length > 0) {
+        feedbackHTML += '<div style="margin-top:1rem"><h4 style="font-family:var(--font);margin-bottom:.5rem">Suggestions</h4><ul style="list-style:none;padding:0">';
+        result.suggestions.forEach(s => feedbackHTML += `<li style="padding:.3rem 0;font-size:.9rem;color:var(--text-muted)">&#8226; ${s}</li>`);
+        feedbackHTML += "</ul></div>";
+    }
+    if (result.correctedVersion) {
+        feedbackHTML += `<div style="margin-top:1.5rem;padding:1rem;background:var(--success-light);border-radius:var(--radius);border:1px solid var(--success-border)"><h4 style="font-family:var(--font);margin-bottom:.5rem;color:var(--success)">Corrected Version</h4><p style="font-size:.9rem;line-height:1.8;color:var(--text-muted)">${result.correctedVersion}</p></div>`;
+    }
+    feedbackContainer.innerHTML = feedbackHTML;
+
+    // Show results
+    resultsSection.classList.add("visible");
+    resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ===== INIT =====
+init();
 </script>
 </body>
 </html>
